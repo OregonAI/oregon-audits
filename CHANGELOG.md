@@ -6,6 +6,28 @@ Repo-curation dates only — official effective dates live in frontmatter.
 
 ## [Unreleased]
 
+### Added
+- 2026-12-02 — five reports ingested verbatim with `src/ingest_audits.py`, bringing the corpus
+  level with its manifest (254 of 254): **2026-28** (Department of Administrative Services,
+  "Enterprise Information Systems, EIS Should Strengthen IT Governance and Risk Oversight",
+  listed since 2026-11-18), **2026-29** (Housing and Community Services Department, Enterprise
+  Funds annual financial report), **2026-30** (Department of State Lands, Common School Fund
+  annual financial report, contract audit), **2026-31** (Oregon State Lottery Commission, annual
+  comprehensive financial report, contract audit) and **2026-33** (Department of Veterans'
+  Affairs, Veterans' Loan Program annual financial report). Full text verified against
+  snapshots; each linked to the agency registry. `_meta/graph.json`, `viz/audit-mix.html` and
+  `STATUS.md` regenerated to match.
+
+### Source-Updated
+- 2026-12-02 — `_meta/source-manifest.yml` regenerated with `src/enumerate_audits.py`: four
+  reports added, **2026-29**, **2026-30**, **2026-31** and **2026-33**, all financial audits
+  dated November 2026 and served as plain PDFs from `sos.oregon.gov/audits/Documents/`. One
+  numbering gap is new: **2026-32** is not present in the Audit Search list (four gaps now; the
+  earlier three and all six anomalies are unchanged). No existing source was removed or changed
+  and every recorded `sha256` baseline was carried across; the four new sources start unseeded.
+  This clears the weekly `manifest-complete` job, which has failed on every scheduled run since
+  2026-10-26.
+
 ### Source-Updated
 - 2026-11-18 — `_meta/source-manifest.yml` regenerated with `src/enumerate_audits.py`: one report
   added, **2026-28** (Enterprise Information Systems, "EIS Should Strengthen IT Governance and

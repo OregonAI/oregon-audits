@@ -1,8 +1,8 @@
 {
  "corpus": "oregon-audits",
- "n_nodes": 249,
- "n_edges": 739,
- "n_edges_external": 739,
+ "n_nodes": 254,
+ "n_edges": 750,
+ "n_edges_external": 750,
  "nodes": [
   {
    "id": "2020-01",
@@ -1746,6 +1746,41 @@
    "doc_type": "audit_report",
    "status": "current",
    "path": "reports/2026-27.md"
+  },
+  {
+   "id": "2026-28",
+   "title": "Enterprise Information Systems, EIS Should Strengthen IT Governance and Risk Oversight",
+   "doc_type": "audit_report",
+   "status": "current",
+   "path": "reports/2026-28.md"
+  },
+  {
+   "id": "2026-29",
+   "title": "Annual Financial Report Enterprise Funds of the State of Oregon For the Year Ended June 30, 2026",
+   "doc_type": "audit_report",
+   "status": "current",
+   "path": "reports/2026-29.md"
+  },
+  {
+   "id": "2026-30",
+   "title": "Common School Fund Annual Financial Report For the Fiscal Year Ended June 30, 2026, Contract Audit",
+   "doc_type": "audit_report",
+   "status": "current",
+   "path": "reports/2026-30.md"
+  },
+  {
+   "id": "2026-31",
+   "title": "Annual Comprehensive Financial Report For the Fiscal Year Ended June 30, 2026, Contract Audit",
+   "doc_type": "audit_report",
+   "status": "current",
+   "path": "reports/2026-31.md"
+  },
+  {
+   "id": "2026-33",
+   "title": "Veterans' Loan Program Annual Financial Report An Enterprise Fund for the Year Ending June 30, 2026",
+   "doc_type": "audit_report",
+   "status": "current",
+   "path": "reports/2026-33.md"
   }
  ],
  "edges": [
@@ -5443,6 +5478,61 @@
    "from": "2026-27",
    "type": "references_external",
    "to": "OAR 581-003-0030"
+  },
+  {
+   "from": "2026-28",
+   "type": "references_external",
+   "to": "ORS 276A.300"
+  },
+  {
+   "from": "2026-28",
+   "type": "references_external",
+   "to": "ORS 192.345"
+  },
+  {
+   "from": "2026-29",
+   "type": "references_external",
+   "to": "ORS 243.302"
+  },
+  {
+   "from": "2026-30",
+   "type": "references_external",
+   "to": "ORS 98.302"
+  },
+  {
+   "from": "2026-31",
+   "type": "references_external",
+   "to": "ORS 461.500"
+  },
+  {
+   "from": "2026-31",
+   "type": "references_external",
+   "to": "ORS 461.548"
+  },
+  {
+   "from": "2026-31",
+   "type": "references_external",
+   "to": "ORS 461.510"
+  },
+  {
+   "from": "2026-31",
+   "type": "references_external",
+   "to": "ORS 293.726"
+  },
+  {
+   "from": "2026-31",
+   "type": "references_external",
+   "to": "ORS 238.420"
+  },
+  {
+   "from": "2026-31",
+   "type": "references_external",
+   "to": "ORS 238.415"
+  },
+  {
+   "from": "2026-33",
+   "type": "references_external",
+   "to": "ORS 407.095"
   }
  ]
 }

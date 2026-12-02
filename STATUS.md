@@ -1,6 +1,6 @@
 # STATUS — Oregon Audits — Secretary of State Audits Division
 
-Generated 2026-11-18. Non-authoritative; see DISCLAIMER.md.
+Generated 2026-12-02. Non-authoritative; see DISCLAIMER.md.
 
 ## Documents by type
 

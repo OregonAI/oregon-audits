@@ -4,9 +4,9 @@
     "manifest": {
       "archive_unreadable": 0,
       "changed": 16,
-      "checked": 249,
+      "checked": 250,
       "fetch_failed": 0,
-      "no_baseline": 0,
+      "no_baseline": 1,
       "unchanged": 233,
       "unreadable_json": 0,
       "watch_path_missing": 0
@@ -1760,14 +1760,21 @@
       "id": "2026-27",
       "outcome": "unchanged",
       "url": "https://sos.oregon.gov/audits/Documents/2026-27.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "2026-28",
+      "outcome": "no_baseline",
+      "url": "https://sos.oregon.gov/audits/Documents/2026-28.pdf"
     }
   ],
   "totals": {
     "archive_unreadable": 0,
     "changed": 16,
     "fetch_failed": 0,
-    "no_baseline": 0,
-    "total": 249,
+    "no_baseline": 1,
+    "total": 250,
     "unchanged": 233,
     "unreadable_json": 0,
     "watch_path_missing": 0

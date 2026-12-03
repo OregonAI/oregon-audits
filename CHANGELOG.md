@@ -6,6 +6,25 @@ Repo-curation dates only — official effective dates live in frontmatter.
 
 ## [Unreleased]
 
+### Fixed
+- 2026-12-03 — `## Agency response` no longer quotes the highlights sheet's footer (#70).
+  Measured across all 254 reports: five held the footer line "Read the full audit report at
+  sos.oregon.gov/audits" (**2026-19**, **2026-20**, **2026-26**, **2026-27**, **2026-28**), one
+  held only a pointer ("See agency response on page 18.", **2020-25**), and **45** more said
+  "scanned letter, no text layer" or "none indicated" although the response letter is in the
+  snapshot text. Cause confirmed in `src/ingest_audits.py`: `RESPONSE_HEAD` matched the label on
+  the highlights sheet (its body is a call to action, sometimes the QR-code line, which the
+  Title-Case stop rule turned into an empty section), and no finder looked for the letter
+  itself. `find_response()` now takes the appended letter, located by its own opener ("written
+  response to the Audits Division"), from the salutation to the division's back matter, and a
+  heading label only when its body is not the footer or a bare pointer. 52 reports regenerated
+  from their committed snapshots with the new `--from-snapshots` mode (no fetching): the
+  section and the `agency_response` field changed (plus the one `At a glance` line that
+  restates the field); every other byte is as before. `agency_response` moved
+  `present_not_extracted`/`none_indicated` to `present_in_text` in 46 reports and
+  `present_in_text` to `present_not_extracted` in **2020-25**. The 60-line cap on the quoted
+  response is removed, since a truncated letter under that heading read as the whole response.
+
 ### Added
 - 2026-12-02 — five reports ingested verbatim with `src/ingest_audits.py`, bringing the corpus
   level with its manifest (254 of 254): **2026-28** (Department of Administrative Services,

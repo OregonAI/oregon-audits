@@ -1,0 +1,3142 @@
+Annual Financial Report
+Enterprise Funds of
+the State of Oregon
+Housing and Community Services
+Department
+For the Year Ended June 30, 2026
+Andrea Bell
+Director
+Matthew Harris
+Chief Financial Officer
+Prepared by:
+Roger Schmidt
+Angie Cleveland
+Lindsay Lott
+Table of Contents
+Financial Section
+Independent Auditor’s Report ........................................................................................................................................... 2
+Basic Financial Statements:
+Statement of Net Position .............................................................................................................................................. 6
+Statement of Revenues, Expenses, and Changes in Fund Net Position ......................................................................... 8
+Statement of Cash Flows ............................................................................................................................................. 10
+Notes to the Financial Statements ................................................................................................................................ 12
+Supplementary Information:
+Combining Schedules - Housing Finance Fund:
+Combining Statement of Net Position - Housing Finance Fund ........................................................................... 34
+Combining Statement of Revenues, Expenses, and Changes in Fund Net Position - Housing Finance Fund ...... 38
+Combining Statement of Cash Flows - Housing Finance Fund ............................................................................ 40
+Statistical Section
+Assets, Deferred Outflows of Resources, Liabilities, Deferred Inflows of Resources, and Net Position ........................ 46
+Revenues, Expenses, and Changes in Fund Net Position ................................................................................................ 50
+Cash Flows ...................................................................................................................................................................... 52
+Legal Debt Margin Information ...................................................................................................................................... 54
+Ratio of Outstanding Debt ............................................................................................................................................... 55
+Demographic and Economic Data - State of Oregon ...................................................................................................... 56
+Employment Data - State of Oregon ............................................................................................................................... 57
+Principal Program Loan Interest Payers .......................................................................................................................... 58
+Single-Family Mortgage Program New Mortgage Loans Financed ................................................................................ 59
+Single-Family Mortgage Program New Mortgage Loans Financed Average Loan Amount versus Oregon Median
+Household Income ....................................................................................................................................................... 60
+Single-Family Mortgage Program Mortgage Loans Paid Off ......................................................................................... 61
+Loans Outstanding - By Interest Rate ............................................................................................................................. 62
+Loans Outstanding - By Monthly Payment Amount ....................................................................................................... 63
+Loans Outstanding - By County ...................................................................................................................................... 64
+Number of Employees ..................................................................................................................................................... 66
+Other Reports
+Independent Auditor’s Report on Internal Control over Financial Reporting and on Compliance and Other Matters .......... 68
+Financial Section
+Steve
+Bergmann
+Division Director
+255 Capitol St NE, Ste 180
+Salem, Oregon 97310
+Tobias Read Michael Kaplan Information (503) 986-2255
+Oregon Secretary of State  Deputy Secretary of State sos.oregon.gov/audits
+Independent Auditor’s Report
+The Honorable Tina Kotek
+Governor of Oregon
+Andrea Bell, Executive Director
+Oregon Housing and Community Services Department
+Report on the Audit of the Financial Statements
+Opinion
+We have audited the ﬁnancial statements of the Elderly and Disabled Housing Fund and the Housing
+Finance Fund, which collectively comprise the Housing and Community Services Fund, an enterprise fund
+of the State of Oregon, Housing and Community Services Department (department) as of and for the year
+ended June 30, 2026, and the related notes to the ﬁnancial statements, as listed in the table of contents.
+In our opinion, the accompanying ﬁnancial statements referred to above present fairly , in all material
+respects, the ﬁnancial position of the Housing and Community Services Fund, as of June 30, 2026, and the
+changes in its ﬁnancial position and cash ﬂows for the year then ended in accordance with accounting
+principles generally accepted in the United States of America.
+Basis for Opinion
+We conducted our audit in accordance with auditing standards generally accepted in the United States of
+America (GAAS) and the standards applicable to ﬁnancial audits contained in Government Auditing
+Standards, issued by the Comptroller General of the United States. Our responsibilities under those
+standards are further described in the Auditor’s Responsibilities for the Audit of the Financial Statements
+section of our report. We are required to be independent of the department, and to meet our other ethical
+responsibilities, in accordance with the relevant ethical requirements relating to our audit. We believe that
+the audit evidence we have obtained is suǆcient and appropriate to provide a basis for our opinion.
+Emphasis of Matter
+As discussed in Note 1, the ﬁnancial statements present only the Housing and Community Services Fund,
+and do not purport to, and do not, present fairly the ﬁnancial position of the State of Oregon or Oregon
+Housing and Community Services Department, as of June 30, 2026, the changes in its ﬁnancial position or
+its cash ﬂows for the year then ended in accordance with accounting principles generally accepted in the
+United States of America. Our opinion is not modiﬁed with respect to this matter .
+Audits Division
+Responsibilities of Management for the Financial Statements
+Management is responsible for the preparation and fair presentation of these ﬁnancial statements in
+accordance with accounting principles generally accepted in the United States of America, and for the
+design, implementation, and maintenance of internal control relevant to the preparation and fair
+presentation of ﬁnancial statements that are free from material misstatement, whether due to fraud or error .
+Auditor’s Responsibility for the Audit of the Financial Statements
+Our objectives are to obtain reasonable assurance about whether the ﬁnancial statements as a whole are
+free from material misstatement, whether due to fraud or error , and to issue an auditor’s report that includes
+our opinion. Reasonable assurance is a high level of assurance but is not absolute assurance and therefore
+is not a guarantee that an audit conducted in accordance with GAAS and Government Auditing Standards
+will always detect a material misstatement when it exists. The risk of not detecting a material misstatement
+resulting from fraud is higher than for one resulting from error , as fraud may involve collusion, forgery ,
+intentional omissions, misrepresentations, or the override of internal control. Misstatements are
+considered material if there is a substantial likelihood that, individually or in the aggregate, they would
+inﬂuence the judgment made by a reasonable user based on the ﬁnancial statements.
+In performing an audit in accordance with GAAS and Government Auditing Standards, we
+ exercise professional judgment and maintain professional skepticism throughout the audit.
+ identify and assess the risks of material misstatement of the ﬁnancial statements, whether due to
+fraud or error , and design and perform audit procedures responsive to those risks. Such
+procedures include examining, on a test basis, evidence regarding the amounts and the
+disclosures in the ﬁnancial statements.
+ obtain an understanding of internal control relevant to the audit in order to design audit procedures
+that are appropriate in the circumstances, but not for the purpose of expressing an opinion on the
+eǅectiveness of the department’s internal control. Accordingly , no such opinion is expressed.
+ evaluate the appropriateness of accounting policies used and the reasonableness of signiﬁcant
+accounting estimates made by management, as well as evaluate the overall presentation of the
+ﬁnancial statements.
+ Conclude whether , in our judgment, there are conditions or events, considered in the aggregate,
+that raise substantial doubt about the department’s ability to continue as a going concern for a
+reasonable period of time.
+We are required to communicate with those charged with governance regarding, among other matters, the
+planned scope and timing of the audit, signiﬁcant audit ﬁndings, and certain internal control-related matters
+that we identiﬁed during the audit.
+Supplementary Information
+Our audit was conducted for the purpose of forming an opinion on the ﬁnancial statements that collectively
+comprise the Housing and Community Services Fund’s basic ﬁnancial statements. The combining
+ﬁnancial statements are presented for purposes of additional analysis and are not a required part of the
+basic ﬁnancial statements. Such information is the responsibility of management and was derived from and
+Audits Division
+relates directly to the underlying accounting and other records used to prepare the basic ﬁnancial
+statements. The information has been subjected to the auditing procedures applied in the audit of the basic
+ﬁnancial statements and certain additional procedures, including comparing and reconciling such
+information directly to the underlying accounting and other records used to prepare the basic ﬁnancial
+statements or to the basic ﬁnancial statements themselves, and other additional procedures in accordance
+with auditing standards generally accepted in the United States of America. In our opinion, the combining
+ﬁnancial statements is fairly stated, in all material respects, in relation to the basic ﬁnancial statements as a
+whole.
+Other Information
+Management is responsible for the other information included in the report. The other information
+comprises the statistical section but does not include the basic ﬁnancial statements and our auditor’s
+report thereon. Our opinion on the basic ﬁnancial statements does not cover the other information, and we
+do not express an opinion or any form of assurance thereon.
+In connection with our audit of the basic ﬁnancial statements, our responsibility is to read the other
+information and consider whether a material inconsistency exists between the other information and the
+basic ﬁnancial statements, or the other information otherwise appears to be materially misstated. If, based
+on the work performed, we conclude that an uncorrected material misstatement of the other information
+exists, we are required to describe it in our report.
+Other Reporting Required by
+In
+accordance with Government Auditing Standards, we have also issued our report dated October 30,
+2026, on our consideration of the department’s internal control over ﬁnancial reporting and on our tests of
+its compliance with certain provisions of laws, regulations, contracts, and grant agreements and other
+matters. The purpose of that report is solely to describe the scope of our testing of internal control over
+ﬁnancial reporting and compliance and the results of that testing, and not to provide an opinion on the
+eǅectiveness of the department’s internal control over ﬁnancial reporting or on compliance. That report is
+an integral part of an audit performed in accordance with Government Auditing Standards in considering
+the department’s internal control over ﬁnancial reporting and compliance.
+State of Oregon
+October 30, 2026
+[THIS PAGE INTENTIONALLY LEFT BLANK]
+Oregon Housing & Community Services Department
+Statement of Net Position
+Proprietary Funds
+June 30, 2026
+Business-Type Activities - Enterprise Funds
+Elderly and
+Disabled Housing
+Housing Finance
+Fund Fund Total
+Assets and Deferred Outflows of Resources
+Assets
+Current Assets
+Cash and Cash Equivalents 1,417,747$         43,451,611$       44,869,358$
+Cash and Cash Equivalents - Restricted 1,929,156           70,669,312         72,598,468
+Investments - Restricted -                         36,441,554         36,441,554
+Securities Lending Cash Collateral 88,897                66,171                155,068
+Accounts Receivable 1,425                  431,520              432,945
+Accrued Interest Receivable 263,759              6,764,656           7,028,415
+Interfund Receivable 111,858              12,859                124,717
+Due from Governmental Funds 51,464                257,706              309,170
+Loans Receivable 2,849,834           27,683,800         30,533,634
+Acquired Property -                         959,402              959,402
+Total Current Assets 6,714,140           186,738,591       193,452,731
+Noncurrent Assets
+Cash and Cash Equivalents - Restricted 71,821,893         43,332,895         115,154,788
+Investments - Restricted 1,202,237           460,086,375       461,288,612
+Accounts Receivable -                         40,825                40,825
+Loans Receivable 29,884,055         878,429,721       908,313,776
+Swap Fair Value Asset -                         16,847,641         16,847,641
+Other Derivative Instruments -                         94,853                94,853
+Net Other Postemployment Benefits Asset 15,612                218,441              234,053
+Capital Assets (Net) 37,129                643,863              680,992
+Total Noncurrent Assets 102,960,926       1,399,694,614    1,502,655,540
+Total Assets 109,675,066       1,586,433,205    1,696,108,271
+Deferred Outflows of Resources
+Loss on Debt Refundings -                         201,052              201,052
+Related to Pensions 305,171              5,544,422           5,849,593
+Related to Other Postemployment Benefits 2,830                  32,968                35,798
+Total Deferred Outflows of Resources 308,001              5,778,442           6,086,443
+Total Assets and Deferred Outflows of Resources 109,983,067$     1,592,211,647$  1,702,194,714$
+The accompanying notes are an integral part of the financial statements. Continued on the next page
+Continued from the previous page
+Business-Type Activities - Enterprise Funds
+Liabilities, Deferred Inflows of Resources, and Net Position
+Liabilities
+Current Liabilities
+Accounts Payable $
+Accrued Interest Payable
+Obligations Under Securities Lending
+Interfund Payable
+Due to Governmental Funds
+Unearned Revenue
+Compensated Absences Payable
+Subscription-Based IT Arrangement Obligations
+Bonds Payable
+Pension-related Debt Payable
+Elderly and
+Disabled Housing
+Housing Finance
+Fund Fund Total
+6,998 $ 1,494,083 $ 1,501,081
+328,706 24,387,542 24,716,248
+88,897 66,171 155,068
+12,859 111,858 124,717
+5,816 840,635 846,451
+25,876 225,801 251,677
+24,338 591,922 616,260
+12,558 309,797 322,355
+1,160,000 58,120,000 59,280,000
+5,185 18,576 23,761
+Total Current Liabilities 1,671,233 86,166,385 87,837,618
+Noncurrent Liabilities
+Compensated Absences Payable 50,548 1,229,377 1,279,925
+Subscription-Based IT Arrangement Obligations 12,091 114,806 126,897
+Bonds Payable 15,609,783 1,237,085,433 1,252,695,216
+Arbitrage Rebate Liability - 6,937,291 6,937,291
+Pension-related Debt Payable 11,486 41,155 52,641
+Net Pension Liability 800,980 11,207,732 12,008,712
+Total Other Postemployment Benefits Liability (PEBB) 19,640 215,800 235,440
+Total Noncurrent Liabilities
+Total Liabilities
+16,504,528
+18,175,761
+1,256,831,594
+1,342,997,979
+1,273,336,122
+1,361,173,740
+Deferred Inflows of Resources
+Accumulated Increase in Fair Value
+of Hedging Derivatives - 16,847,641 16,847,641
+Deferred Loan Origination Fees 176,436 3,526,471 3,702,907
+Related to Pensions 45,633 638,508 684,141
+Related to Other Postemployment Benefits 6,269 73,393 79,662
+Total Deferred Inflows of Resources 228,338 21,086,013 21,314,351
+Net Position
+Net Investment in Capital Assets 12,481 219,260 231,741
+Restricted for Residential Assistance - 1,214,098 1,214,098
+Restricted for Other Postemployment Benefits 15,611 218,441 234,052
+Restricted by Trust Indentures 90,402,973 179,543,205 269,946,178
+Unrestricted 1,147,903 46,932,651 48,080,554
+Total Net Position
+Total Liabilities, Deferred Inflows
+of Resources, and Net Position $
+91,578,968
+109,983,067
+228,127,655
+$ 1,592,211,647
+319,706,623
+$ 1,702,194,714
+The accompanying notes are an integral part of the financial statements.
+Oregon Housing & Community Services Department
+Statement of Revenues, Expenses, and Changes in Fund Net Position
+Proprietary Funds
+For the Year Ended June 30, 2026
+Business-Type Activities - Enterprise Funds
+Elderly and
+Disabled Housing
+Housing Finance
+Fund Fund Total
+Operating Revenues
+Interest on Loans $ 1,447,472 $ 40,187,162 $ 41,634,634
+Administrative Charges and Fees 99,128 9,024,009 9,123,137
+Low Income Housing Tax Credit Fees - 6,093,596 6,093,596
+Gain on Sale of Foreclosed Property - 213,771 213,771
+Miscellaneous Revenue 1,734 741,004 742,738
+Total Operating Revenues 1,548,334 56,259,542 57,807,876
+Operating Expenses
+Personal Services 868,030 18,415,999 19,284,029
+Services and Supplies 259,112 4,604,101 4,863,213
+Mortgage Service Fees 9,699 3,323,434 3,333,133
+Foreclosure Costs - 80,593 80,593
+Other Related Program Expenses - 3,350,116 3,350,116
+Depreciation/Amortization 8,867 169,994 178,861
+Bad Debt Expense - 26,442 26,442
+Total Operating Expenses 1,145,708 29,970,679 31,116,387
+Operating Income 402,626 26,288,863 26,691,489
+NonCapital Subsidies
+Transfers from Other Funds - 3,900,000 3,900,000
+Transfers to Other State Agencies (23,716) (494,114) (517,830)
+Total NonCapital Subsidies (23,716) 3,405,886 3,382,170
+Operating Income and NonCapital Subsidies 378,910 29,694,749 30,073,659
+Other Nonoperating Revenues (Expenses)
+Investment Income 3,175,305 25,414,606 28,589,911
+Other Derivative Income - 45,428 45,428
+Bond Issuance Costs - (1,811,660) (1,811,660)
+Interest Expense - Bonds (802,503) (45,147,460) (45,949,963)
+Interest Expense - Securities Lending (19,994) (22,906) (42,900)
+Interest Expense - Pension-related Debt (2,171) (7,778) (9,949)
+Interest Expense - Subscription-Based IT Assets (509) (12,755) (13,264)
+Gain (Loss) on Debt Extinguishment - 3,015,808 3,015,808
+Gain (Loss) on Disposition of Capital Assets (11) (308) (319)
+Total Other Nonoperating Revenues (Expenses) 2,350,117 (18,527,025) (16,176,908)
+Increase (Decrease) in Fund Net Position 2,729,027 11,167,724 13,896,751
+Fund Net Position - Beginning 88,849,941 216,959,931 305,809,872
+Fund Net Position - Ending $ 91,578,968 $ 228,127,655 $ 319,706,623
+The accompanying notes are an integral part of the financial statements.
+[THIS PAGE INTENTIONALLY LEFT BLANK]
+Oregon Housing & Community Services Department
+Statement of Cash Flows
+Proprietary Funds
+For the Year Ended June 30, 2026
+Business-Type Activities - Enterprise Funds
+Elderly and
+Disabled Housing
+Housing Finance
+Fund Fund Total
+Cash Flows from Operating Activities
+Received from Customers
+Program Loan Principal Repayments
+Program Loan Interest Received
+Program Loans Made
+Payments to Employees for Services
+Payments to Suppliers for Goods and Services
+Other Receipts (Payments)
+$ 97,702 $ 14,829,264 $ 14,926,966
+2,141,095 73,068,744 75,209,839
+1,458,633 39,764,679 41,223,312
+- (6,836,583) (6,836,583)
+(833,804) (17,063,704) (17,897,508)
+(267,697) (7,859,582) (8,127,279)
+(7,114) (2,482,855) (2,489,969)
+Net Cash Provided (Used) in Operating Activities 2,588,815 93,419,963 96,008,778
+Cash Flows from Noncapital Financing Activities
+Proceeds from Bond Sales
+Principal Payments - Bonds
+Interest Payments - Bonds
+Bond Issuance Costs
+Other Derivative Receipts
+Principal Payments - Pension-related Debt
+Interest Payments - Pension-related Debt
+Transfers from Other Funds
+Transfers to Other State Agencies
+Net Cash Provided (Used) in Noncapital Financing Activities
+-
+(1,155,000)
+(826,035)
+-
+-
+(5,748)
+(2,171)
+-
+(22,570)
+(2,011,524)
+189,601,472
+(82,585,000)
+(43,211,147)
+(1,959,253)
+16,042
+(20,596)
+(7,778)
+3,900,000
+(473,857)
+65,259,883
+189,601,472
+(83,740,000)
+(44,037,182)
+(1,959,253)
+16,042
+(26,344)
+(9,949)
+3,900,000
+(496,427)
+63,248,359
+Cash Flows from Capital and Related Financing Activities
+Subscription-Based IT Arrangement Principal Payments
+Subscription-Based IT Arrangement Interest Payments
+Net Cash Provided (Used) in Capital and Related Financing Activities
+(18,430)
+(975)
+(19,405)
+(256,072)
+(21,176)
+(277,248)
+(274,502)
+(22,151)
+(296,653)
+Cash Flows from Investing Activities
+Purchase of Investments - (629,368,155) (629,368,155)
+Proceeds from Sales and Maturities of Investments - 335,485,806 335,485,806
+Interest on Cash and Investments 3,170,037 19,706,315 22,876,352
+Investment Income on Securities Lending 19,994 22,906 42,900
+Interest Paid on Securities Lending (19,994) (22,906) (42,900)
+Net Cash Provided (Used) in Investing Activities 3,170,037 (274,176,034) (271,005,997)
+Net Increase (Decrease) in Cash and Cash Equivalents 3,727,923 (115,773,436) (112,045,513)
+Cash and Cash Equivalents Balance - Beginning 71,440,873 273,227,254 344,668,127
+Cash and Cash Equivalents Balance - Ending $ 75,168,796 $ 157,453,818 $232,622,614
+Cash and Cash Equivalents $ 1,417,747 $ 43,451,611 $ 44,869,358
+Cash and Cash Equivalents - Restricted (Current) 1,929,156 70,669,312 72,598,468
+Cash and Cash Equivalents - Restricted (Noncurrent) 71,821,893 43,332,895 115,154,788
+Total Cash and Cash Equivalents $ 75,168,796 $ 157,453,818 $232,622,614
+The accompanying notes are an integral part of the financial statements. Continued on the next page
+Continued from the previous page
+Reconciliation of Operating Income to
+Net Cash Provided by Operating Activities
+Operating Income
+Adjustments to Reconcile Operating Income to
+Net Cash Provided by Operating Activities
+Capital Asset Depreciation/Amortization
+Pension-related Debt Actuarial Valuation Adjustment
+(Increase)/Decrease in Assets:
+Loan Interest Receivable
+Accounts Receivable
+Interfund Receivable
+Due from Governmental Funds
+Prepaid Expenses
+Loans Receivable
+Acquired Property
+Net Other Postemployment Benefits Asset
+(Increase)/Decrease in Deferred Outflows of Resources:
+Related to Pensions
+Related to Other Postemployment Benefits
+Increase/(Decrease) in Liabilities:
+Accounts Payable
+Interfund Payable
+Due to Governmental Funds
+Due to Other Governments
+Unearned Revenue
+Compensated Absences Payable
+Net Pension Liability
+Total Other Postemployment Benefits Liability
+Increase/(Decrease) in Deferred Inflows of Resources:
+Deferred Loan Origination Fees
+Related to Pensions
+Related to Other Postemployment Benefits
+Net Cash Provided (Used) in Operating Activities
+Noncash Investing, Capital, and Financing Activities
+Net Change in Fair Value of Investments
+Foreclosed Property
+Loan Modifications
+Subscription-Based IT Arrangement Obligationss Initiated
+Total Noncash Investing, Capital, and Financing Activities
+Business-Type Activities - Enterprise Funds
+Elderly and
+Disabled
+Housing
+Fund
+Housing
+Finance
+Fund Total
+$ 402,626 $ 26,288,863 $ 26,691,489
+8,867
+(1,734)
+169,994
+(6,215)
+178,861
+(7,949)
+10,230
+(1,425)
+(109,772)
+49,012
+-
+2,141,095
+-
+(274)
+169,457
+(337,808)
+(8,364)
+(13,395)
+12,452
+67,082,386
+(715,400)
+(22,012)
+179,687
+(339,233)
+(118,136)
+35,617
+12,452
+69,223,481
+(715,400)
+(22,286)
+26,700
+(170)
+(1,162,891)
+(96)
+(1,136,191)
+(266)
+(8,005)
+8,364
+(6,199)
+-
+25,870
+27,642
+54,011
+4,941
+91,615
+109,772
+707,479
+(207,320)
+(49,992)
+248,365
+1,641,552
+38,636
+83,610
+118,136
+701,280
+(207,320)
+(24,122)
+276,007
+1,695,563
+43,577
+(24,939)
+(17,349)
+(676)
+$ 2,588,815 $
+(436,983)
+(168,075)
+(12,057)
+93,419,963
+(461,922)
+(185,424)
+(12,733)
+$ 96,008,778
+$ (14,885)
+-
+-
+30,487
+$ 9,046,643
+1,791,624
+163,991
+507,610
+$ 9,031,758
+1,791,624
+163,991
+538,097
+$ 15,602 $ 11,509,868 $ 11,525,470
+The accompanying notes are an integral part of the financial statements.
+Oregon Housing & Community Services Department
+Notes to the Financial Statements
+Enterprise Funds
+June 30, 2026
+NOTE 1.  Summary of Significant Accounting Policies
+The accompanying financial statements of the Oregon Housing and Community Services Department (OHCSD) have been
+prepared in conformity with generally accepted accounting principles as prescribed by the Governmental Acc ounting
+Standards Board (GASB).
+A.  Reporting Entity
+OHCSD is a part of the State of Oregon reporting entity. OHCSD currently operates under the provisions of
+Sections 456.515 to 456.725 of the Oregon Revised Statutes.
+Through sales of bonds, OHCSD finances home ownership and multi -family housing units for elderly, disabled,
+and lower to moderate income persons. OHCSD has issued revenue bonds for the Single-Family Mortgage
+Program (Mortgage Revenue Bonds) and Multifamily Housing Revenue Bonds. OHCSD has issued State of
+Oregon general obligation bonds for the Elderly and Disabled Housing Program. State of Oregon general
+obligation bonds are authorized by Oregon Constitution Article XI-I(2).
+The financial statements and notes include only the bonded debt financial activity of OHCSD ’s housing bond
+programs. OHCSD operates governmental fund programs which are not included in this report.
+B.  Basis of Presentation - Fund Accounting
+OHCSD programs and accounts are organized by "funds," each of which is a separate accounting entity. Each
+major program utilizes a separate set of self-balancing accounts to record the assets, deferred outflows, liabilities,
+deferred inflows, net position, revenues, and expenses of their activities. OHCSD’s housing bond programs are
+classified in proprietary funds.  Proprietary funds contain two types of funds: Enterprise Funds and Internal
+Service Funds. All housing bond programs of OHCSD are accounted for in the Enterprise Funds.
+Enterprise Funds account for operations that are financed and operated in a manner similar to private business
+enterprises. OHCSD utilizes two enterprise funds which are differentiated primarily by the type of bond financing
+employed to support their respective programs:
+(1) The Elderly and Disabled Housing Fund accounts for programs that are supported by State of Oregon General
+Obligation Bonds. Bond proceeds are used to finance elderly housing and residential facilities for elderly
+households, disabled persons, and their family members. OHCSD is responsible for  the administration of this
+program.
+(2) The Housing Finance Fund accounts for programs that are supported by revenue bond financing, including
+the Multifamily Housing and Single-Family Mortgage Programs. Revenue bond proceeds are used to finance
+home ownership and multi-family units for lower and moderate income persons. Also part of the Housing
+Finance Fund are the Combined Program Account and the Housing Finance Account. The Combined
+Program Account is maintained to act as a reserve against possible deficiencies that ma y arise in the payment
+of debt service or related expenses of the Single-Family Mortgage Program. General and administrative costs
+of these programs are accounted for in the Housing Finance Account. In addition, fees or other monies
+received by OHCSD in carrying out the responsibilities outlined under Oregon Revised Statu tes 456.548 to
+456.725 are also included in the Housing Finance Account.
+C.  Measurement Focus and Basis of Accounting
+The accounting and financial reporting treatment applied to a fund is determined by its measurement focus. All
+proprietary funds are accounted for using the flow of economic resources measurement focus and are maintained
+on the accrual basis of accounting. Under the accrual basis of accounting, revenues are recognized when earned
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+and expenses are recorded at the time related liabilities are incurred. All assets and liabilities associated with the
+operations of these funds are included on the Statement of Net Position. Assets and liabilities are segregated
+between current and non-current. Net Position is segregated into Net Investment in Capital Assets, Restricted, and
+Unrestricted. The Proprietary fund Statement of Revenues, Expenses, and Changes in Fund Net Position presents
+increases (e.g., revenues) and decreases (e.g., expenses) in net position. This statement segregates operating
+revenues, operating expenses, noncapital subsidies, and nonoperating revenues and expenses.
+D.  Budgets
+The Oregon Legislature approves budgets for a biennial period. Operating expenses are subject to limitation and
+bond related expenses are subject to administrative limitation. Both types of limitation lapse at the end of the
+biennium. Budgets are adopted on a basis which differs from generally accepted accounting principles and
+financial reporting standards in the treatment of bond proceeds and loan purchases. For budgetary purposes, these
+transactions are treated on a cash basis and other operating revenues and expenses are on an accrual basis.
+E.  Cash Equivalents
+For purposes of the Statement of Cash Flows, all OHCSD moneys held in the State Treasury Oregon Short -Term
+Fund and moneys held in money market mutual funds are considered to be cash equivalents. The money market
+mutual funds do not have a floating net asset value (NAV). OHCSD records investments with original maturities
+of three months or less as investments, not cash equivalents.
+F.  Investments
+OHCSD’s investments are stated at fair value. Investment fair value is determined using quoted market prices  or
+quoted market prices for similar investments.
+G.  Receivables
+Receivables included are amounts due that represent revenues earned or accrued in the current period. Types
+included in this classification relate to interest, mortgage loans receivable, and other miscellaneous receivables.  If
+the last day or days of the fiscal year are on a weekend and an investment matures that weekend, an accounts
+receivable in the amount of the matured investment is included in the Statement of Net Position .
+H.  Short-term Interfund Receivable/Payable and Due from/to Governmental Funds
+During the course of operations, transactions occur between individual funds for various reasons. Receivable and
+payable transactions between OHCSD’s enterprise funds are classified as "Interfund Receivable" and "Interfund
+Payable" on the Statement of Net Position. Receivables and payables between OHCSD’s enterprise funds and
+OHCSD’s governmental funds are classified as “Due from Governmental Funds” and “Due to Governmental
+Funds” on the Statement of Net Position.
+I.  Acquired Property
+Acquired properties resulting from mortgage foreclosures are stated at the cost. Cost is defined as the outstanding
+balance of the mortgage loan, plus major repairs, less any mortgage insurance payments received. Costs relating to
+the acquisition of such properties are charged to expense as they are incurred.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+J.  Capital Assets
+Capital assets are reported at historical cost or estimated historical cost if the original cost is not determinable.
+Donated capital assets are reported at their estimated fair market value at the time received. Capital assets costing
+less than $10,000 or having a useful life of less than one year are not capitalized.
+Amortization of leases or subscription-based information technology arrangements (SBITA) is charged as an
+expense over the length of the lease or SBITA agreement using the straight -line method. Depreciation or
+amortization of other capital assets is charged as an expense over the estimated useful life using the straight -line
+method. The estimated useful life of OHCSD’s other capital assets is from three to ten years.
+K.  Rebatable Arbitrage
+Internal Revenue Code (IRC) Section 148(f) requires issuers of tax-exempt bonds to rebate investment income
+earned from bond proceeds that exceeds limits established for each bond issue. These limits are based on the bond
+yield as calculated for federal tax purposes for each bond issue and are subject to certain exceptions. Arbitrage
+rebate payments are due not later than 60 days after the end of the fifth anniversary of each bond issue (or other
+date in compliance with IRC Section 148(f)) and every five years thereafter in an amount at least equal to 90 % of
+the calculated arbitrage liability. Final arbitrage rebate payments are due not later than 60 days after the final
+retirement of all bonds in an issue in an amount equal to 100% of the calculated arbitrage liability. OHCSD
+records rebatable arbitrage as a reduction of investment revenue.
+L.  Compensated Absences
+A compensated absence liability is recognized for leave that has not been used if the leave is leave for which an
+employee has performed the services required to earn the leave, the leave accumulates, and the leave is more likely
+than not to be used for time off or otherwise paid in cash or settled through noncash means.
+M.  Bond Discounts and Premiums
+Bond discount or premium arising from the sale of serial or term bonds is charged or credited to interest expense
+over the life of the related bond issue using the bonds-outstanding method of amortization. The removal of
+unamortized bond discount or bond premium for bonds that are called is recorded in Gain (Loss) on Debt
+Extinguishment on the Statement of Revenues, Expenses, and Changes in Fund Net Position. Bond discounts and
+premiums are included in Bonds Payable on the Statement of Net Position.
+N.  Deferred Debt Refundings
+Deferred debt refunding gains or losses are amortized over the shorter of the life of the new debt or the remaining
+life of the old debt using the bonds-outstanding method of amortization. The bonds-outstanding method of
+amortization most closely approximates the effective-interest method. The removal of unamortized deferred debt
+refunding gains or losses for bonds that are called is recorded in Gain (Loss) on Debt Extinguishment on the
+Statement of Revenues, Expenses, and Changes in Fund Net Position. Loss on Debt Refundings is shown as a
+Deferred Outflow of Resources and Gain on Debt Refundings is shown as a Deferred Inflow of Resources on the
+Statement of Net Position.
+O.  Deferred Loan Origination Fees
+Loan origination fees related to points are deferred and recognized as an adjustment to interest revenue over the
+life of the loan. Deferred loan origination fees are amortized using the interest method and are shown as a Deferred
+Inflow of Resources and on the Statement of Net Position.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+P.  Restricted Assets
+The use of all cash, cash equivalents, and investments of the Enterprise Fund are generally restricted as to purpose
+and use by the Bond Declarations and Indentures of Trust. The bond program funds are restricted for acquisition of
+loans, payment of debt service, and payment of operating costs. Individual reserve accounts have been established
+to meet certain requirements and the balances of these accounts as of June 30, 2026 were sufficient to meet all
+legal requirements. When both restricted and unrestricted resources are available to use, it is OHCSD’s policy to
+use restricted resources before using unrestricted resources.
+Q.  Operating Revenues and Expenses
+Statement No. 103 of the Governmental Accounting Standards Board defines operating revenues and expenses as
+all revenues and expenses other than nonoperating revenue and expenses. Nonoperating revenue s and expenses
+include investment income, revenues and expenses related to financing, interest expenses, and the gain or loss on
+the disposition of capital assets.
+R.  Changes in Accounting Principle
+For the fiscal year ended June 30, 2026, OHCSD implemented the parts of t he following new accounting standards
+issued by the Governmental Accounting Standards Board (GASB) that apply to proprietary funds.
+GASB Statement No. 103, Financial Reporting Model Improvements - This Statement requires that the proprietary
+fund statement of revenues, expenses, and changes in fund net position continue to distinguish between operating
+and nonoperating revenues and expenses. Operating revenues and expenses are defined as revenues  and expenses
+other than nonoperating revenues and expenses. Nonoperating revenues and expenses are defined as (1) subsidies
+received and provided, (2) contributions to permanent and term endowments, (3) revenues and expenses related to
+financing, (4) resources from the disposal of capital assets and inventory, and (5) investment income and expenses.
+In addition to the subtotals currently required in a proprietary fund statement of revenues, expenses, and changes
+in fund net position, this Statement requires that a subtotal for operating income (loss) and noncapital subsidies be
+presented before reporting other nonoperating revenues and expenses. Subsidies are defined as (1) resources
+received from another party or fund (a) for which the proprietary fund does not provide goods and services to the
+other party or fund and (b) that directly or indirectly keep the proprietary fund’s current or future fees and charges
+lower than they would be otherwise, (2) resources provided to another party or fund (a) for which the other party
+or fund does not provide goods and services to the proprietary fund and (b) that  are recoverable through the
+proprietary fund’s current or future pricing policies, and (3) all other transfers.
+GASB Statement No. 104, Disclosure of Certain Capital Assets - This Statement requires certain types of capital
+assets (leases, intangible right-to-use assets, and subscription-based information technology arrangements) be
+disclosed separately in the capital assets note disclosures.
+GASB Statement No. 105, Subsequent Events - This Statement defines subsequent events as transactions or other
+events that occur after the date of the financial statements but before the date the financial statements are available
+to be issued. This Statement describes the date the financial statements are available to be issued as the date at
+which (1) the financial statements are complete in a form and format that complies with generally accepted
+accounting principles and (2) approvals necessary for issuance have been obtained. That definition modif ies the
+subsequent events time frame throughout the GASB literature. This Statement also requires the date through which
+subsequent events have been evaluated to be disclosed.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 2.  Cash and Cash Equivalents, Investments, and Securities Lending
+Deposits
+On June 30, 2026, the book balance of cash and cash equivalents was $232,622,614 and the bank balance was $232,857,198.
+Monies held in demand accounts with the State Treasurer and amounts in the Oregon Short -Term Fund totaled $131,128,287.
+Additional information about the Oregon Short-Term Fund can be found at
+www.oregon.gov/treasury/public-financial-services/oregon-short-term-funds/pages/default.aspx.
+The June 30, 2026 bank balance includes $101,725,411 in money market mutual funds held at OHCSD’s trustee. OHCSD
+considers money market mutual funds to be cash equivalents, not investments, and includes them in  Cash and Cash
+Equivalents – Restricted on the Statement of Net Position. Information about OHCSD’s money market mutual funds is
+included in the Investments section of this note.
+A total of $3,500 is held in money market deposit accounts by OHCSD’s Bond Trustee as agent. These deposits are insured
+by FDIC up to $250,000. Anything above $250,000 is uninsured and uncollateralized. The uninsured and uncollateralized
+deposits are subject to custodial credit risk. Custodial credit risk is the risk that, in the event of a bank failure, deposits may
+not be returned.
+OHCSD does not have a deposit policy.
+Investments
+OHCSD’s Bond Indentures of Trust and investment policy authorize OHCSD to invest in the following types of investments:
+insured or registered securities explicitly or implicitly guaranteed by the U.S. Government; variable rate demand obligations
+of state agencies and Housing Finance Authorities outside of Oregon; and investment agreements, collateralized or
+uncollateralized, with institutions that are rated by nationally recognized rating agencies and rated at least equal to the i nitial
+rating on the bonds.
+Investments with OHCSD’s Trustee consisted of $170,661,000 in U.S. Treasury securities, $147,265,073 in Government
+National Mortgage Association (GNMA) mortgage-backed securities, $178,601,856 in U.S. Agency securities, and
+$101,725,411 in money market mutual funds. The investments are held by OHCSD’s Bond Trustee in OHCSD’s name.
+Investments with the State Treasurer consisted of $770,947 in U.S. Treasury Securities and $431,290 in U.S. Agency
+securities. OHCSD’s investments with the State Treasurer are held with the State Treasurer’s agent in the name of the State
+of Oregon and segregated in the Treasurer’s records in OHCSD’s name.
+Fair value is categorized within the fair value hierarchy established by generally accepted accounting principles. The
+hierarchy is based on valuation inputs used to measure the fair value of an investment. Level 1 inputs are quoted prices in
+active markets for identical investments; Level 2 inputs are significant other observable inputs; Level 3 inputs are signific ant
+unobservable inputs. OHCSD’s money market mutual funds are Level 1 and all other investments are Level 2.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+Interest Rate Risk   Interest rate risk is the risk that changes in interest rates will adversely affect the fair value of an
+investment. OHCSD’s investment policy specifies that, in order to mitigate interest rate risk, the investment portfolio shall be
+structured so that securities mature to meet cash requirements, limiting the need to sell securities on the open market befor e
+maturity.  As of June 30, 2026, OHCSD had the following investments and maturities:
+Credit Risk   Credit risk is the risk that an issuer or other counterparty to an investment will not fulfill its obligations.
+According to OHCSD’s investment policy, to mitigate credit risk, funds shall be invested in U.S. Treasury securities,
+securities backed by the U.S. Government, or variable rate demand obligations of state  agencies and Housing Finance
+Authorities outside of Oregon. Investments in U.S. Treasury securities and GNMA securities are explicitly guaranteed by the
+U.S. government and are exempt from credit risk disclosure requirements .
+Concentration of Credit Risk   Concentration of credit risk is the risk of loss attributed to the magnitude of investment in a
+single issuer. On June 30, 2026, 34.44% of OHCSD’s total investments are U.S. Treasury Securities, 29.59% are GNMA
+securities, 20.65% are Federal National Mortgage Association securities, and 7.92% are Federal Home Loan Mortgage
+Corporation securities.
+Securities Lending
+In accordance with State of Oregon investment policies, state agencies may participate in securities lending. OHCSD is
+involved in securities lending only with cash balances invested in the Oregon Short -Term Fund (OSTF). As of June 30, 2026,
+amounts allocated to OHCSD’s Enterprise Funds are as follows:
+Fair Value
+Securities on loan 3,040,205$
+Securities lending cash and noncash collateral 3,102,360$
+Investments purchased with cash collateral 155,060$
+Securities on loan from the OSTF included U.S. Agency securities (88.90%), domestic fixed income securities (6.10%), and
+U.S. Treasury securities (5.00%). Additional information about the Oregon Short-Term Fund and securities lending can be
+found in the Oregon Short-Term Fund financial statements at www.oregon.gov/treasury/public-financial-services/oregon-
+short-term-funds/Pages/default.aspx.
+Credit Rating Investment Maturities (in Years)
+Investment Type Moody's Standard &
+Poor's Fair Value Less than 1 1-5 6-10 More than 10
+U.S. Treasury securities Exempt from Disclosure 171,431,947$ 169,596,116$ -$                 -$                 1,835,831$
+GNMA securities Exempt from Disclosure 147,265,073   -                      -                   -                   147,265,073
+U.S. Agency securities Aa1 AA+ 47,397,826     470,125          11,771,127   2,440,602     32,715,972
+U.S. Agency securities Not Rated Not Rated 974,919          974,919          -                   -                   -
+U.S. Agency MBS * Not Rated Not Rated 130,660,401   -                      -                   -                   130,660,401
+Subtotal 497,730,166   171,041,160$ 11,771,127$ 2,440,602$   312,477,277$
+Money Market Mutual
+_Funds ** Aaa-mf AAAm 101,725,411
+Total 599,455,577$
+** Federal National Mortgage Association and Federal Home Loan Mortgage Corporation mortgage-backed securities
+** Included in Cash and Cash Equivalents - Restricted on the Statement of Net Position
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 3.  Loans Receivable
+Loans receivable on June 30, 2026 consisted of:
+Loans
+Receivable
+Elderly and Disabled Housing Fund 32,733,889$
+Housing Finance Fund:
+Mortgage Revenue Bonds 871,208,200
+Multifamily Housing Revenue Bonds 21,346,591
+Housing Finance Account 13,558,730
+Total Housing Finance Fund 906,113,521
+Total 938,847,410$
+The Elderly and Disabled Housing Program provides interim and permanent mortgage financing for the construction,
+acquisition, or rehabilitation of structures or facilities with housing units for elderly or disabled persons and their families.
+Mortgage Revenue Bonds provide financing for single-family homes for at or below median income home buyers.  Loans are
+collateralized by first lien mortgages on the applicable real estate. Of the total mortgage principal balance outstanding on
+June 30, 2026, 57.35% is federally insured or guaranteed, 0.15% is covered by pool insurance and/or private mortgage
+insurance, and 42.50% is uninsured.  Based on prior experience, OHCSD does not anticipate any material loss in the
+collection of mortgage loans receivable or in the disposition of acquired properties.
+Multifamily Housing Revenue Bonds provide interim and permanent mortgage financing for the construction, acquisition, or
+rehabilitation of multi-family housing developments within the State that primarily contain housing units for persons or
+families of lower and moderate income.
+Loans in the Housing Finance Account provide financing for the construction, acquisition and/or rehabilitation of affordable
+housing and down payment assistance loans for lower and moderate income home buyers in Oregon.
+NOTE 4.  Interfund Balances
+Interfund receivables and payables for the year ended June 30, 2026 are summarized below:
+Interfund Interfund
+Receivable Payable
+Elderly and Disabled Housing Fund 111,858$           12,859$
+Housing Finance Fund 12,859               111,858
+Total 124,717$           124,717$
+Balances between funds are the result of timing differences related to the reallocation of expenses .
+NOTE 5.  Transfers
+In fiscal year 2026, $3,900,000 was transferred to the Housing Finance Account from OHCSD’s general fund. The funds are
+to be used to make down payment assistance loans to lower and moderate income home buyers in Oregon.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 6.  Capital Assets
+A summary of OHCSD’s capital assets on June 30, 2026 is presented in the table below.  OHCSD has subscription-based
+information technology arrangements (SBITA) but has no other outstanding debt related to capital assets:
+Elderly and Disabled Housing Fund Housing Finance Fund
+Beginning
+Balance Increases Decreases
+Ending
+Balance
+Beginning
+Balance Increases Decreases
+Ending
+Balance
+Capital Assets:
+Equipment 1,494$      -$              -$              1,494$      3,905$        -$                  -$                3,905$
+Software 26,370      -                -                26,370      142,191      -                    -                  142,191
+Subtotal 27,864      -                -                27,864      146,096      -                    -                  146,096
+Right To Use Assets:
+Subscription-Based IT Assets 33,180      30,487      21             63,646      643,702      507,610        619             1,150,693
+Subtotal 33,180      30,487      21             63,646      643,702      507,610        619             1,150,693
+Less Accumulated Depreciation/Amortization:
+Equipment (1,195)       (149)          -                (1,344)       (3,125)         (390)              -                  (3,515)
+Software (26,370)     -                -                (26,370)     (142,191)     -                    -                  (142,191)
+Subscription-Based IT Assets (17,959)     (8,718)       (10)            (26,667)     (337,927)     (169,604)       (311)            (507,220)
+Total Accumulated Depr/Amort (45,524)     (8,867)       (10)            (54,381)     (483,243)     (169,994)       (311)            (652,926)
+Capital Assets, Net 15,520 $    21,620 $    11$           37,129 $    306,555 $    337,616$      308$           643,863$
+NOTE 7.  Subscription-based Information Technology Arrangements (SBITA) Obligations
+OHCSD has entered into SBITAs to obtain the right to use various information technology assets instead of purchasing them.
+Annual payments to the lessors are to be made each lease year for the life of the agreements.
+The SBITAs may include variable payments which are not included in the calculation of the SBITA obligation. The variable
+payments are determined by evaluating the deliverables outlined in the SBITA agreement. Variable payments excluded from
+the obligation include fees based on the number of users. Additionally, the variable portion of a fee structure that bills beyond
+a certain amount based on volume is also excluded, while the fixed component of the fee is included in the obligation.
+The following table summarizes, as of June 30, 2026, the amounts needed to pay future SBITA principal and interest
+payments for each fiscal year:
+Fiscal
+Year Ending
+June 30 Principal Interest Total
+2027 322,355$               9,812$                   332,167$
+2028 114,491                 2,764                     117,255
+2029 6,444                     406                        6,850
+2030 5,962                     198                        6,160
+Total 449,252$               13,180$                 462,432$
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 8.  Changes in Long-Term Liabilities
+Long-term liability activity for the fiscal year is as follows:
+NOTE 9.  Pension-Related Debt
+Prior to the formation of the PERS State and Local Government Rate Pool (SLGRP), the State and community colleges were
+pooled together in the State and Community College Pool (SCCP), while local government employers participated in the
+Local Government Rate Pool (LGRP). SCCP and LGRP were combined to form the SLGRP effective January 1, 2002. The
+unfunded actuarial liability attributable to the SCCP at the time the SLGRP was formed is maintained separately from the
+SLGRP and is reduced by contributions and increased for interest charges at t he assumed interest rate. The pre-SLGRP
+liability is essentially a debt owed to the SLGRP by the SCCP employers. The balance of the pre-SLGRP pooled liability
+attributable to the State is being amortized over the period ending June 30, 2029, reflecting updated actuarial projections f rom
+the previously stated end date of December 31, 2027.
+The following table summarizes the amounts necessary to pay OHCSD’s share of future pension-related debt principal and
+interest requirements as of June 30, 2026 for each fiscal year until the final principal and interest payments are made in fiscal
+year 2029:
+Fiscal
+Year Ending
+June 30 Principal Interest Total
+2027 23,761$                 4,869$                   28,630$
+2028 25,428                   3,201                     28,629
+2029 27,213                   1,416                     28,629
+Total 76,402$                 9,486$                   85,888$
+Due Within
+Beginning Increases Decreases Ending Balance One Year
+Bond Principal 1,183,270,000$ 184,520,000$ 83,520,000$   1,284,270,000$ 58,990,000$
+Bond Principal (Direct Placements) 4,600,000          -                      220,000          4,380,000          290,000
+Bond Premium 22,155,234        5,081,473       3,898,613       23,338,094
+Bond Discount (13,873)             -                      (995)                (12,878)
+Bonds Payable 1,210,011,361   189,601,473   87,637,618     1,311,975,216   59,280,000
+Compensated Absences Payable 1,620,178          276,007          * 1,896,185          616,260
+SBITA Obligations 353,940             538,098          442,786          449,252             322,355
+Arbitrage Rebate Liability 2,458,971          4,478,320       -                      6,937,291          -
+Pension-related Debt Payable 110,695             -                      34,293            76,402               23,761
+Net Pension Liability 10,313,149        3,754,239       2,058,676       12,008,712        -
+Total OPEB Liability 191,863             55,868            12,291            235,440             -
+Total Long Term Liabilities 1,225,060,157$ 198,704,005$ 90,185,664$   1,333,578,498$ 60,242,376$
+* Net Increase
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 10.  Long-Term Debt
+The following table summarizes outstanding bonds by program and series as of June 30, 2026:
+General Obligation Bonds
+Elderly and Disabled Housing Fund
+Original Issue Bonds Outstanding
+Series Due Dates  Amount Beginning Balance Increases Decreases Ending Balance Due Within One
+Year
+1993 C 1994-2026 2.850 5.650% 13,915,000$      405,000$                -$                          235,000$              170,000$                 170,000$
+1994 B 1996-2026 4.200 6.300% 24,400,000        5,000                      -                            -                            5,000                       5,000
+1995 A 1996-2026 4.000 6.000% 14,100,000        10,000                    -                            -                            10,000                     10,000
+1995 B 1997-2027 4.000 5.700% 24,240,000        575,000                  -                            190,000                385,000                   200,000
+1997 A 1999-2028 4.050 5.375% 8,475,000          5,000                      -                            -                            5,000                       -
+1998 B 2001-2030 3.550 4.875% 10,285,000        5,000                      -                            -                            5,000                       -
+1999 B 2000-2031 3.350 5.250% 4,485,000          5,000                      -                            -                            5,000                       -
+1999 E 2001-2031 5.000 6.250% 19,105,000        10,000                    -                            -                            10,000                     -
+2001 C 2002-2032 2.700 5.300% 25,325,000        5,000                      -                            -                            5,000                       -
+2002 C 2003-2043 1.600 5.050% 13,595,000        985,000                  -                            20,000                  965,000                   20,000
+2007 A 2008-2048 3.650 4.750% 26,300,000        15,910,000             -                            710,000                15,200,000              755,000
+Subtotal 17,920,000             -                            1,155,000             16,765,000              1,160,000
+Direct Placements
+2003 C 2013-2034 4.350 5.100% 2,930,000          5,000                      -                            -                            5,000                       -
+Subtotal 5,000                      -                            -                            5,000                       -
+Total General Obligation Bonds 17,925,000$           -$                          1,155,000$           16,770,000$            1,160,000$
+Revenue Bonds
+Mortgage Revenue Bonds
+Original Issue Bonds Outstanding
+Series Due Dates  Amount Beginning Balance Increases Decreases Ending Balance Due Within One
+Year
+2013 A 2020-2043 2.200 4.050% 21,885,000 $      3,820,000$             -$                          2,005,000$           1,815,000$              565,000$
+2013 D 2018-2043 1.650 4.200% 33,225,000         2,535,000               -                            1,160,000             1,375,000                955,000
+2013 F 2033 3.900 3.900% 8,335,000          4,445,000               -                            -                            4,445,000                -
+2014 A 2019-2044 1.550 4.000% 57,710,000         13,780,000             -                            2,975,000             10,805,000              1,465,000
+2014 C 2015-2044 0.200 3.750% 30,900,000         8,170,000               -                            1,250,000             6,920,000                965,000
+2016 A 2017-2047 0.550 4.000% 56,275,000         1,110,000               -                            1,110,000             -                               -
+2016 B 2033 *** 13,140,000        13,140,000             -                            -                            13,140,000              -
+2016 C 2037 *** 15,000,000        15,000,000             -                            430,000                14,570,000              -
+2017 A 2018-2047 0.940 4.000% 81,510,000         7,795,000               -                            1,670,000             6,125,000                460,000
+2017 C 2039 *** 44,000,000        38,265,000             -                            4,010,000             34,255,000              4,120,000
+2017 D 2022-2048 1.400 3.500% 87,390,000         31,565,000             -                            3,165,000             28,400,000              2,220,000
+2017 E 2018-2040 0.950 3.500% 22,775,000         2,175,000               -                            690,000                1,485,000                175,000
+2017 F 2042-2048 3.650 3.750% 11,440,000         6,450,000               -                            -                            6,450,000                -
+2017 G 2018-2040 1.400 4.000% 43,730,000         11,945,000             -                            1,595,000             10,350,000              655,000
+2017 H 2023-2028 2.100 2.800% 16,105,000         9,635,000               -                            2,675,000             6,960,000                2,735,000
+2018 A 2019-2049 1.750 4.500% 62,590,000         20,455,000             -                            3,295,000             17,160,000              2,530,000
+2018 B 2035-2043 2.900 2.900% 30,000,000         16,080,000             -                            -                            16,080,000              -
+2018 C 2020-2049 1.600 4.500% 87,420,000         33,505,000             -                            3,540,000             29,965,000              1,815,000
+2018 D 2020-2050 1.900 4.750% 82,885,000         27,480,000             -                            6,840,000             20,640,000              3,965,000
+2019 A 2020-2050 1.050 4.000% 99,000,000         67,610,000             -                            6,245,000             61,365,000              3,275,000
+2020 A 2021-2051 0.300 3.500% 47,905,000         24,765,000             -                            4,675,000             20,090,000              2,880,000
+2020 B 2037 *** 24,500,000        24,500,000             -                            -                            24,500,000              -
+Continued on the next page
+Interest Range
+Interest Range
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+Revenue Bonds
+Mortgage Revenue Bonds Continued from the previous page
+Original Issue Bonds Outstanding
+Series Due Dates  Amount Beginning
+Balance Increases Decreases Ending Balance Due Within
+One Year
+2020 C 2021-2052 0.200 3.000% 60,000,000    48,590,000        -                       2,920,000         45,670,000         2,095,000
+2021 A 2022-2052 0.070 3.000% 99,000,000    89,900,000        -                       6,385,000         83,515,000         4,860,000
+2022 A 2025-2051 2.250 4.000% 77,900,000    72,435,000        -                       4,450,000         67,985,000         2,275,000
+2022 B 2023-2026 2.650 3.400% 7,000,000      3,000,000          -                       2,000,000         1,000,000           1,000,000
+2022 C 2024-2053 4.592 5.661% 24,810,000    21,960,000        -                       1,885,000         20,075,000         1,465,000
+2022 D 2047 *** 21,000,000    21,000,000        -                       -                       21,000,000         -
+2023 A 2024-2053 2.800 5.500% 40,005,000    37,565,000        -                       2,575,000         34,990,000         1,425,000
+2023 B 2025-2036 4.724 5.482% 11,210,000    11,210,000        -                       500,000            10,710,000         970,000
+2023 C 2025-2053 5.295 6.250% 127,665,000  125,445,000      -                       5,950,000         119,495,000       4,975,000
+2024 A 2025-2053 3.350 6.500% 38,690,000    38,640,000        -                       1,605,000         37,035,000         1,300,000
+2024 B 2025-2054 4.996 6.105% 42,205,000    42,205,000        -                       275,000            41,930,000         575,000
+2024 C 2025-2054 3.200 6.500% 89,325,000    89,325,000        -                       5,180,000         84,145,000         4,660,000
+2024 D 2043 *** 41,000,000    41,000,000        -                       -                       41,000,000         -
+2024 E 2045 *** 33,600,000    33,600,000        -                       -                       33,600,000         -
+2025 A 2026-2055 3.250 6.250% 72,120,000    72,120,000        -                       800,000            71,320,000         1,045,000
+2025 B 2027-2037 4.419 5.700% 20,000,000    20,000,000        -                       -                       20,000,000         680,000
+2025 C 2026-2055 2.850 5.500% 39,185,000    -                         39,185,000       45,000              39,140,000         770,000
+2025 D 2051 **** 20,335,000    -                         20,335,000       -                       20,335,000         -
+2026 A 2027-2056 3.713 6.000% 75,000,000    -                         75,000,000       -                       75,000,000         475,000
+2026 B 2027-2056 2.750 6.250% 50,000,000    -                         50,000,000       -                       50,000,000         -
+Total Mortgage Revenue Bonds 1,152,220,000$ 184,520,000$   81,900,000$     1,254,840,000$  57,350,000$
+***
+****
+Multifamily Housing Revenue Bonds
+Original Issue Bonds Outstanding
+Series Due Dates  Amount Beginning
+Balance Increases Decreases Ending Balance Due Within
+One Year
+2005 A 2007-2047 3.050 5.000% 9,855,000      285,000$           -$                     10,000$            275,000$            10,000$
+2010 A 2011-2042 0.900 5.150% 77,705,000    2,795,000          -                       155,000            2,640,000           160,000
+2010 B 2013-2052 0.950 4.875% 16,425,000    7,930,000          -                       150,000            7,780,000           150,000
+2012 A 2013-2032 0.300 3.250% 1,425,000      635,000             -                       80,000              555,000              80,000
+2012 B 2013-2043 0.550 4.125% 35,335,000    1,485,000          -                       70,000              1,415,000           80,000
+Subtotal 13,130,000        -                       465,000            12,665,000         480,000
+Direct Placements
+2004 A 2014-2045 4.300 5.100% 5,120,000       3,520,000          -                       100,000            3,420,000           105,000
+2006 A 2036 4.620 4.620% 5,680,000      1,075,000          -                       120,000            955,000              185,000
+Subtotal 4,595,000          -                       220,000            4,375,000           290,000
+Total Multifamily Housing Revenue Bonds 17,725,000$      -$                     685,000$          17,040,000$       770,000$
+Total Revenue Bonds 1,169,945,000$ 184,520,000$   82,585,000$     1,271,880,000$  58,120,000$
+Total General Obligation and Revenue Bonds 1,187,870,000$ 184,520,000$   83,740,000$     1,288,650,000$  59,280,000$
+Interest Range
+Interest Range
+Interest rates are adjusted weekly based on the weekly rate determined by the Remarketing Agent, not to exceed 12.00%. The interest rate at the end
+of the fiscal year was 2.68% for 2016 B and 2020 B; 2.77% for 2016 C; 2.63% for 2017 C; 3.72% for 2022 D, 2.67% for 2024 D; and 2.72% for
+2024 E.
+Interest rates are adjusted daily based on the daily rate determined by the Remarketing Agent, not to exceed 12.00%. The interest rate at the end of
+the fiscal year was 3.05% for 2025 D.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+Bonds Payable
+Bonds payable are presented on the Statement of Net Position at their carrying value. The carrying value is the outstanding
+bond principal plus unamortized bond premium less unamortized bond discount. Bonds payable balances on June 30, 2026
+are summarized below:
+Principal
+Principal
+(Direct Placements)  Premium Discount Bonds Payable
+General Obligation Bonds:
+Elderly and Disabled Housing Fund 16,765,000$           5,000$                    -$                      (217)$              16,769,783$
+Revenue Bonds (Housing Finance Fund):
+Mortgage Revenue Bonds 1,254,840,000        -                              23,338,094        -                      1,278,178,094
+Multifamily Housing Revenue Bonds 12,665,000             4,375,000               -                        (12,661)           17,027,339
+Total Revenue Bonds 1,267,505,000        4,375,000               23,338,094        (12,661)           1,295,205,433
+Total General Obligation and Revenue Bonds 1,284,270,000$      4,380,000$             23,338,094$      (12,878)$         1,311,975,216$
+Debt Service Requirements to Maturity
+The following table summarizes the amounts necessary to pay all future bonded debt principal and interest requirements as of
+June 30, 2026 for each of the next five fiscal years and in five year increments thereafter:
+Fiscal Bonds
+Year Ending Direct Placements
+June 30 Principal Interest Principal Interest Total
+General Obligation Bonds
+2027 1,160,000$              768,901$              -$                             255$                        1,929,156$
+2028 995,000                   716,985                -                               255                          1,712,240
+2029 845,000                   673,886                -                               255                          1,519,141
+2030 885,000                   634,564                -                               255                          1,519,819
+2031 935,000                   593,012                -                               255                          1,528,267
+2032-2036 5,490,000                2,257,301             5,000                       893                          7,753,194
+2037-2041 5,000,000                868,211                -                               -                               5,868,211
+2042-2046 1,045,000                226,933                -                               -                               1,271,933
+2047-2048 410,000                   24,581                  -                               -                               434,581                   0
+Subtotal 16,765,000$            6,764,374$           5,000$                     2,168$                     23,536,542$
+Revenue Bonds
+2027 57,830,000$            49,731,625$         290,000$                 214,122$                 108,065,747$
+2028 39,085,000              50,342,269           305,000                   200,084                   89,932,353
+2029 40,405,000              49,169,077           315,000                   185,460                   90,074,537
+2030 42,155,000              47,893,600           160,000                   172,193                   90,380,793
+2031 43,760,000              46,489,820           170,000                   164,220                   90,584,040
+2032-2036 228,985,000            209,015,814         1,025,000                682,906                   439,708,720
+2037-2041 232,745,000            167,150,712         1,015,000                423,611                   401,334,323
+2042-2046 220,555,000            123,064,559         1,095,000                144,585                   344,859,144
+2047-2051 218,330,000            74,315,596           -                               -                               292,645,596
+2052-2056 139,680,000            20,086,933           -                               -                               159,766,933
+2057 3,975,000                121,369                -                               -                               4,096,369
+Subtotal 1,267,505,000$       837,381,374$       4,375,000$              2,187,181$              2,111,448,555$
+Total 1,284,270,000$       844,145,748$       4,380,000$              2,189,349$              2,134,985,097$
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+The interest stated in the previous table includes coupon interest OHCSD expects to pay over the life of the bonds. Coupon
+interest for general obligation bonds is paid February 1 and August 1.  Coupon interest for revenue bonds is paid semiannually
+on January 1 and July 1.
+The Mortgage Revenue Bond indenture identifies the following events that would lead to a default; payment of principal is
+not made when due, payment of interest is not made when due, or OHCSD defaults in the performance of any other
+covenants or agreements included in the bond or indenture and such de fault continues for 90 days after written notice for
+remedy has been provided to OHCSD by the Trustee. The Trustee may give such notice at their discretion or at the written
+request of the owners of not less than 25% in aggregate of the principal amount of the outstanding bonds.
+If a default does occur for Mortgage Revenue Bonds the Trustee may, or upon the written direction of the owners of not less
+than 51% of the bonds outstanding the Trustee shall, declare via written notice to OHCSD that any principal and interest
+related to that bond is due and payable immediately.
+The Multifamily Housing Revenue Bond indenture identifies the following events that would lead to a default; payment of
+principal is not made when due, payment of interest is not made when due, or OHCSD defaults in the performance of any
+other covenants or agreements included in the bond or indenture and such default continues for 60 days after written notice
+for remedy has been provided to OHCSD by the Trustee, or written notice provided to OHCSD and the Trustee by the
+owners of not less than 25% in aggregate of the principal amount of the outstanding bonds.
+If a default does occur for Multifamily Housing Revenue Bond the Trustee may, or upon the written direction of the owners
+of not less than 25% of the bonds outstanding the Trustee shall, proceed, in its own name, to protect and enforce the rights of
+the bond owners. Protecting and enforcing the rights of the bond owners could include declaring all outstanding bonds due
+and payable.
+As of June 30, 2026, various statutory or constitutional provisions limited the amount of bonds outstanding to $2, 500,000,000
+in revenue bonds and $5,359,144,449 in general obligation bonds.
+Demand Bonds
+Included in OHCSD’s long-term debt is $202,400,000 in variable rate demand bonds. OHCSD’s variable rate demand bonds
+are remarketed by remarketing agents. Bondholders may elect to tender their bonds by providing written notice to the
+remarketing agent as specified in the Official Statement for the bond series. On the date that bonds are tendered, the
+remarketing agent will use its best effort to sell the bonds or may purchase the bonds for its own account .
+OHCSD has entered into standby bond purchase agreements with State Street Bank and Trust Company, U.S. Bank National
+Association, and Bank of America, N.A. and standby letter of credit and reimbursement agreements with Sumitomo Mitsui
+Banking Corporation (the “liquidity facilities”) to provide liquidity in the event that the remarketing agent is unable to sell
+the tendered bonds and does not choose to buy the bonds for its own account. The liquidity facilities require the liquidity
+provider to provide funds for the purchase of the tendered bonds. On the purchase date the bonds become known as liquidity
+provider bonds or bank bonds and bear interest at the bank rate in accordance with the relevant liquidity facility. The
+maximum rate for the liquidity facilities is 12%. The bonds remain bank bonds until they are sold by the remarketing agent or
+the remarketing agent purchases them for its own account. If the bonds are not remarketed or purchased by the remarketing
+agent for its own account, mandatory redemption installments are to be paid commencing on the first business day of the
+eighteenth full month following the date the bonds became liquidity provider bonds in an amount equal to three -tenths of the
+initial amount of the liquidity provider bonds outstanding, with seven semiannual installments due thereafter in an amount
+equal to one-tenth of the initial amount of liquidity provider bonds outstanding. There were no bank bonds on June 30, 2026 .
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+Certain terms of the liquidity facilities and remarketing agreements are listed in the following table:
+Outstanding Expiration Commitment Remarketing
+Series Amount Liquidity Provider Date Fee Remarketing Agent Fee Remarketed
+MRB* 2016 B 13,140,000$     State Street Bank and Trust Company 01/26/2027 0.3000% Bank of America Securities, Inc. 0.07% Weekly
+MRB 2016 C 14,570,000 State Street Bank and Trust Company 01/26/2027 0.3000% Bank of America Securities, Inc. 0.07% Weekly
+MRB 2017 C 34,255,000 State Street Bank and Trust Company 01/26/2027 0.3300% J.P. Morgan Securities LLC 0.07% Weekly
+MRB 2020 B 24,500,000 Sumitomo Mitsui Banking Corporation 01/27/2027 0.3100% Bank of America Securites, Inc. 0.07% Weekly
+MRB 2022 D 21,000,000 U.S. Bank National Association 10/27/2027 0.2200% ** 0.07% Weekly
+MRB 2024 D 41,000,000 Sumitomo Mitsui Banking Corporation 11/19/2029 0.3100% Jefferies LLC 0.07% Weekly
+MRB 2024 E 33,600,000 Sumitomo Mitsui Banking Corporation 11/19/2029 0.3100% Jefferies LLC 0.07% Weekly
+MRB 2025 D 20,335,000 Bank of America, N.A. 11/19/2030 0.3600% Bank of America Securities, Inc. 0.07% Daily
+* Mortgage Revenue Bonds
+** U.S. Bancorp Investments, Inc., together with U.S. Bank Municipal Products Group, a division of U.S. Bank National Association
+NOTE 11.  Interest Rate Swaps
+OHCSD has entered into pay-fixed, receive-variable interest rate swaps to hedge against changes in variable rate interest and
+to lower borrowing costs compared to fixed-rate bonds. OHCSD had eight swaps at the end of the fiscal year.
+The fair values were estimated using the zero-coupon method. This method calculates the future net settlement payments
+required by the swap, assuming the current forward rates implied by the yield curve correctly anticipate future spot interest
+rates. These payments are then discounted using the spot rates implied by the current yield curve for hypothetical zero -
+coupon bonds due on the date of each future net settlement on the swap. This methodology is believed to be consistent with
+accepted practice in the market for interest rate swaps. The fair value is categorized as Level 2 within the fair value hierarchy
+described in Note 2.
+The fair value of the swaps on June 30, 2026 totaled $16,942,494 and the notional amount totaled $204,810,000. The fair
+value of hedging derivatives totaled $16,847,641. Hedging derivative instrument swaps with positive fair values are shown
+on the Statement of Net Position as Swap Fair Value Asset and Accumulated Increase in Fair Value of Hedging Derivatives.
+During the fiscal year the fair value of hedging derivatives increased by $1,105,206.
+Portions of the MRB 2016 series C swap and the MRB 2017 series C swap were reclassified from hedging derivative
+instruments to other derivative instruments when the associated bonds were called. The fair value of the other derivative
+instruments on June 30, 2026 was $94,853. During the fiscal year the fair value of other derivative instruments increased by
+$35,031.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+The following table lists the terms, fair values, counterparty, and credit ratings of the outstanding swaps as of June 30, 2026:
+Fixed Swap
+Notional Effective Rate Termination Counterparty
+Series Amounts Date Paid Variable Rate Received Date Fair Values Counterparty   Rating **
+Hedging Derivative Instruments
+MRB* 2016 B 13,140,000$       1/1/2019 1.710% 66.5% of SOFR@ +.0.08% 1/1/2033 540,407$            Royal Bank of Canada Aa1 / AA- / AA-
+MRB 2016 C 14,570,000         1/1/2019 2.000% 66.5% of SOFR + 0.15% 7/1/2037 1,027,505           Royal Bank of Canada Aa1 / AA- / AA-
+MRB 2017 C 34,255,000         7/1/2019 2.407% 70.0% of SOFR +.0.05% 7/1/2039 1,116,411           Bank of America, N.A. Aa2 / A+ / AA
+MRB 2020 B 24,500,000         7/13/2020 0.899% @@ 7/1/2037 2,944,362           Royal Bank of Canada Aa1 / AA- / AA-
+MRB 2022 D 21,000,000         10/27/2022 4.417% 100% of SOFR + 0.15% 7/1/2047 1,076,719           Royal Bank of Canada Aa1 / AA- / AA-
+MRB 2024 D 41,000,000         5/4/2020 1.120% @@@ 7/1/2043 7,462,295           Bank of America, N.A. Aa2 / A+ / AA
+MRB 2024 E 33,600,000 9/6/2018 2.751% 70.0% of SOFR +.0.05% 7/1/2045 2,129,027 Royal Bank of Canada Aa1 / AA- / AA-
+MRB 2025 D 20,335,000 11/19/2025 2.987% 63.0% of SOFR +0.14% 1/1/2051 551,015 Bank of America, N.A. Aa2 / A+ / AA
+202,400,000       16,847,741
+Other Derivative Instruments
+MRB 2016 C 430,000              1/1/2019 2.000% 66.5% of SOFR + 0.15% 7/1/2037 30,222                Royal Bank of Canada Aa1 / AA- / AA-
+MRB 2017 C 1,980,000           7/1/2019 2.407% 70.0% of SOFR +.0.05% 7/1/2039 64,531                Bank of America, N.A. Aa2 / A+ / AA
+2,410,000           94,753
+204,810,000$     16,942,494$
+* Mortgage Revenue Bonds
+** Moody's / S&P / Fitch
+@ Secured Overnight Financing Rate - 2016 B, 2016 C, 2017 C, and 2024 E use the SOFR Fallback rate and 2022 D and 2025 D use the SOFR
+Compound rate.
+@@ USD SIFMA (Securities Industry and Financial Markets Association) Municipal Swap Index from the Effective Date weekly to, but excluding,
+July 1, 2026 and 70% of SOFR thereafter.
+@@@ USD SIFMA (Securities Industry and Financial Markets Association) Municipal Swap Index from the Effective Date weekly to, but excluding,
+January 1, 2028 and 70% of SOFR thereafter.
+The swaps include options giving OHCSD the right to call (cancel) the swaps in whole or in part, depending on the exercise
+date, semiannually on or after July 1, 2023 (2016 B and 2016 C), January 1, 2025 (2024 E), July 1, 2026 (2017 C and 2020
+B), January 1, 2028 (2024 D), January 1, 2031 (2022 D), and January 1, 2034 (2025 D). These options provide flexibility to
+manage the prepayments of loans and the related bonds.
+Basis Risk   Basis risk is the risk that arises when variable interest rates on a derivative instrument and the associated bond
+are based on different indexes. All variable interest rates on OHCSD’s tax exempt bonds are determined by a Remarketing
+Agent. OHCSD is exposed to basis risk when the variable rates received, which are based on the SOFR rate or the SIFMA
+rate, do not offset the variable rates paid on the bonds. As of June 30, 2026, the SOFR Fallback rate was 3.74682%, the
+SOFR Compound rate was 3.67274, and the SIFMA rate was 2.67%. OHCSD’s variable interest rates as of June 30, 2026
+can be found in Note 10.
+Termination Risk   Termination risk is the risk of an unscheduled termination of a swap prior to its planned maturity. OHCSD
+or the counterparty may terminate any of the swaps if the other party fails to perform under the terms of the swap agreement.
+If any of the swaps are terminated, the associated variable-rate bonds would no longer carry synthetic fixed interest rates and
+OHCSD would then be exposed to interest rate risk. Also, if any of the swaps had a negative value at termination, OHCSD
+would be liable to the counterparty for a payment equal to the fair value of the swap.
+Rollover Risk   Rollover risk is the risk that occurs when the swap termination date does not extend to the maturity date of the
+associated debt. OHCSD is not exposed to rollover risk because the swap termination dates match the associated bond
+maturity dates.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+Hedging Derivative Instrument Payments and Hedged Debt   Using rates as of June 30, 2026, the following table summarizes
+the debt service requirements of variable-rate debt with interest rate swaps and the net swap payments (receipts) for each of
+the next five fiscal years and in five year increments thereafter:
+Fiscal
+Year Ending Variable-Rate Bonds Net Swap Payments
+June 30 Principal Interest (Receipts) Total
+2027 4,120,000$            5,333,316$            (1,041,780)$          8,411,536$
+2028 4,240,000              5,587,021              (1,118,279)            8,708,742
+2029 4,680,000              5,476,217              (1,107,255)            9,048,962
+2030 7,260,000              5,336,591              (1,057,830)            11,538,761
+2031 8,300,000              5,130,112              (980,781)               12,449,331
+2032-2036 52,060,000            22,099,400            (3,597,673)            70,561,727
+2037-2041 60,800,000            13,427,649            (959,620)               73,268,029
+2042-2046 44,760,000            5,947,938              449,717                 51,157,655
+2047-2051 16,180,000            1,247,410              202,693                 17,630,103
+Total 202,400,000$        69,585,654$          (9,210,808)$          262,774,846$
+Contingencies   OHCSD’s swaps include provisions that require collateral to be posted if the rating on the senior bonds
+issued under the 1988 indenture (Mortgage Revenue Bonds) is not above either Baa1 as determined by Moody’s or BBB+ as
+determined by Standard and Poor’s. If the bonds are at or below these levels, collateral in the amount of the current swap fair
+value (rounded to the nearest $10,000) is required to be posted. The minimum transfer amount is $100,000 or $0 if neither
+rating agency rates the bonds. As of June 30, 2026, the bonds subject to these provisions are rated Aa2 by Moody’s and are
+not rated by Standard & Poor’s.
+NOTE 12.  Conduit Debt Obligations
+OHCSD issues conduit debt to facilitate the building of multifamily affordable housing . Bonds issued under the Housing
+Development Revenue Bond program are limited obligations of OHCSD payable only out of the trust estate specifically
+pledged to each bond issue. No recourse may be taken against any properties, funds, or assets of OHCSD for the payment of
+any amounts owing with respect to these bonds. Bond owners will have no right to compel the payment of any amount owing
+with respect to these bonds out of any tax revenues, funds, or other assets of OHCSD or the State of Oregon, other than the
+security pledged to each bond issue. As of June 30, 2026, the total aggregate amount of Housing Development Revenue
+Bonds outstanding is $1,660,934,038.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 13.  Segment Information
+OHCSD issues revenue bonds to finance mortgage loans. Summary financial information for OHCSD’s revenue bonds is
+presented below:
+Multifamily
+Mortgage Housing
+Revenue Revenue
+Bonds Bonds
+Condensed Statement of Net Position
+Assets:
+Current Assets 138,553,611$         3,465,626$
+Noncurrent Assets 1,306,456,432        56,284,009
+Total Assets 1,445,010,043        59,749,635
+Deferred Outflows of Resources 175,063                  25,989
+Liabilities:
+Current Liabilities 81,982,204             1,180,432
+Noncurrent Liabilities 1,227,765,385        16,257,339
+Total Liabilities 1,309,747,589        17,437,771
+Deferred Inflows of Resources 20,217,691             156,421
+Net Position
+Restricted by Trust Indentures 115,219,826           42,181,432
+Total Net Position 115,219,826$         42,181,432$
+Condensed Statement of Revenues, Expenses, and Changes in Net Position
+Interest on Loans 38,336,689$           1,339,045$
+Other Operating Revenues 904,996                  -
+Operating Expenses (6,898,252)              (57,887)
+Operating Income 32,343,433             1,281,158
+NonCapital Subsidies - Transfers Out (3,800,000)              -
+NonOperating Revenue & Expenses (21,956,445)            625,282
+Increase (Decrease) in Net Position 6,586,988               1,906,440
+Beginning Net Postion 108,632,838           40,274,992
+Ending Net Position 115,219,826$         42,181,432$
+Condensed Statement of Cash Flows
+Net Cash Provided (Used) by:
+Operating Activities 102,361,651$         3,115,111$
+Noncapital Financing Activities 59,571,628             (1,509,514)
+Investing Activities (248,316,493)          (27,422,009)
+Net Increase (Decrease) (86,383,214)            (25,816,412)
+Beginning Cash and Cash Equivalents 192,957,704           32,230,741
+Ending Cash and Cash Equivalents 106,574,490$         6,414,329$
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 14.  Restricted Assets
+Restricted asset account balances are as follows:
+Elderly and
+Disabled Housing
+Housing Finance
+Purpose: Fund Fund
+Loan Financing -$                            139,592,600$
+Current Debt Service 1,929,156               107,022,461
+Future Debt Service 67,904,495             277,120,680
+Debt Reserves 5,119,635               38,864,451
+Insurance Reserves -                              25,064,787
+Combined Program Account -                              21,855,269
+Residential Assistance -                              1,009,888
+Total 74,953,286$           610,530,136$
+Statement of Net Position Amounts:
+Restricted Cash and Cash Equivalents – Current 1,929,156$             70,669,312$
+Restricted Cash and Cash Equivalents – Noncurrent 71,821,893             43,332,895
+Restricted Investments – Current -                              36,441,554
+Restricted Investments -  Noncurrent 1,202,237               460,086,375
+Total 74,953,286$           610,530,136$
+NOTE 15.  Employee Retirement Plans
+The Oregon Public Employees Retirement System (PERS) provides defined benefit and defined contribution retirement plans
+for OHCSD employees. PERS is administered by the Public Employees Retirement Board as required by Chapters 238 and
+238A of the Oregon Revised Statutes (ORS). PERS is a cost-sharing multiple-employer defined benefit pension plan. The
+Tier One/Tier Two Retirement Benefit Plan, established by ORS Chapter 238, is closed to new members hired on or after
+August 29, 2003. The Oregon Public Service Retirement Plan (OPSRP), established by ORS Chapter 238A, provides benefits
+to members hired on or after August 29, 2003. The Individual Account Program (IAP) is a defined contribution plan.
+Member contributions are deposited into the member’s IAP account. The pension plans provide pension benefits, death
+benefits, and disability benefits.
+PERS funding policy provides for monthly employer contributions at actuarially determined rates. These contributions,
+expressed as a percentage of covered payroll, are intended to accumulate sufficient assets to pay benefits when due. The rate s
+in effect for the fiscal year were 24.82% for Tier One and Tier Two General Service Members and 21.94% for OPSRP
+Pension Program General Service Members.
+The Oregon Public Employees Retirement System annual financial report and Actuarial Valuation is located a t
+www.oregon.gov/pers/Pages/Financials/Actuarial-Financial-Information.aspx.
+A net pension liability for all employers participating in PERS, including the State of Oregon, totaling $22.3 billion was
+measured as of June 30, 2025. The total pension liability used to calculate the net pension liability was determined by an
+actuarial valuation as of December 31, 2023. At the measurement date, the proportion of the total net pension liability for
+State agencies was 28.07846903% (the State agency proportion at the prior measurement date was 28.11295778%).
+OHCSD’s enterprise funds were allocated 0.19151409% of the State agency proportionate share. OHCSD’s allocated amount
+of the proportionate share of the net pension liability at the measurement date for its enterprise funds was $ 12,008,712. For
+the year ended June 30, 2026, OHCSD recognized pension expense of $3,057,232.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+At June 30, 2026, OHCSD reported deferred outflows of resources and deferred inflows of resources related to pensions from
+the following:
+Deferred Outflows Deferred Inflows
+of Resources of Resources
+Changes in proportion and differences between fund contributions
+and proportionate share of contributions 690,709$          667,025$
+Difference between expected and actual experience 766,008            17,116
+Net difference between projected and actual earnings on investments 1,011,706         -
+Changes in Assumptions 697,886            -
+Subtotal 3,166,309         684,141
+Net Deferred Outflows (Inflows) of Resources before contributions
+subsequent to measurement date 2,482,168
+Contributions subsequent to measurement date 2,683,284
+Net Deferred Outflows (Inflows) of Resources 5,165,452
+NOTE 16.  Other Postemployment Benefit Plans
+OHCSD’s employees may be eligible to participate in health insurance plans and other benefit plans after retirement,
+collectively known as Other Postemployment Benefits (OPEB).  OPEB plans are offered through the Public Employees
+Retirement System (PERS) as established by Oregon Revised Statutes (ORS) 238.410 and the Public Employees Benefit
+Board (PEBB) as established by ORS 243.302.  The Oregon Public Employees Retirement System annual financial report is
+located at www.oregon.gov/pers/Pages/Financials/Actuarial-Financial-Information.aspx.
+At June 30, 2026, OHCSD reported deferred outflows of resources and deferred inflows of resources related to OPEB from
+the following:
+Deferred Outflows Deferred Inflows
+of Resources of Resources
+Changes in proportion and differences between fund contributions
+and proportionate share of contributions 701$                 492$
+Difference between expected and actual experience 15,958              41,411
+Net difference between projected and actual earnings on investments 8,389                -
+Change in Assumptions 10,750              37,759
+Subtotal 35,798              79,662
+Net Deferred Outflows (Inflows) of Resources (43,864)
+Retirement Health Insurance Account plan
+The Retirement Health Insurance Account (RHIA) is a cost-sharing multiple-employer defined benefit OPEB plan
+administered by the Public Employees Retirement Board. The plan provides a payment of up to $60 toward the monthly cost
+of health insurance for eligible PERS members. OHCSD is required by statute to contribute actuarially computed amounts as
+determined by PERS. The rate in effect for Tier One and Tier Two General Service Members and for OPSRP Pension
+Program General Service Members for the fiscal year ended June 30, 2026 was zero.
+A net OPEB asset for all participating employers, including the State of Oregon, totaling $4 47.1 million was measured as of
+June 30, 2025. The total OPEB asset used to calculate the net OPEB asset was determined by an actuarial valuation as of
+December 31, 2023. At the measurement date, the State agency proportion of net OPEB asset was 30.88106394% (the State
+agency proportion at the prior measurement date was 30.64904544%). OHCSD’s enterprise funds were allocated
+0.11133879% of the State agency proportionate share. OHCSD’s allocated amount of the proportionate share of the net
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+OPEB asset at the measurement date for its enterprise funds was $153,726. It is shown on the Statement of Net Position as
+Net Other Postemployment Benefits Asset. For the year ended June 30, 202 6, OHCSD recognized OPEB negative expense of
+$12,600 for RHIA.
+Retiree Health Insurance Premium Account plan
+The Retiree Health Insurance Premium Account (RHIPA) is a single -employer OPEB plan administered by the Oregon
+Public Employees Retirement Board (Board). The plan provides for payment of the average difference between the health
+insurance premiums paid by retired state employees, under contracts entered into by the Board, and health insurance
+premiums paid by active state employees. OHCSD is required by statute to contribute actuarially computed amounts as
+determined by PERS. The rate in effect for Tier One and Tier Two General Service Members and for OPSRP Pension
+Program General Service Members for the fiscal year ended June 30, 2026 was zero.
+At June 30, 2026, the State of Oregon reported a net OPEB asset of $55.9 million. The net OPEB asset was measured as of
+June 30, 2025 and the total OPEB asset used to calculate the net OPEB asset was determined by an actuarial valuation as of
+December 31, 2023. As part of the State of Oregon, OHCSD’s enterprise funds were allocated 0.14375386 % of the State’s
+internal allocation, which was based on fiscal year 2025 actual contributions. OHCSD’s share of the net OPEB asset for the
+RHIPA plan on June 30, 2026 for its enterprise funds was $80,327. It is shown on the Statement of Net Position as Net Other
+Postemployment Benefits Asset. For the year ended June 30, 2026, OHCSD recognized OPEB negative expense of $13,561
+for RHIPA.
+Public Employees’ Benefit Board Plan
+The Public Employees’ Benefit Board (PEBB) plan is a single-employer plan administered by the Oregon Public Employees’
+Benefit Board. The PEBB plan allows qualifying retired employees to continue their “active” health insurance coverage on a
+self-pay basis until they are eligible for Medicare.  Participating retirees pay their own monthly premiums.  The premium
+amount is based on a blended rate that is determined by pooling the qualifying retirees with active employees, thus, creating
+an “implicit” rate subsidy. PEBB does not issue a separate, publicly available financial report .
+At June 30, 2026, the State of Oregon total OPEB liability was $138.2 million. As part of the State of Oregon, OHCSD’s
+enterprise funds were allocated 0.17035787% of the State’s total. The State’s internal allocation of the total OPEB liability is
+based on fiscal year 2026 health insurance premium costs. The total OPEB liability is based upon an actuarial valuation as of
+July 1, 2024. OHCSD’s share of the total OPEB liability for its enterprise funds on June 30, 2026 was $235,440. It is shown
+on the Statement of Net Position as Total Other Postemployment Benefits Liability (PEBB). For the year ended June 30,
+2026, OHCSD recognized OPEB expense of $43,464 for the PEBB plan.
+NOTE 17.  Other Commitments
+As of June 30, 2026, OHCSD had commitments totaling $178,625 for personal services contracts and $87,426,104 for
+financing loans in the Single-Family Mortgage Program.
+NOTE 18.  Risk Financing
+The State of Oregon Department of Administrative Services directs and manages all risk management and insurance
+programs of state government except for employee benefit insurance programs . The state uses both self-insurance and
+commercial insurance policies to insure its risk of loss.
+For more information about risk financing, see the Risk Financing note in the State of Oregon Annual Comprehensive
+Financial Report found at www.oregon.gov/DAS/Financial/Acctng/pages/index.aspx.
+Notes to the Financial Statements   (Continued)
+June 30, 2026
+NOTE 19.  Subsequent Events
+Subsequent events have been evaluated through October 30, 2026.
+On July 1, 2026, OHCSD called the following Mortgage Revenue Bonds prior to maturity:
+Amount Called Amount Called
+2013 Series A 330,000$           2020 Series A 800,000$
+2013 Series D 500,000 2020 Series C 435,000
+2014 Series C 430,000 2021 Series A 2,285,000
+2017 Series A 460,000 2022 Series C 675,000
+2017 Series D 445,000 2023 Series A 1,425,000
+2017 Series E 175,000 2023 Series B 170,000
+2017 Series G 655,000 2023 Series C 3,040,000
+2018 Series A 1,275,000 2024 Series A 710,000
+2018 Series C 690,000 2024 Series C 2,270,000
+2018 Series D 2,325,000 2025 Series A 435,000
+2019 Series A 960,000 2025 Series C 335,000
+On September 15, 2026, subject to the terms and provisions of the respective swap agreements, the following Mortgage
+Revenue Bonds interest rate swaps were terminated:
+Notional Amount
+2016 Series B 13,140,000$
+2016 Series C 15,000,000
+On September 15, 2026, OHCSD entered into a swap transaction with Royal Bank of Canada (the counterparty) for Mortgage
+Revenue Bonds 2026 Series D. The notional amount of the swap is $24,640,000, the effective date is October 1, 2026, and
+the termination date is July 1, 2047. OHCSD will pay the counterparty a fixed rate of 3.518% and receive a variable payment
+of 63 percent of USD-SOFR plus 0.14 percent.
+On October 1, 2026, OHCSD issued the following Mortgage Revenue Bonds:
+Amount Issued
+2026 Series C 48,500,000$
+2026 Series D 24,640,000
+2026 Series E 11,000,000
+2026 Series F 10,000,000
+On October 28, 2026, OHCSD called the following Mortgage Revenue Bonds prior to maturity:
+Amount Called
+2016 Series B 13,140,000$
+2016 Series C 14,570,000
+Supplementary Information
+Oregon Housing & Community Services Department
+Combining Statement of Net Position - Housing Finance Fund
+June 30, 2026
+Mortgage Housing Combined
+Revenue Revenue Program
+Bonds Bonds Account
+Assets and Deferred Outflows of Resources
+Assets
+Current Assets
+Cash and Cash Equivalents -$                      -$                      -$
+Cash and Cash Equivalents - Restricted 69,104,709        1,564,603          -
+Investments - Restricted 36,441,554        -                        -
+Securities Lending Cash Collateral 8,204                 5,611                 -
+Accounts Receivable 222,463             -                        -
+Accrued Interest Receivable 6,293,922          107,812             286,678
+Interfund Receivable -                        -                        -
+Due from Governmental Funds -                        -                        -
+Loans Receivable 25,523,357        1,787,600          -
+Acquired Property 959,402             -                        -
+Total Current Assets 138,553,611      3,465,626          286,678
+Noncurrent Assets
+Cash and Cash Equivalents - Restricted 37,469,781        4,849,726          3,500
+Investments - Restricted 406,359,314      31,875,292        21,851,769
+Accounts Receivable -                        -                        -
+Loans Receivable 845,684,843      19,558,991        -
+Swap Fair Value Asset 16,847,641        -                        -
+Other Derivative Instruments 94,853               -                        -
+Net Other Postemployment Benefits Asset -                        -                        -
+Capital Assets (Net) -                        -                        -
+Total Noncurrent Assets 1,306,456,432   56,284,009        21,855,269
+Total Assets 1,445,010,043   59,749,635        22,141,947
+Deferred Outflows of Resources
+Loss on Debt Refundings 175,063             25,989               -
+Related to Pensions -                        -                        -
+Related to Other Postemployment Benefits -                        -                        -
+Total Deferred Outflows of Resources 175,063             25,989               -
+Total Assets and Deferred Outflows of Resources 1,445,185,106$ 59,775,624$      22,141,947$
+Multifamily
+Housing
+Finance
+Account Total
+$ 43,451,611 $ 43,451,611
+- 70,669,312
+- 36,441,554
+52,356 66,171
+209,057 431,520
+76,244 6,764,656
+12,859 12,859
+257,706 257,706
+372,843 27,683,800
+- 959,402
+44,432,676 186,738,591
+1,009,888 43,332,895
+- 460,086,375
+40,825 40,825
+13,185,887 878,429,721
+- 16,847,641
+- 94,853
+218,441 218,441
+643,863 643,863
+15,098,904 1,399,694,614
+59,531,580 1,586,433,205
+- 201,052
+5,544,422 5,544,422
+32,968 32,968
+5,577,390 5,778,442
+$ 65,108,970 $1,592,211,647
+Continued on the next page
+Oregon Housing & Community Services Department
+Combining Statement of Net Position - Housing Finance Fund
+June 30, 2026 Continued from the previous page
+Mortgage Housing Combined
+Revenue Revenue Program
+Bonds Bonds Account
+Multifamily
+Liabilities, Deferred Inflows of Resources, and Net Position
+Liabilities
+Current Liabilities
+Accounts Payable 611,609$           141$                  -$
+Accrued Interest Payable 23,986,184        401,358             -
+Obligations Under Securities Lending 8,204                 5,611                 -
+Interfund Payable -                        -                        -
+Due to Governmental Funds -                        -                        -
+Unearned Revenue 26,207               3,322                 -
+Compensated Absences Payable -                        -                        -
+Subscription-Based IT Arrangement Obligations -                        -                        -
+Bonds Payable 57,350,000        770,000             -
+Pension-related Debt Payable -                        -                        -
+Total Current Liabilities 81,982,204        1,180,432          -
+Noncurrent Liabilities
+Compensated Absences Payable -                        -                        -
+Subscription-Based IT Asset Obligations -                        -                        -
+Bonds Payable 1,220,828,094   16,257,339        -
+Arbitrage Rebate Liability 6,937,291          -                        -
+Pension-related Debt Payable -                        -                        -
+Net Pension Liability -                        -                        -
+Total Other Postemployment Benefits Liability -                        -                        -
+Total Noncurrent Liabilities 1,227,765,385   16,257,339        -
+Total Liabilities 1,309,747,589   17,437,771        -
+Deferred Inflows of Resources
+Accumulated Increase in Fair Value
+of Hedging Derivatives 16,847,641        -                        -
+Deferred Loan Origination Fees 3,370,050          156,421             -
+Related to Pensions -                        -                        -
+Related to Other Postemployment Benefits -                        -                        -
+Total Deferred Inflows of Resources 20,217,691        156,421             -
+Net Position
+Net Investment in Capital Assets -                        -                        -
+Restricted for Residential Assistance -                        -                        -
+Restricted for Other Postemployment Benefits -                        -                        -
+Restricted by Trust Indentures 115,219,826      42,181,432        22,141,947
+Unrestricted -                        -                        -
+Total Net Position 115,219,826      42,181,432        22,141,947
+Total Liabilities, Deferred Inflows
+of Resources, and Net Position 1,445,185,106$ 59,775,624$      22,141,947$
+Housing
+Finance
+Account
+$ 882,333
+-
+52,356
+111,858
+840,635
+196,272
+591,922
+309,797
+-
+18,576
+3,003,749
+1,229,377
+114,806
+-
+-
+41,155
+11,207,732
+215,800
+12,808,870
+15,812,619
+-
+-
+638,508
+73,393
+711,901
+219,260
+1,214,098
+218,441
+-
+46,932,651
+48,584,450
+$ 65,108,970
+Total
+$ 1,494,083
+24,387,542
+66,171
+111,858
+840,635
+225,801
+591,922
+309,797
+58,120,000
+18,576
+86,166,385
+1,229,377
+114,806
+1,237,085,433
+6,937,291
+41,155
+11,207,732
+215,800
+1,256,831,594
+1,342,997,979
+16,847,641
+3,526,471
+638,508
+73,393
+21,086,013
+219,260
+1,214,098
+218,441
+179,543,205
+46,932,651
+228,127,655
+$1,592,211,647
+Oregon Housing & Community Services Department
+Combining Statement of Revenues, Expenses, and Changes in Fund Net Position -
+Housing Finance Fund
+For the Year Ended June 30, 2026
+Mortgage Housing Combined
+Revenue Revenue Program
+Bonds Bonds Account
+Operating Revenues
+Interest on Loans 38,336,689$   1,339,045$   -$
+Administrative Charges and Fees - - -
+Low Income Housing Tax Credit Fees - - -
+Gain on Sale of Foreclosed Property 213,771 - -
+Miscellaneous Revenue 691,225 - -
+Total Operating Revenues 39,241,685        1,339,045          -
+Operating Expenses
+Personal Services - - -
+Services and Supplies 185,846 53,886 -
+Mortgage Service Fees 3,319,433          4,001 -
+Foreclosure Costs 80,593 - -
+Other Related Program Expenses 3,312,380          - -
+Depreciation/Amortization - - -
+Bad Debt Expense - - -
+Total Operating Expenses 6,898,252          57,887 -
+Operating Income (Loss) 32,343,433        1,281,158          -
+NonCapital Subsidies
+Transfers from Other Funds - - -
+Transfers to Other Funds (3,800,000)        - -
+Transfers to Other State Agencies - - -
+Total NonCapital Subsidies (3,800,000)        - -
+Operating Income (Loss) and NonCapital Subsidies 28,543,433        1,281,158          -
+Other Nonoperating Revenues (Expenses)
+Investment Income 21,133,361        1,443,725          872,781
+Other Derivative Income 45,428 - -
+Bond Issuance Costs (1,811,660)        - -
+Interest Expense - Bonds (44,330,518)      (816,942)           -
+Interest Expense - Securities Lending (8,864) (1,501) -
+Interest Expense - Pension-related Debt - - -
+Interest Expense - Subscription-Based IT Assets - - -
+Gain (Loss) on Debt Extinguishment 3,015,808          - -
+Gain (Loss) on Disposition of Capital Assets - - -
+Total Other Nonoperating Revenues (Expenses) (21,956,445)      625,282 872,781
+Increase (Decrease) in Fund Net Position 6,586,988          1,906,440          872,781
+Fund Net Position - Beginning 108,632,838      40,274,992        21,269,166
+Fund Net Position - Ending 115,219,826$    42,181,432$   22,141,947$
+Multifamily
+Housing
+Finance
+Account Total
+$ 511,428
+9,024,009
+6,093,596
+-
+49,779
+$ 40,187,162
+9,024,009
+6,093,596
+213,771
+741,004
+15,678,812 56,259,542
+18,415,999
+4,364,369
+-
+-
+37,736
+169,994
+26,442
+18,415,999
+4,604,101
+3,323,434
+80,593
+3,350,116
+169,994
+26,442
+23,014,540 29,970,679
+(7,335,728) 26,288,863
+7,700,000
+-
+(494,114)
+7,700,000
+(3,800,000)
+(494,114)
+**
+**
+7,205,886 3,405,886
+(129,842) 29,694,749
+1,964,739
+-
+-
+-
+(12,541)
+(7,778)
+(12,755)
+-
+(308)
+25,414,606
+45,428
+(1,811,660)
+(45,147,460)
+(22,906)
+(7,778)
+(12,755)
+3,015,808
+(308)
+1,931,357 (18,527,025)
+1,801,515 11,167,724
+46,782,935 216,959,931
+$ 48,584,450 $ 228,127,655
+** Transfers within the Housing Finance Fund totaling $3,800,000 are not included in the Statement of Revenues, Expenses, and Changes in Fund Net Position on page 8.
+Oregon Housing & Community Services Department
+Combining Statement of Cash Flows - Housing Finance Fund
+For the Year Ended June 30, 2026
+Multifamily
+Mortgage Housing Combined
+Revenue Revenue Program
+Bonds Bonds Account
+Cash Flows from Operating Activities
+Received from Customers $ - $ - $ -
+Program Loan Principal Repayments 70,524,120 1,840,508 -
+Program Loan Interest Received 37,952,554 1,332,537 -
+Program Loans Made - - -
+Payments to Employees for Services - - -
+Payments to Suppliers for Goods and Services (3,641,554) (57,934) -
+Other Receipts (Payments) (2,473,469) - -
+Net Cash Provided (Used) in Operating Activities 102,361,651 3,115,111 -
+Cash Flows from Noncapital Financing Activities
+Proceeds from Bond Sales 189,601,472 - -
+Principal Payments - Bonds (81,900,000) (685,000) -
+Interest Payments - Bonds (42,386,633) (824,514) -
+Bond Issuance Costs (1,959,253) - -
+Other Derivative Receipts 16,042 - -
+Principal Payments - Pension-related Debt - - -
+Interest Payments - Pension-related Debt - - -
+Transfers from Other Funds - - -
+Transfers to Other Funds (3,800,000) - -
+Transfers to Other State Agencies - - -
+Net Cash Provided (Used) in Noncapital Financing Activities 59,571,628 (1,509,514) -
+Cash Flows from Capital and Related Financing Activities
+Subscription-Based IT Arrangement Principal Payments - - -
+Subscription-Based IT Arrangement Interest Payments - - -
+Net Cash Provided (Used) in Capital and Related
+Financing Activities - - -
+Cash Flows from Investing Activities
+Purchase of Investments (541,145,187) (84,594,389) (3,628,579)
+Proceeds from Sales and Maturities of Investments 277,158,666 56,112,140 2,215,000
+Interest on Cash and Investments 15,670,028 1,060,240 1,023,849
+Investment Income on Securities Lending 8,864 1,501 -
+Interest Paid on Securities Lending (8,864) (1,501) -
+Net Cash Provided (Used) in Investing Activities (248,316,493) (27,422,009) (389,730)
+Net Increase (Decrease) in Cash and Cash Equivalents (86,383,214) (25,816,412) (389,730)
+Cash and Cash Equivalents Balance - Beginning 192,957,704 32,230,741 393,230
+Cash and Cash Equivalents Balance - Ending $ 106,574,490 $ 6,414,329 $ 3,500
+Cash and Cash Equivalents $ - $ - $ -
+Cash and Cash Equivalents - Restricted (Current) 69,104,709 1,564,603 -
+Cash and Cash Equivalents - Restricted (Noncurrent) 37,469,781 4,849,726 3,500
+Total Cash and Cash Equivalents $ 106,574,490 $ 6,414,329 $ 3,500
+Housing
+Finance
+Account Total
+$ 14,829,264 $ 14,829,264
+704,116 73,068,744
+479,588 39,764,679
+(6,836,583) (6,836,583)
+(17,063,704) (17,063,704)
+(4,160,094) (7,859,582)
+(9,386) (2,482,855)
+(12,056,799) 93,419,963
+- 189,601,472
+- (82,585,000)
+- (43,211,147)
+- (1,959,253)
+- 16,042
+(20,596) (20,596)
+(7,778) (7,778)
+7,700,000 7,700,000 **
+- (3,800,000) **
+(473,857) (473,857)
+7,197,769 65,259,883
+(256,072) (256,072)
+(21,176) (21,176)
+(277,248) (277,248)
+- (629,368,155)
+- 335,485,806
+1,952,198 19,706,315
+12,541 22,906
+(12,541) (22,906)
+1,952,198 (274,176,034)
+(3,184,080) (115,773,436)
+47,645,579 273,227,254
+$ 44,461,499 $ 157,453,818
+$ 43,451,611 $ 43,451,611
+- 70,669,312
+1,009,888 43,332,895
+$ 44,461,499 $ 157,453,818
+Continued on the next page
+** Transfers within the Housing Finance Fund totaling $3,800,000 are not included in the Statement of Cash Flows on page 10.
+Oregon Housing & Community Services Department
+Combining Statement of Cash Flows - Housing Finance Fund
+For the Year Ended June 30, 2026 Continued from the previous page
+Multifamily
+Mortgage Housing Combined
+Revenue Revenue Program
+Bonds Bonds Account
+Reconciliation of Operating Income to
+Net Cash Provided by Operating Activities
+Operating Income (Loss) $ 32,343,433 $ 1,281,158 $ -
+Adjustments to Reconcile Operating Income to
+Net Cash Provided by Operating Activities
+Capital Asset Depreciation/Amortization - - -
+Pension-related Debt Actuarial Valuation Adjustment - - -
+(Increase)/Decrease in Assets:
+Loan Interest Receivable 192,537 8,619 -
+Accounts Receivable (193,320) - -
+Interfund Receivable - - -
+Due from Governmental Funds - - -
+Prepaid Expenses - - -
+Loans Receivable 71,348,665 1,840,508 -
+Acquired Property (715,400) - -
+Net Other Postemployment Benefits Asset - - -
+(Increase)/Decrease in Deferred Outflows of Resources:
+Related to Pensions - - -
+Related to Other Postemployment Benefits - - -
+Increase/(Decrease) in Liabilities:
+Accounts Payable (197,046) (46) -
+Interfund Payable (4,538) - -
+Due to Governmental Funds - - -
+Due to Other Governments - - -
+Unearned Revenue 5,853 3,322 -
+Compensated Absences Payable - - -
+Net Pension Liability - - -
+Total Other Postemployment Benefits Liability - - -
+Increase/(Decrease) in Deferred Inflows of Resources:
+Deferred Loan Origination Fees (418,533) (18,450) -
+Related to Pensions - - -
+Related to Other Postemployment Benefits - - -
+Net Cash Provided (Used) in Operating Activities $ 102,361,651 $ 3,115,111 $ -
+Noncash Investing, Capital, and Financing Activities
+Net Change in Fair Value of Investments $ 8,770,444 $ 431,222 $ (155,023)
+Foreclosed Property 1,791,624 - -
+Loan Modifications 163,991 - -
+Subscription-Based IT Arrangement Obligationss Initiated - - -
+Total Noncash Investing, Capital, and Financing Activities $ 10,726,059 $ 431,222 $ (155,023)
+Housing
+Finance
+Account Total
+$ (7,335,728) $ 26,288,863
+169,994 169,994
+(6,215) (6,215)
+(31,699) 169,457
+(144,488) (337,808)
+(3,826) (3,826) **
+(13,395) (13,395)
+12,452 12,452
+(6,106,787) 67,082,386
+- (715,400)
+(22,012) (22,012)
+(1,162,891) (1,162,891)
+(96) (96)
+288,707 91,615
+109,772 105,234 **
+707,479 707,479
+(207,320) (207,320)
+(59,167) (49,992)
+248,365 248,365
+1,641,552 1,641,552
+38,636 38,636
+- (436,983)
+(168,075) (168,075)
+(12,057) (12,057)
+$ (12,056,799) $ 93,419,963
+$ - $ 9,046,643
+- 1,791,624
+- 163,991
+507,610 507,610
+$ 507,610 $ 11,509,868
+** Interfund Receivables and Payables within the Housing Finance Fund totaling an increase of $4,538 are not included in the Statement of Cash Flows on page 11.
+[THIS PAGE INTENTIONALLY LEFT BLANK]
+Statistical Section
+The Statistical Section presents information as a context for understanding what the information
+in the financial statements and note disclosures says about OHCSD’s overall financial health.
+Financial Trends
+Pages 46-53 contain trend information to help the reader understand how OHCSD’s financial
+performance has changed over time.
+Debt Capacity
+Pages 54 and 55 contain information to help the reader assess OHCSD’s current levels of
+outstanding debt and the capacity to issue debt in the future.
+Demographic and Economic Information
+Pages 56 and 57 contain demographic, economic, and employment data to help the reader
+understand the environment OHCSD operates in.
+Revenue Capacity
+Page 58 contains information to help the reader understand OHCSD’s most significant revenue
+source, Interest on Loans.
+Operating Information
+Pages 59-66 contain information to help the reader understand how the information in the
+financial report relates to activities of OHCSD.
+Oregon Housing & Community Services Department
+Assets, Deferred Outflows of Resources, Liabilities, Deferred Inflow of Resources, and Net Position
+Enterprise Funds
+Last Ten Fiscal Years
+2026 2025 2024 2023
+Assets
+Cash and Cash Equivalents $ 44,869,358 $ 47,310,174 $ 48,486,681 $ 43,368,149
+Cash and Cash Equivalents - Restricted 187,753,256 297,357,953 261,529,360 249,395,714
+Investments - Resticted 497,730,166 194,816,059 124,679,514 68,572,636
+Securities Lending Cash Collateral 155,068 283,268 197,368 47,499
+Accounts Receivable 473,770 134,537 377,592 299,530
+Accrued Interest Receivable 7,028,415 6,503,039 6,566,275 5,294,590
+Interfund Receivable 124,717 61 - 47,806
+Due from Governmental Funds 309,170 155,121 225,938 302,655
+Due from Other State Agencies - - - -
+Prepaid Expenses - 12,452 - 21,147
+Acquired Property 959,402 244,002 188,995 780,339
+Loans Receivable (Net) 938,847,410 1,008,070,891 995,427,093 906,559,557
+Swap Fair Value Asset 16,847,641 15,742,435 19,603,929 16,842,159
+Other Derivative Instruments 94,853 59,822 104,910 -
+Net Other Postemployment Benefits Asset 234,053 211,767 203,524 207,446
+Capital Assets (Net) 680,992 322,075 444,303 4,760
+Total Assets 1,696,108,271 1,571,223,656 1,458,035,482 1,291,743,987
+Deferred Outflows of Resources
+Accumulated Decrease in Fair Value
+of Hedging Derivatives - - - -
+Loss on Debt Refunding 201,052 250,113 309,452 387,788
+Related to Pensions 5,849,593 4,713,402 3,796,334 3,689,476
+Related to Other Postemployment Benefits 35,798 35,532 7,889 28,509
+Total Deferred Outflows of Resources 6,086,443 4,999,047 4,113,675 4,105,773
+Total Assets and Deferred Outflows of Resources $ 1,702,194,714 $ 1,576,222,703 $ 1,462,149,157 $ 1,295,849,760
+Unaudited
+2022 2021 2020 2019 2018 2017
+$ 27,541,346 $ 19,753,000 $ 13,886,704 $ 12,630,562 $ 9,388,621 $ 9,915,911
+123,017,393 120,381,648 154,695,669 65,370,939 68,372,203 59,447,712
+182,989,422 254,568,169 223,223,166 277,597,803 244,508,334 232,640,617
+580,028 301,531 1,248,701 2,101,856 1,191,697 357,168
+321,701 361,983 266,455 139,932 29,182,712 409,631
+3,343,179 3,880,856 4,518,523 4,133,592 3,924,987 3,729,012
+127,293 22,099 12,862 81,079 80,220 16,939
+573,246 131,442 391,789 114,050 24,797 82,468
+- - 88,521 - - -
+- 115 - 4,563 1,140 514
+- 122,985 817,484 1,016,875 1,841,751 2,995,957
+839,633,718 855,740,724 982,544,056 954,607,414 834,207,159 804,071,640
+12,368,910 2,687,321 - - 1,514,014 899,578
+- - - - - -
+159,246 20,903 72,037 31,100 11,451 -
+13,634 7,024 10,214 43,223 51,674 59,925
+1,190,669,116 1,257,979,800 1,381,776,181 1,317,872,988 1,194,300,760 1,114,627,072
+- 6,386,956 10,726,213 5,221,906 137,728 1,864,021
+464,599 674,944 1,107,604 1,435,973 1,942,159 1,761,830
+2,937,464 2,430,234 1,951,568 1,386,060 1,183,656 2,170,765
+27,513 32,363 18,462 40,861 26,968 -
+3,429,576 9,524,497 13,803,847 8,084,800 3,290,511 5,796,616
+$ 1,194,098,692 $ 1,267,504,297 $ 1,395,580,028 $ 1,325,957,788 $ 1,197,591,271 $ 1,120,423,688
+Continued on the next page
+Oregon Housing & Community Services Department
+Assets, Deferred Outflows of Resources, Liabilities, Deferred Inflow of Resources, and Net Position
+Enterprise Funds
+Last Ten Fiscal Years Continued from the previous page
+2026 2025 2024 2023
+Liabilities
+Accounts Payable $ 1,501,081 $ 1,172,034 $ 1,030,773 $ 1,430,947
+Accrued Interest Payable 24,716,248 22,377,232 19,633,409 15,143,968
+Obligations Under Securities Lending 155,068 283,268 197,368 47,499
+Interfund Payable 124,717 61 - 47,806
+Due to Governmental Funds 846,451 167,736 343,866 599,404
+Due to Other Governments - 207,320 - -
+Unearned Revenue 251,677 275,799 344,128 432,247
+Compensated Absences Payable 1,896,185 1,620,178 527,538 584,963
+Lease Obligations - - - 2,022
+Subscription-Based IT Arrangement Obligations 449,252 353,940 471,820 -
+Bonds Payable 1,311,975,216 1,210,011,361 1,112,756,948 976,925,409
+Swap Fair Value Liabilty - - - -
+Arbitrage Rebate Liability 6,937,291 2,458,971 424,144 117,931
+Pension-related Debt Payable 76,402 110,695 190,578 247,200
+Net Pension Liability 12,008,712 10,313,149 9,506,028 8,343,213
+Net Other Postemployment Benefits Liability - - - -
+Total Other Postemployment Benefits Liability 235,440 191,863 144,866 108,736
+Net Other Postemployment Benefits Obligation - - - -
+Total Liabilities 1,361,173,740 1,249,543,607 1,145,571,466 1,004,031,345
+Deferred Inflows of Resources
+Accumulated Increase in Fair Value
+of Hedging Derivatives 16,847,641 15,742,435 19,603,929 16,842,159
+Gain on Debt Refunding - - 3,623 41,467
+Deferred Loan Origination Fees 3,702,907 4,164,829 4,228,967 3,894,643
+Related to Pensions 684,141 869,565 751,636 2,499,649
+Related to Other Postemployment Benefits 79,662 92,395 102,490 135,945
+Total Deferred Inflows of Resources 21,314,351 20,869,224 24,690,645 23,413,863
+Net Position
+Net Investment in Capital Assets 231,741 (31,865) (27,517) 2,738
+Restricted for Residential Assistance 1,214,098 1,172,170 1,158,463 1,141,817
+Restricted for Other Postemployment Benefits 234,052 211,767 203,524 207,446
+Restricted by Trust Indentures 269,946,178 258,379,281 247,151,859 231,592,674
+Unrestricted 48,080,554 46,078,519 43,400,717 35,459,877
+Total Net Position 319,706,623 305,809,872 291,887,046 268,404,552
+Total Liabilities, Deferred Inflows
+of Resources, and Net Position $ 1,702,194,714 $ 1,576,222,703 $ 1,462,149,157 $ 1,295,849,760
+Unaudited
+2022 2021 2020 2019 2018 2017
+$ 1,374,030 $ 1,139,884 $ 1,347,392 $ 1,292,103 $ 609,703 $ 808,431
+12,064,921 14,575,857 16,540,642 16,741,051 13,660,865 13,031,173
+580,028 301,531 1,248,701 2,101,856 1,191,697 357,168
+127,293 22,099 12,862 81,079 80,220 16,939
+174,415 24,370 54,126 64,554 53,689 6,959
+41,180 5,776 - - - -
+527,315 643,867 754,469 878,196 998,823 1,130,510
+135,646 286,347 284,985 289,020 344,492 271,186
+8,926 - - - - -
+- - - - - -
+904,114,640 979,686,245 1,107,569,224 1,053,780,476 943,483,358 869,050,314
+- 6,386,956 10,726,213 5,221,906 137,728 1,864,021
+- - - - - -
+315,405 371,238 421,318 463,993 501,032 531,182
+4,102,944 7,030,726 5,804,785 3,180,583 3,275,674 4,116,951
+- 11,590 32,005 33,673 41,439 -
+120,295 161,281 153,434 182,434 124,593 -
+- - - - - 87,445
+923,687,038 1,010,647,767 1,144,950,156 1,084,310,924 964,503,313 891,272,279
+12,368,910 2,687,321 - - 1,514,014 899,578
+79,652 40,482 - - - -
+3,657,125 3,801,580 4,445,934 4,597,314 4,261,350 4,354,736
+3,203,301 159,733 276,737 178,767 27,367 39,119
+136,153 35,963 40,745 14,773 8,471 -
+19,445,141 6,725,079 4,763,416 4,790,854 5,811,202 5,293,433
+4,708 7,024 10,214 43,223 51,674 59,925
+1,130,120 1,256,957 1,257,239 2,058,567 2,089,298 2,074,043
+159,246 20,903 72,037 31,100 11,451 -
+224,461,170 229,688,722 228,197,707 220,241,383 212,669,994 207,706,209
+25,211,269 19,157,845 16,329,259 14,481,737 12,454,339 14,017,799
+250,966,513 250,131,451 245,866,456 236,856,010 227,276,756 223,857,976
+$ 1,194,098,692 $ 1,267,504,297 $ 1,395,580,028 $ 1,325,957,788 $ 1,197,591,271 $ 1,120,423,688
+Oregon Housing & Community Services Department
+Revenue, Expenses, and Changes in Fund Net Position
+Enterprise Funds
+Last Ten Fiscal Years
+2026 2025 2024 2023
+Operating Revenues
+Interest on Loans 41,634,634$        43,414,279$        40,201,760$        32,687,523$
+Administrative Charges and Fees 9,123,137            8,649,275            5,445,806            8,040,684
+Low Income Housing Tax Credit Fees 6,093,596            7,877,275            4,506,936            8,028,128
+Gain (Loss) on Sale of Foreclosed Property 213,771               163,675               204,615               -
+Miscellaneous Revenue 742,738               4,759                   4,381                   1,722
+Total Operating Revenues 57,807,876          60,109,263          50,363,498          48,758,057
+Operating Expenses
+Personal Services 19,284,029          14,351,442          10,162,299          14,067,608
+Services and Supplies 4,863,213            3,710,961            3,864,987            3,904,573
+Mortgage Service Fees 3,333,133            3,512,584            3,344,434            3,011,236
+Foreclosure Costs 80,593                 19,575                 80,342                 24,621
+Other Related Program Expenses 3,350,116            2,062,743            1,636,298            1,984,846
+Depreciation/Amortization 178,861               122,868               236,119               8,874
+Bad Debt Expense 26,442                 -                           -                           -
+Total Operating Expenses 31,116,387          23,780,173          19,324,479          23,001,758
+Operating Income 26,691,489          36,329,090          31,039,019          25,756,299
+NonCapital Subsidies
+Federal Grant Susbidy -                           -                           -                           -
+Transfers from Other Funds 3,900,000            -                           7,500,000            10,000,000
+Transfers to Other Funds -                           -                           -                           -
+Transfers from Other State Agencies -                           -                           -                           -
+Transfers to Other State Agencies (517,830)              (438,033)              (357,563)              (367,561)
+Total NonCapital Subsidies 3,382,170            (438,033)              7,142,437            9,632,439
+Operating Income and NonCapital Subsidies 30,073,659 35,891,057 38,181,456 35,388,738
+Other Nonoperating Revenue/(Expenses)
+Investment Income (Loss) 28,589,911          18,237,660          17,676,476          8,246,716
+Other Derivative Income (Loss) 45,428                 (21,536)                62,726                 -
+Bond Issuance Costs (1,811,660)           (1,885,086)           (1,956,111)           (1,041,404)
+Interest Expense - Bonds (45,949,963)         (39,398,206)         (33,452,940)         (26,448,189)
+Interest Expense - Securities Lending (42,900)                (23,279)                (24,171)                (18,115)
+Interest Expense - Pension-related Debt (9,949)                  (531)                     (13,473)                (17,304)
+Interest Expense - Leased Assets -                           -                           (7)                         (64)
+Interest Expense - Subscription-Based IT Assets (13,264)                (12,680)                (15,668)                -
+Gain on Debt Extinguishment 3,015,808            1,982,310            3,024,206            1,327,661
+Loss on Disposition of Capital Assets (319)                     -                           -                           -
+Total Other Nonoperating Revenue/(Expenses) (16,176,908)         (21,121,348)         (14,698,962)         (17,950,699)
+Increase (Decrease) in Fund Net Position 13,896,751$        14,769,709$        23,482,494$        17,438,039$
+Fund Net Position - Beginning 305,809,872        291,887,046        268,404,552        250,966,513
+Change in Accounting Principle -                           (846,883)              -                           -
+Fund Net Position - Beginning (Restated) 305,809,872        291,040,163        268,404,552        250,966,513
+Fund Net Position - Ending 319,706,623$      305,809,872$      291,887,046$      268,404,552$
+Unaudited
+2022 2021 2020 2019 2018 2017
+$ 32,323,454
+9,644,406
+9,508,721
+(12,461)
+4,911
+$ 35,074,849
+7,650,839
+5,256,621
+-
+26,459
+$ 40,963,239
+5,162,478
+3,080,015
+78,721
+9,004
+$ 40,504,975
+4,358,237
+3,364,208
+45,379
+6,938
+$ 36,644,795
+3,295,836
+2,924,199
+146,174
+93,062
+$ 39,626,363
+2,537,227
+1,604,511
+373,502
+358,328
+51,469,031 48,008,768 49,293,457 48,279,737 43,104,066 44,499,931
+8,845,625
+4,313,509
+2,844,886
+45,154
+2,979,660
+10,776
+-
+7,863,929
+2,901,533
+2,958,124
+143,493
+2,128,117
+3,190
+-
+8,697,614
+3,727,327
+3,200,538
+13,605
+3,305,457
+5,821
+-
+5,712,702
+2,886,332
+2,931,395
+215,168
+6,170,312
+8,451
+-
+5,206,618
+3,084,561
+2,394,668
+438,500
+4,000,830
+8,452
+-
+5,126,065
+2,508,940
+2,264,580
+616,407
+3,651,406
+7,910
+33,583
+19,039,610 15,998,386 18,950,362 17,924,360 15,133,629 14,208,891
+32,429,421 32,010,382 30,343,095 30,355,377 27,970,437 30,291,040
+-
+-
+(2,899,555)
+-
+(374,035)
+74,857
+-
+-
+-
+(264,957)
+-
+-
+-
+88,521
+(252,022)
+-
+-
+-
+-
+(261,273)
+-
+-
+-
+-
+(184,404)
+-
+-
+-
+-
+(187,777)
+(3,273,590) (190,100) (163,501) (261,273) (184,404) (187,777)
+29,155,831 31,820,282 30,179,594 30,094,104 27,786,033 30,103,263
+(4,637,184)
+-
+(1,703,852)
+(26,373,449)
+(5,344)
+(18,378)
+(149)
+-
+4,417,587
+-
+339,398
+-
+(742,568)
+(29,815,332)
+(2,266)
+(29,168)
+-
+-
+2,694,649
+-
+11,696,263
+-
+(1,544,687)
+(33,161,052)
+(39,099)
+(32,788)
+-
+-
+1,939,403
+(27,188)
+11,846,649
+-
+(1,662,274)
+(31,556,074)
+(95,991)
+(31,857)
+-
+-
+984,697
+-
+3,650,448
+-
+(1,777,843)
+(27,235,723)
+(21,699)
+(32,996)
+-
+-
+1,129,267
+-
+332,374
+-
+(695,529)
+(28,487,108)
+(1,974)
+(38,010)
+-
+-
+1,039,870
+-
+(28,320,769) (27,555,287) (21,169,148) (20,514,850) (24,288,546) (27,850,377)
+$ 835,062 $ 4,264,995 $ 9,010,446 $ 9,579,254 $ 3,497,487 $ 2,252,886
+250,131,451
+-
+250,131,451
+245,866,456
+-
+245,866,456
+236,856,010
+-
+236,856,010
+227,276,756
+-
+227,276,756
+223,857,976
+(78,707)
+223,779,269
+221,605,090
+-
+221,605,090
+$ 250,966,513 $ 250,131,451 $ 245,866,456 $ 236,856,010 $ 227,276,756 $ 223,857,976
+Oregon Housing & Community Services Department
+Cash Flows
+Enterprise Funds
+Last Ten Fiscal Years
+2026
+Cash Flows from Operating Activities
+Received from Customers $ 14,926,966
+Program Loan Principal Repayments 75,209,839
+Program Loan Interest Received 41,223,312
+Program Loans Made (6,836,583)
+Payments to Employees for Services (17,897,508)
+Payments to Suppliers for Goods and Services (8,127,279)
+Other Receipts (Payments) (2,489,969)
+Net Cash Provided (Used) in Operating Activities 96,008,778
+Cash Flows from Noncapital Financing Activities
+Proceeds from Bond Sales 189,601,472
+Principal Payments - Bonds (83,740,000)
+Interest Payments - Bonds (44,037,182)
+Bond Issuance Costs (1,959,253)
+Bond Call Costs -
+Other Derivative Receipts 16,042
+Principal Payments - Pension-related Debt (26,344)
+Interest Payments - Pension-related Debt (9,949)
+Federal Grant Subsidy -
+Transfers from Other Funds 3,900,000
+Transfers to Other Funds -
+Transfers from Other State Agencies -
+Transfers to Other State Agencies (496,427)
+Net Cash Provided (Used) in Noncapital Financing Activities 63,248,359
+Cash Flows from Capital and Related Financing Activities
+Acquisition of Capital Assets -
+Leased Assets Principal Payments -
+Leased Assets Interest Payments -
+Subscription-Based IT Arrangement Principal Payments (274,502)
+Subscription-Based IT Arrangement Interest Payments (22,151)
+Net Cash Provided (Used) in Capital and Related Financing Activities (296,653)
+Cash Flows from Investing Activities
+Purchase of Investments (629,368,155)
+Proceeds from Sales and Maturities of Investments 335,485,806
+Interest on Cash and Investments 22,876,352
+Investment Income on Securities Lending 42,900
+Interest Paid on Securities Lending (42,900)
+Net Cash Provided (Used) in Investing Activities (271,005,997)
+Net Increase (Decrease) in Cash and Cash Equivalents (112,045,513)
+Cash and Cash Equivalents Balance - Beginning 344,668,127
+Cash and Cash Equivalents Balance - Ending $ 232,622,614
+2025 2024
+$ 17,141,406
+69,210,753
+42,138,225
+(81,625,668)
+(14,015,710)
+(7,415,197)
+(1,585,588)
+$ 10,571,490
+60,497,739
+37,846,596
+(147,619,925)
+(11,457,308)
+(7,043,155)
+(1,535,726)
+23,848,221 (58,740,289)
+264,434,870
+(164,390,000)
+(36,687,159)
+(1,699,139)
+-
+32,947
+(79,883)
+(531)
+-
+-
+-
+230,718,707
+(91,130,000)
+(30,108,576)
+(2,064,247)
+-
+30,061
+(56,622)
+(13,473)
+-
+7,500,000
+-
+-
+(435,862)
+-
+(376,649)
+61,175,243 114,499,201
+-
+-
+-
+(112,890)
+(15,668)
+-
+(1,442)
+(7)
+(91,856)
+-
+(128,558) (93,305)
+(396,504,860)
+331,616,806
+14,645,234
+23,279
+(23,279)
+(363,247,896)
+311,296,579
+13,537,888
+24,171
+(24,171)
+(50,242,820) (38,413,429)
+34,652,086 17,252,178
+310,016,041 292,763,863
+$ 344,668,127 $ 310,016,041
+Unaudited
+2023 2022 2021 2020 2019 2018 2017
+$ 16,666,871
+69,330,450
+31,480,471
+(136,638,159)
+(10,508,230)
+(6,709,107)
+(1,937,619)
+$ 19,837,627
+167,842,514
+31,016,791
+(150,727,831)
+(9,350,644)
+(7,487,876)
+(3,008,841)
+$ 13,175,428
+222,941,663
+34,258,797
+(95,332,814)
+(7,366,769)
+(5,684,303)
+(2,057,220)
+$ 8,763,454
+139,616,140
+39,340,959
+(167,580,729)
+(6,488,553)
+(6,787,757)
+(3,391,482)
+$ 8,876,105
+113,960,119
+38,764,669
+(233,252,858)
+(5,930,708)
+(5,841,075)
+(5,473,021)
+$ 7,079,496
+126,654,062
+35,717,096
+(156,182,704)
+(5,025,280)
+(5,422,079)
+(3,658,826)
+$ 4,163,809
+138,955,178
+38,803,932
+(97,014,283)
+(4,707,259)
+(4,650,950)
+(791,680)
+(38,315,323) 48,121,740 159,934,782 3,472,032 (88,896,769) (838,235) 74,758,747
+114,018,169
+(39,075,000)
+(25,352,727)
+(989,191)
+-
+-
+(68,205)
+(17,304)
+-
+10,000,000
+-
+-
+(386,836)
+188,634,844
+(258,705,000)
+(29,742,816)
+(1,572,368)
+(277)
+-
+(55,833)
+(18,378)
+-
+-
+(2,899,555)
+-
+(337,482)
+61,927,675
+(185,740,000)
+(32,682,384)
+(803,477)
+(596)
+-
+(50,080)
+(29,168)
+74,857
+-
+-
+88,521
+(270,459)
+177,018,587
+(120,100,000)
+(34,221,158)
+(1,424,262)
+-
+-
+(42,675)
+(32,788)
+-
+-
+-
+-
+(249,712)
+216,176,306
+(103,615,000)
+(29,029,187)
+(1,677,569)
+-
+-
+(37,039)
+(31,857)
+-
+-
+-
+-
+(243,488)
+280,205,736
+(203,460,000)
+(27,367,083)
+(1,763,294)
+-
+-
+(30,150)
+(32,996)
+-
+-
+-
+-
+(203,500)
+134,026,831
+(242,255,000)
+(31,402,394)
+(774,512)
+-
+-
+(24,964)
+(38,010)
+-
+-
+-
+-
+(188,958)
+58,128,906 (104,696,865) (157,485,111) 20,947,992 81,542,166 47,348,713 (140,657,007)
+-
+(7,611)
+(74)
+-
+-
+(7,753)
+(139)
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+5,445
+-
+-
+-
+(10,844)
+-
+-
+-
+- - - - - - -
+(7,685) (7,892) - - - 5,445 (10,844)
+(130,692,371)
+246,326,867
+6,764,730
+18,115
+(18,115)
+(305,323,565)
+369,503,258
+2,827,415
+5,344
+(5,344)
+(380,551,164)
+346,112,454
+3,541,314
+2,266
+(2,266)
+(413,127,785)
+473,542,274
+5,746,359
+39,099
+(39,099)
+(510,891,434)
+512,301,216
+6,185,498
+95,991
+(95,991)
+(498,137,269)
+456,787,746
+3,230,801
+21,699
+(21,699)
+(368,836,911)
+411,676,140
+3,236,713
+1,974
+(1,974)
+122,399,226 67,007,108 (30,897,396) 66,160,848 7,595,280 (38,118,722) 46,075,942
+142,205,124 10,424,091 (28,447,725) 90,580,872 240,677 8,397,201 (19,833,162)
+150,558,739 140,134,648 168,582,373 78,001,501 77,760,824 69,363,623 89,196,785
+$ 292,763,863 $ 150,558,739 $ 140,134,648 $ 168,582,373 $ 78,001,501 $ 77,760,824 $ 69,363,623
+Oregon Housing & Community Services Department
+Legal Debt Margin Information
+Enterprise Fund
+Last Ten Fiscal Years
+Unaudited
+Fiscal
+Year
+Debt
+Limit
+Debt
+Applicable
+to Limit
+Legal
+Debt
+Margin
+Percentage
+of Debt Limit
+General Obligation Bonds
+2026 $ 5,359,144,449 $ 16,770,000 $ 5,342,374,449
+2025 5,196,889,295 17,925,000 5,178,964,295
+2024 5,116,158,652 19,030,000 5,097,128,652
+2023 4,823,464,807 20,075,000 4,803,389,807
+2022 4,118,468,847 21,650,000 4,096,818,847
+2021 3,783,733,523 22,985,000 3,760,748,523
+2020 3,578,984,548 28,865,000 3,550,119,548
+2019 3,384,375,594 30,400,000 3,353,975,594
+2018 3,104,548,584 36,915,000 3,067,633,584
+2017 2,795,635,633 44,710,000 2,750,925,633
+0.31%
+0.34%
+0.37%
+0.42%
+0.53%
+0.61%
+0.81%
+0.90%
+1.19%
+1.60%
+Revenue Bonds
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+$ 2,500,000,000 $ 1,271,880,000 $ 1,228,120,000
+2,500,000,000 1,169,945,000 1,330,055,000
+2,500,000,000 1,077,185,000 1,422,815,000
+2,500,000,000 938,710,000 1,561,290,000
+2,500,000,000 864,185,000 1,635,815,000
+2,500,000,000 937,655,000 1,562,345,000
+2,500,000,000 1,057,515,000 1,442,485,000
+2,500,000,000 1,004,675,000 1,495,325,000
+2,500,000,000 890,470,000 1,609,530,000
+2,500,000,000 812,105,000 1,687,895,000
+50.88%
+46.80%
+43.09%
+37.55%
+34.57%
+37.51%
+42.30%
+40.19%
+35.62%
+32.48%
+Legal Debt Margin - June 30, 2026
+General Obligation Bonds
+True cash value of all taxable property in the state as of January 1, 2025 $ 1,071,828,889,792
+Debt Limit (0.5% of true cash value)
+Less: Debt applicable to the limit (Elderly and Disabled Housing Bonds)
+Legal Debt Margin $
+5,359,144,449
+(16,770,000)
+5,342,374,449
+Revenue Bonds
+The legal debt margin for OHCSD's revenue bonds is set by statute  (Oregon Revised Statute 456.661).
+For additional bond information see Note 10.
+Oregon Housing & Community Services Department
+Ratio of Outstanding Debt
+Enterprise Fund Unaudited
+Last Ten Fiscal Years
+Business-Type Activities - Enterprise Funds
+General Percentage
+Fiscal Obligation Revenue of Personal Per
+Year (1) Bonds (2) Bonds Total (3) Income (3) Capita
+2026 $ 16,770,000 $ 1,271,880,000 $ 1,288,650,000 0.41% $ 302
+2025 17,925,000 1,169,945,000 1,187,870,000 0.40% 278
+2024 19,030,000 1,077,185,000 1,096,215,000 0.39% 258
+2023 20,075,000 938,710,000 958,785,000 0.35% 226
+2022 21,650,000 864,185,000 885,835,000 0.33% 208
+2021 22,985,000 937,655,000 960,640,000 0.40% 226
+2020 28,865,000 1,057,515,000 1,086,380,000 0.49% 258
+2019 30,400,000 1,004,675,000 1,035,075,000 0.49% 247
+2018 36,915,000 890,470,000 927,385,000 0.47% 224
+2017 44,710,000 812,105,000 856,815,000 0.46% 209
+(1)
+Elderly and Disabled Housing Bonds
+(2)
+Mortgage Revenue Bonds, Housing Revenue Bonds (FY 2017 - FY 2021), and Multifamily Housing Revenue Bonds
+(3)
+Personal Income and Population Source: Bureau of Economic Analysis, U.S. Department of Commerce (SAINC1)
+https://apps.bea.gov/itable/?ReqID=70&step=1
+Population and Personal Income information can be found on the next page.
+Oregon Housing & Community Services Department
+Demographic and Economic Data - State of Oregon
+Last Ten Years Unaudited
+Personal Per Capita Annual
+Calendar (1) Income Personal Unemployment
+Year (1) Population (in millions) (1) Income (2) Rate
+2025 4,273,586 $ 313,182.3 $ 73,283 5.2%
+2024 4,265,324 299,531.7 70,225 4.3%
+2023 4,250,392 284,396.0 66,911 3.8%
+2022 4,245,964 270,478.2 63,702 4.0%
+2021 4,254,691 266,631.4 62,668 5.2%
+2020 4,243,544 240,417.4 56,655 7.6%
+2019 4,215,959 219,995.1 52,182 3.7%
+2018 4,183,398 209,997.8 50,198 4.0%
+2017 4,147,171 197,222.5 47,556 4.1%
+2016 4,093,165 186,068.9 45,458 4.8%
+(1) Source: Bureau of Economic Analysis, U.S. Department of Commerce (SAINC1) - https://apps.bea.gov/itable/?ReqID=70&step=1
+(2) Source: Oregon Employment Department - www.qualityinfo.org
+Oregon Housing & Community Services Department
+Employment Data - State of Oregon
+Current Year and Nine Years Ago Unaudited
+2026 (Second Quarter) 2017 (Second Quarter)
+Number of Percent of Number of Percent of
+Employees Total Employees Total Change
+Private:
+Education and Health Services 355,894 17.94% 266,961 14.09% 33.31%
+Trade, Transportation, and Utilities 345,725 17.42% 344,529 18.18% 0.35%
+Professional and Business Services 249,682 12.58% 243,311 12.84% 2.62%
+Leisure and Hospitality 209,153 10.54% 208,051 10.98% 0.53%
+Manufacturing 174,016 8.77% 188,970 9.97% -7.91%
+Construction 109,200 5.50% 96,348 5.08% 13.34%
+Financial Activities 79,885 4.03% 83,500 4.41% -4.33%
+Natural Resources and Mining 52,684 2.65% 51,611 2.72% 2.08%
+Information 34,200 1.72% 34,572 1.83% -1.08%
+Other Services 68,993 3.48% 77,540 4.09% -11.02%
+Unclassified 713 0.04% 550 0.03% 29.64%
+Government:
+Federal Government 27,179 1.37% 28,309 1.49% -3.99%
+State Government 49,218 2.48% 56,672 2.99% -13.15%
+Local Government 227,803 11.48% 214,082 11.30% 6.41%
+Total Employment 1,984,345 100.00% 1,895,006 100.00% 4.71%
+Source: Oregon Employment Department - www.qualityinfo.org
+Oregon Housing & Community Services Department
+Principal Program Loan Interest Payers
+Enterprise Funds Unaudited
+Current Year and Nine Years Ago
+Fiscal Year 2026 Fiscal Year 2017
+Program Loan Percent of Total Program Loan Percent of Total
+Interest Program Loan Interest Program Loan
+Rank Received Interest Received Rank Received Interest Received
+Emerald Pointe 1 $ 964,739 2.34% 1 $ 1,115,303 2.87%
+Beaver State Apartments 2 505,737 1.23% 6 558,415 1.44%
+Autumn Park 3 236,148 0.57% 9 281,013 0.72%
+Gateway Park Apartments 4 167,047 0.41% 8 290,021 0.75%
+Fifth Avenue Court 5 119,297 0.29% 10 279,485 0.72%
+The Oaks Apartments 6 54,638 0.13%
+Rosemont Town Homes 7 53,747 0.13%
+Quail Run Apartments 8 37,671 0.09%
+Tyron Mews Apartments 9 37,493 0.09%
+Forest Park Apartments 10 36,038 0.09%
+Willamette Garden Apartments 2 858,972 2.21%
+Westridge Meadows Apartments 3 798,296 2.06%
+Woodridge Apartments 4 750,738 1.93%
+Troutdale Terrace Apartments 5 670,127 1.73%
+The Hazelwood Apartments 7 384,172 0.99%
+Total $ 2,212,555 5.37% $ 5,986,542 15.42%
+Oregon Housing & Community Services Department
+Single-Family Mortgage Program New Mortgage Loans Financed
+Enterprise Funds Unaudited
+Last Ten Fiscal Years
+1,000
+1,200
+$0
+$40
+$80
+$120
+$160
+$200
+$240
+Number of New Loans
+Original Loan Amount (Millions)
+2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
+Original Loan Amount
+Number of New Loans
+Fiscal Number of Loan
+Year New Loans Amount
+2026 678 $ 204,788,797
+2025 467 145,882,864
+2024 479 145,901,323
+2023 463 136,638,159
+2022 522 150,027,831
+2021 368 95,332,814
+2020 678 165,032,101
+2019 1,029 233,203,348
+2018 714 156,131,888
+2017 490 96,914,554
+During fiscal year 2025, OHCS began financial new mortgages loans through the purchase of mortgage-backed securities and stopped financing
+new mortgage loans through the purchase of mortgage loans. In fiscal year 2025, there were 219 loans ($69,639,238) financed by purchasing
+mortgage-backed securities and 248 loans ($76,243,626) financed by purchasing mortgage loans.
+Oregon Housing & Community Services Department
+Single-Family Mortgage Program New Mortgage Loans Financed Average Loan Amount
+versus Oregon Median Household Income Unaudited
+Enterprise Funds
+Last Ten Years
+2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
+$0
+$20
+$40
+$60
+$80
+$100
+$120
+$140
+$160
+$180
+$200
+$220
+$240
+$260
+$280
+$300
+$320
+Thousands
+Average Mortgage Loan Amount Median Household Income
+Average Median Household
+Fiscal Loan Calendar Income in the
+Year Amount Year (1) State of Oregon
+2026 $ 302,048
+2025 312,383 2025 $ 92,740
+2024 304,596 2024 89,510
+2023 295,115 2023 88,740
+2022 287,410 2022 86,780
+2021 259,057 2021 81,850
+2020 243,410 2020 76,850
+2019 226,631 2019 74,410
+2018 218,672 2018 69,170
+2017 197,785 2017 62,500
+(1) Source: US Census Bureau (Table H-8) - www.census.gov/data/tables/time-series/demo/income-poverty/historical-income-households.html
+Oregon Housing & Community Services Department
+Single-Family Mortgage Program Mortgage Loans Paid Off
+Enterprise Funds Unaudited
+Last Ten Fiscal Years
+1,000
+1,125
+$0
+$20
+$40
+$60
+$80
+$100
+$120
+$140
+$160
+$180
+Number of Loans Paid Off
+Millions
+2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
+Prepaid Principal Number of Loans Paid Off
+Fiscal Number of Prepaid
+Year Loans Paid Off Principal
+2026 280 $ 39,711,423
+2025 272 34,941,550
+2024 233 25,674,721
+2023 292 33,150,016
+2022 839 127,881,513
+2021 1,095 176,269,997
+2020 612 85,890,206
+2019 408 45,414,416
+2018 609 66,400,638
+2017 762 89,704,744
+Oregon Housing & Community Services Department
+Loans Outstanding - By Interest Rate
+Enterprise Funds Unaudited
+Current Year and Nine Years Ago
+June 30, 2026 June 30, 2017
+Number of Number of
+Interest Rate Loans Percent Principal Amount Percent Loans Percent Principal Amount Percent
+(1) Single Family Loans
+0.00 - 2.99% 1,397 23.76% $ 217,945,682 24.65% 142 2.80% $ 27,560,397 4.63%
+3.00 - 3.99% 1,460 24.84% 225,788,018 25.53% 1,769 34.90% 270,664,733 45.48%
+4.00 - 4.99% 930 15.82% 132,950,081 15.04% 1,251 24.68% 126,359,620 21.23%
+5.00 - 5.99% 895 15.22% 155,370,039 17.57% 1,378 27.18% 133,988,871 22.52%
+6.00 - 6.99% 588 10.00% 135,688,917 15.35% 377 7.44% 31,457,019 5.29%
+7.00 - 7.99% 499 8.49% 15,139,312 1.71% 140 2.76% 4,952,645 0.83%
+8.00 - 8.99% 107 1.82% 1,360,797 0.15% 12 0.24% 129,869 0.02%
+9.00 - 9.99% 3 0.05% 35,274 0.00% - - - -
+Total 5,879 100.00% $ 884,278,120 100.00% 5,069 100.00% $ 595,113,154 100.00%
+(2) Multi-Family Loans
+0.00 - 2.99% 22 16.06% $ 1,940,981 3.56% 70 21.02% $ 14,227,267 6.81%
+3.00 - 3.99% 5 3.65% 781,793 1.43% 10 3.00% 3,157,951 1.51%
+4.00 - 4.99% 16 11.68% 2,997,265 5.49% 31 9.31% 21,000,105 10.05%
+5.00 - 5.99% 17 12.41% 34,131,760 62.55% 28 8.41% 101,156,356 48.41%
+6.00 - 6.99% 39 28.46% 14,327,162 26.25% 57 17.12% 57,607,545 27.57%
+7.00 - 7.99% 32 23.36% 326,671 0.60% 55 16.52% 9,618,529 4.60%
+8.00 - 8.99% 6 4.38% 63,658 0.12% 81 24.32% 2,093,735 1.00%
+9.00 - 9.99% - - - - 1 0.30% 96,998 0.05%
+Total 137 100.00% $ 54,569,290 100.00% 333 100.00% $ 208,958,486 100.00%
+Grand Total 6,016 $ 938,847,410 5,402 $ 804,071,640
+(1) Mortgage Revenue Bonds, Housing Revenue Bonds (June 30, 2017), and down payment assistance loans in Housing Finance Account (June 30, 2026)
+(2) Elderly and Disabled Housing Fund, Multifamily Housing Revenue Bond, and multi-family loans in Housing Finance Account
+Oregon Housing & Community Services Department
+Loans Outstanding - By Monthly Payment Amount
+Enterprise Funds Unaudited
+Current Year and Nine Years Ago
+June 30, 2026 June 30, 2017
+Number Number
+(1) Monthly Payment of Loans Percent Principal Amount Percent of Loans Percent Principal Amount Percent
+(2) Single Family Loans
+$ 0 - $ 200 1,001 17.03% $ 13,230,453 1.50% 39 0.77% $ 846,663 0.14%
+$ 201 - $ 400 176 2.99% 6,613,031 0.75% 435 8.58% 18,473,427 3.10%
+$ 401 - $ 600 660 11.23% 40,782,699 4.61% 1,393 27.48% 108,272,197 18.20%
+$ 601 - $ 800 909 15.46% 90,107,123 10.19% 1,621 31.98% 191,371,511 32.16%
+$ 801 - $1,000 883 15.02% 135,716,595 15.35% 1,000 19.73% 157,461,141 26.46%
+$1,001 - $1,200 727 12.37% 147,844,347 16.72% 412 8.13% 80,744,481 13.57%
+$1,201 - $1,400 479 8.15% 116,068,096 13.13% 141 2.78% 31,195,535 5.24%
+$1,401 - $1,600 283 4.81% 76,508,411 8.65% 24 0.47% 5,776,497 0.97%
+$1,601 - $1,800 217 3.69% 64,543,306 7.30% 4 0.08% 971,702 0.16%
+$1,801 - $2,000 195 3.32% 61,849,256 6.99% - - - -
+$2,001 - $2,200 133 2.26% 44,636,866 5.05% - - - -
+$2,201 - $2,400 100 1.70% 37,441,551 4.23% - - - -
+$2,401 - $2,600 53 0.90% 21,091,349 2.39% - - - -
+$2,601 - $2,800 36 0.61% 15,211,845 1.72% - - - -
+$2,801 - $3,000 15 0.26% 6,842,472 0.77% - - - -
+$3,001 - $3,200 9 0.15% 4,340,084 0.49% - - - -
+$3,201 - $3,400 3 0.05% 1,450,636 0.16% - - - -
+Total 5,879 100.00% 884,278,120 100.00% 5,069 100.00% 595,113,154 100.00%
+(3) Multi-Family Loans
+$ 0 - $ 1,000 80 58.39% 1,280,183 2.35% 205 61.56% 5,456,975 2.61%
+$ 1,001 - $ 5,000 30 21.90% 6,025,777 11.04% 49 14.72% 13,510,417 6.47%
+$ 5,001 - $10,000 13 9.49% 4,289,938 7.86% 31 9.31% 23,866,042 11.42%
+$10,001 - $15,000 4 2.92% 1,910,651 3.50% 16 4.81% 17,512,570 8.38%
+$15,001 - $20,000 3 2.19% 1,648,728 3.02% 9 2.70% 16,043,071 7.68%
+$20,001 - $25,000 - - - 0.00% 8 2.40% 19,866,232 9.51%
+$25,001 - $30,000 2 1.46% 4,932,092 9.04% 4 1.20% 12,642,025 6.05%
+$30,001 or more 4 2.92% 34,197,209 62.67% 11 3.30% 100,061,154 47.88%
+Due at Maturity 1 0.73% 284,712 0.52% - - - -
+Total 137 100.00% 54,569,290 100.00% 333 100.00% 208,958,486 100.00%
+Grand Total 6,016 $ 938,847,410 5,402 $ 804,071,640
+(1) Principal and Interest only. Does not include taxes or insurance.
+(2) Mortgage Revenue Bonds, Housing Revenue Bonds (June 30, 2017), and down payment assistance loans in Housing Finance Account (June 30, 2026)
+(3) Elderly and Disabled Housing Fund, Multifamily Housing Revenue Bond, and multi-family loans in Housing Finance Account
+Oregon Housing & Community Services Department
+Loans Outstanding - By County
+Enterprise Funds
+June 30, 2026
+Elderly and Disabled Mortgage Multifamily Housing
+Housing Program Revenue Bonds Revenue Bonds
+Number Principal Number Principal Number Principal
+County of Loans Amount of Loans Amount of Loans Amount
+Baker 1 $ 24,866 24 $ 2,623,493 - $ -
+Benton 4 796,402 40 5,075,408 - -
+Clackamas 8 59,165 273 57,230,440 1 3,691,574
+Clatsop 1 10,569 14 2,554,453 - -
+Columbia 3 17,615 116 30,557,193 1 535,678
+Coos - - 134 25,732,319 - -
+Crook - - 92 22,497,210 - -
+Curry - - 6 940,440 - -
+Deschutes 2 29,208 386 78,777,960 - -
+Douglas 1 14,416 121 17,846,298 1 526,687
+Gilliam - - - - - -
+Grant - - 5 973,009 - -
+Harney 2 218,438 14 1,501,288 - -
+Hood River - - 11 1,401,426 - -
+Jackson - - 287 50,251,972 1 674,154
+Jefferson - - 98 21,463,880 - -
+Josephine 3 103,141 323 57,073,768 - -
+Klamath - - 125 13,110,179 - -
+Lake 1 38,800 16 1,855,340 - -
+Lane 8 229,712 208 24,490,757 1 556,069
+Lincoln 4 961,480 28 3,223,180 - -
+Linn 7 656,588 117 18,705,085 - -
+Malheur 1 442,997 27 2,598,056 - -
+Marion 30 17,232,142 314 39,022,733 1 96,660
+Morrow - - 12 1,046,154 - -
+Multnomah 34 10,632,268 1,350 252,806,167 7 7,241,072
+Polk 2 17,082 63 10,647,295 - -
+Sherman 1 102,943 1 144,182 - -
+Tillamook - - 20 3,900,589 - -
+Umatilla - - 107 12,103,288 - -
+Union 2 19,767 38 4,893,389 - -
+Wallowa 1 349,431 6 790,879 1 8,024,697
+Wasco - - 5 868,878 - -
+Washington 4 68,291 387 79,920,882 - -
+Wheeler - - 1 172,211 - -
+Yamhill 4 708,568 121 24,408,399 - -
+Total 124 $ 32,733,889 4,890 $ 871,208,200 14 $ 21,346,591
+Unaudited
+Housing Finance
+Account
+Number Principal
+of Loans Amount
+Number
+of Loans
+Total
+Principal
+Amount
+-
+-
+$ 47,832
+131,251
+654,044
+39,859
+374,148
+312,198
+291,334
+-
+505,123
+467,866
+18,383
+21,371
+17,684
+13,444
+801,821
+419,362
+321,511
+363,722
+23,219
+1,023,087
+257,736
+683,518
+164,054
+1,376,884
+146,813
+2,409,832
+320,323
+17,214
+77,416
+636,617
+47,901
+8,662
+340,469
+831,510
+-
+392,522
+$ 13,558,730
+1,561
+6,024
+$
+$
+2,696,191
+6,003,061
+61,635,223
+2,604,881
+31,484,634
+26,044,517
+22,788,544
+940,440
+79,312,291
+18,855,267
+18,383
+994,380
+1,737,410
+1,414,870
+51,727,947
+21,883,242
+57,498,420
+13,473,901
+1,917,359
+26,299,625
+4,442,396
+20,045,191
+3,205,107
+57,728,419
+1,192,967
+273,089,339
+10,984,700
+264,339
+3,978,005
+12,739,905
+4,961,057
+9,173,669
+1,209,347
+80,820,683
+172,211
+25,509,489
+938,847,410
+Oregon Housing & Community Services Department
+Number of Employees
+Last Ten Fiscal Years Unaudited
+Full-Time-Equivalent Employees as of June 30
+2026 2025 2024 2023 2022 2021 2020 2019 2018 2017
+Director's Office 35.0 34.0 13.0 12.0 10.0 4.0 3.0 3.0 3.0 13.0
+Deputy Director's Office 2.0 3.0 10.0 11.0 12.0 63.0 52.0
+Public Affairs Office 23.0 23.0 17.0 20.0 17.0 10.0 11.0 9.0 9.0 7.0
+Chief Financial Office 38.0 33.0 19.0 19.0 22.0
+Operations Division 56.0 49.0 84.0 72.0 66.0 21.0 18.0
+Housing Stabilization Division 63.0 63.0 58.0 52.0 32.0 30.0 25.8 32.8 32.8 29.5
+Homeownership Division 26.0 29.0 35.0 36.0 34.0 21.0 24.0
+Affordable Rental Housing Division 168.0 160.0 130.0 96.0 81.0 71.0 60.0
+Disaster Recovery & Resiliency 36.0 34.0 28.0 22.0 6.0
+Housing Finance Division 79.0 71.0 65.5
+Total 447.0 428.0 375.0 321.0 258.0 199.0 175.8 163.8 152.8 137.0
+OHCSD's divsions were reorganized in 2020.
+Other Reports
+Steve Bergmann
+Division Director
+255 Capitol St NE, Ste 180
+Salem, Oregon 97310
+Tobias Read Michael Kaplan Information (503) 986-2255
+Oregon Secretary of State  Deputy Secretary of State sos.oregon.gov/audits
+Independent Auditor’s Report on Internal Control over Financial
+Reporting and on Compliance and Other Matters Based on an
+Audit of Financial Statements Performed in Accordance With
+The Honorable Tina Kotek
+Governor of Oregon
+Andrea Bell, Executive Director
+Oregon Housing and Community Services Department
+We have audited, in accordance with the auditing standards generally accepted in the United States of
+America and the standards applicable to ﬁnancial audits contained in Government Auditing Standards
+issued by the Comptroller General of the United States, the ﬁnancial statements of the Elderly and
+Disabled Housing Fund and the Housing Finance Fund, which collectively comprise the Housing and
+Community Services Fund, an enterprise fund of the State of Oregon, Housing and Community Services
+Department (department), as of and for the year ended June 30, 2026, and the related notes to the
+ﬁnancial statements, which collectively comprise the Housing and Community Service Fund’s basic
+ﬁnancial statements, and have issued our report thereon dated October 30, 2026.
+Report on Internal Control over Financial Reporting
+In planning and performing our audit of the ﬁnancial statements, we considered the department’s internal
+control over ﬁnancial reporting (internal control) as a basis for designing audit procedures that are
+appropriate in the circumstances for the purpose of expressing our opinion on the ﬁnancial statements, but
+not for the purpose of expressing an opinion on the eǅectiveness of the department’s internal control.
+Accordingly , we do not express an opinion on the eǅectiveness of the department’s internal control.
+A deﬁciency in internal control exists when the design or operation of a control does not allow management
+or employees, in the normal course of performing their assigned functions, to prevent, or detect and
+correct, misstatements on a timely basis. A material weakness is a deﬁciency , or a combination of
+deﬁciencies, in internal control, such that there is a reasonable possibility that a material misstatement of
+the entity’s ﬁnancial statements will not be prevented, or detected and corrected on a timely basis. A
+signiﬁcant deﬁciency is a deﬁciency , or a combination of deﬁciencies, in internal control that is less severe
+than a material weakness, yet important enough to merit attention by those charged with governance.
+Our consideration of internal control was for the limited purpose described in the ﬁrst paragraph of this
+section and was not designed to identify all deﬁciencies in internal control that might be material
+Audits Division
+weaknesses or signiﬁcant deﬁciencies. Given these limitations, during our audit we did not identify any
+deﬁciencies in internal control that we consider to be material weaknesses. However, material weaknesses
+or signiﬁcant deﬁciencies may exist that were not identiﬁed.
+Report on Compliance and Other Matters
+As part of obtaining reasonable assurance about whether the department’s ﬁnancial statements are free
+from material misstatement, we performed tests of its compliance with certain provisions of laws,
+regulations, contracts, and grant agreements, noncompliance with which could have a direct and material
+eǅect on the ﬁnancial statements. However , providing an opinion on compliance with those provisions was
+not an objective of our audit, and accordingly , we do not express such an opinion. The results of our tests
+disclosed no instances of noncompliance or other matters that are required to be reported under
+Government Auditing Standards.
+Purpose of this Report
+The purpose of this report is solely to describe the scope of our testing of internal control and compliance
+and the results of that testing, and not to provide an opinion on the eǅectiveness of the department’s
+internal control or on compliance. This report is an integral part of an audit performed in accordance with
+Government Auditing Standards in considering the department’s internal control and compliance.
+Accordingly , this communication is not suitable for any other purpose.
+State of Oregon
+October 30, 2026

@@ -25,6 +25,7 @@ numbering_gaps:
 - '2023-15: Report No. 2023-15 removed in accordance with GAGAS 3.34'
 - '2023-16: not present in the Audit Search list'
 - '2025-09: not present in the Audit Search list'
+- '2026-32: not present in the Audit Search list'
 anomalies:
 - '2024-27: appears on more than one list row (''The Oregon Eligibility System Appropriat'' / ''The Oregon
   Eligibility System Appropriat'')'
@@ -3894,5 +3895,63 @@ sources:
   report_month: 10 - October
   recheck: annual
   sha256: "c33dc4b4f7f8c6c7b3686ee4428c4039a7a3d97a7d4939994c00fbbc0521d85f"
+  why_relevant: Audits Division findings and recommendations, with the audited agency's response.
+  references_out: []
+- id: 2026-29
+  url: https://sos.oregon.gov/audits/Documents/2026-29.pdf
+  format: pdf
+  citation: Report No. 2026-29
+  title: Annual Financial Report Enterprise Funds of the State of Oregon For the Year Ended June 30, 2026
+  doc_type: audit_report
+  audit_type: financial
+  audited_agency: Housing and Community Services Department
+  report_year: '2026'
+  report_month: 11 - November
+  recheck: annual
+  sha256: ''
+  why_relevant: Audits Division findings and recommendations, with the audited agency's response.
+  references_out: []
+- id: 2026-30
+  url: https://sos.oregon.gov/audits/Documents/2026-30.pdf
+  format: pdf
+  citation: Report No. 2026-30
+  title: Common School Fund Annual Financial Report For the Fiscal Year Ended June 30, 2026, Contract
+    Audit
+  doc_type: audit_report
+  audit_type: financial
+  audited_agency: Lands, Department of State
+  report_year: '2026'
+  report_month: 11 - November
+  recheck: annual
+  sha256: ''
+  why_relevant: Audits Division findings and recommendations, with the audited agency's response.
+  references_out: []
+- id: 2026-31
+  url: https://sos.oregon.gov/audits/Documents/2026-31.pdf
+  format: pdf
+  citation: Report No. 2026-31
+  title: Annual Comprehensive Financial Report For the Fiscal Year Ended June 30, 2026, Contract Audit
+  doc_type: audit_report
+  audit_type: financial
+  audited_agency: Lottery Commission, Oregon State
+  report_year: '2026'
+  report_month: 11 - November
+  recheck: annual
+  sha256: ''
+  why_relevant: Audits Division findings and recommendations, with the audited agency's response.
+  references_out: []
+- id: 2026-33
+  url: https://sos.oregon.gov/audits/Documents/2026-33.pdf
+  format: pdf
+  citation: Report No. 2026-33
+  title: Veterans' Loan Program Annual Financial Report An Enterprise Fund for the Year Ending June 30,
+    2026
+  doc_type: audit_report
+  audit_type: financial
+  audited_agency: Veterans' Affairs, Department of
+  report_year: '2026'
+  report_month: 11 - November
+  recheck: annual
+  sha256: ''
   why_relevant: Audits Division findings and recommendations, with the audited agency's response.
   references_out: []

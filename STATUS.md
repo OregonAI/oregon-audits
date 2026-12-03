@@ -6,17 +6,17 @@ Generated 2026-12-02. Non-authoritative; see DISCLAIMER.md.
 
 | doc_type | count |
 |---|---|
-| audit_report | 249 |
+| audit_report | 254 |
 
-**Total: 249**
+**Total: 254**
 
 ## Source manifest
 
-250 declared source(s) across 1 group(s) in `source-manifest.yml`.
+254 declared source(s) across 1 group(s) in `source-manifest.yml`.
 
 ## Freshness (reverify every 365 days)
 
-249 of 249 document(s) overdue for re-verification.
+254 of 254 document(s) overdue for re-verification.
 
 | id | doc_type | last_verified |
 |---|---|---|
@@ -70,5 +70,5 @@ Generated 2026-12-02. Non-authoritative; see DISCLAIMER.md.
 | 2021-02 | audit_report | never |
 | 2021-03 | audit_report | never |
 | 2021-04 | audit_report | never |
-| … | *199 more* | |
+| … | *204 more* | |
 

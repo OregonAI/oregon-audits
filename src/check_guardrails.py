@@ -87,10 +87,10 @@ def check_period(fm: dict) -> list[str]:
 def check_response(fm: dict, secs: dict) -> list[str]:
     """The agency's response, where it exists, is part of the record.
 
-    Three states, because absence of extractable TEXT is not absence of a RESPONSE. Most
-    responses are appended as scanned letters with no text layer -- measured: 3 of 15
-    reports say a response exists, only 1 has extractable text. Collapsing that to a
-    boolean would have this corpus reporting that two thirds of disputing agencies stayed
+    Three states, because absence of extractable TEXT is not absence of a RESPONSE. Some
+    responses are appended as scanned letters with no text layer -- measured on all 254
+    reports (2026-12-03): 65 say a response exists, 56 have it in the text and 9 do not.
+    Collapsing that to a boolean would have this corpus reporting that those agencies stayed
     silent, which is not a gap but a wrong answer.
     """
     out = []

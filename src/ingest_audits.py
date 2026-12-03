@@ -73,13 +73,17 @@ RESPONSE_HEAD = re.compile(
     r"|response\s+(?:to|from)\s+(?:the\s+)?(?:agency|audit))[ \t]*$",
     re.I | re.M)
 
-# THE REPORT SAYING a response exists. Load-bearing, because most responses are appended as
-# SCANNED LETTERS on agency letterhead: the pages are images, pypdf extracts nothing from
-# them, and the response is therefore in the PDF but not in our text.
+# THE REPORT SAYING a response exists. Load-bearing, because a response letter is
+# sometimes an appended SCANNED image on agency letterhead: pypdf extracts nothing from
+# those pages, and the response is therefore in the PDF but not in our text.
 #
-# Measured on 15 reports: 3 say a response exists, only 1 has extractable letter text. If
-# absence of text were reported as absence of a response, this corpus would say two thirds
-# of disputing agencies stayed silent. That is not a gap, it is a wrong answer.
+# Measured on all 254 snapshots (issue #70, 2026-12-03): 65 reports have a response in
+# some form; 56 have it in the text layer (found by find_response) and 9 are
+# present_not_extracted -- 7 of those look genuinely scanned (2020-05, 2020-11, 2020-17,
+# 2020-25, 2021-14, 2021-21, 2022-21) and 2 (2020-14, 2021-13) carry their responses inline
+# as "MANAGEMENT RESPONSE:" text that no finder reads yet. If absence of text were reported
+# as absence of a response, this corpus would say disputing agencies stayed silent. That is
+# not a gap, it is a wrong answer.
 RESPONSE_POINTER = re.compile(
     r"(?:response|responses)\s+can\s+be\s+found"
     r"|response\s+(?:is|are)\s+(?:included|attached|appended)"
@@ -113,8 +117,16 @@ BACK_MATTER = re.compile(
     r"|This report is intended to promote.*"
     r"|Copies may be obtained from:?"
     r"|Oregon Audits Division)\s*$", re.I)
-# Reports 2026-: "Secretary of State <Name>" then "Audits Director <Name>" closes the report.
-BACK_MATTER_SOS = re.compile(r"^Secretary of State [A-Z][\w.]+(?: [A-Z][\w.]+)+\s*$")
+# Every report closes with "Secretary of State <Name>" then "Audits Director <Name>". The
+# names change by year and extraction splits tokens ("LaVonne Griffin -Valade"), so the rule
+# is the pair of lines, not a name pattern.
+BACK_MATTER_SOS = re.compile(r"^Secretary of State\s+\S")
+BACK_MATTER_DIRECTOR = re.compile(r"^Audits Director\b")
+# A letter that never says "written response to the Audits Division" is found by its
+# recipient block instead: a "Secretary of State[,] Audits Division" line, the division's
+# Salem 97xxx address within 4 lines, and a salutation or "RE:" line right after it.
+RECIPIENT_LINE = re.compile(r"^Secretary of State,?\s+Audits Division\s*$")
+RECIPIENT_OPENS = re.compile(r"(?:Dear\b.*|To whom it may concern.*|R|RE\b.*|Re\b.*)$")
 
 # The report's own summary heading, quoted rather than paraphrased.
 HIGHLIGHT_HEAD = re.compile(
@@ -267,7 +279,7 @@ def _is_back_matter(line: str, nxt: str) -> bool:
     s = line.strip()
     if BACK_MATTER.match(s):
         return True
-    return bool(BACK_MATTER_SOS.match(s)) and nxt.strip().startswith("Audits Director")
+    return bool(BACK_MATTER_SOS.match(s)) and bool(BACK_MATTER_DIRECTOR.match(nxt.strip()))
 
 
 def find_response_letter(text: str) -> str | None:
@@ -311,6 +323,19 @@ def find_response_letter(text: str) -> str | None:
         if any("Audits Division" in " ".join(l.split()) for l in before):
             start = letter_start(i)
             break
+    if start is None:
+        for i, l in enumerate(lines):
+            if not RECIPIENT_LINE.match(l.strip()):
+                continue
+            for j in range(i + 1, min(len(lines), i + 5)):
+                if ADDRESS_END.search(lines[j]):
+                    if j + 1 < len(lines) and any(
+                            RECIPIENT_OPENS.match(x.strip())
+                            for x in lines[j + 1:j + 3]):
+                        start = j + 1
+                    break
+            if start is not None:
+                break
     if start is None:
         m = LETTER_LEADIN.search(text)
         if not m:

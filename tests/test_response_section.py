@@ -85,7 +85,8 @@ def test_real_heading_section_is_unchanged(rid):
     quoted = re.search(r"^## Agency response\n\n_Quoted[^\n]*\n\n(.*?)(?=^## )", committed,
                        re.M | re.S).group(1).strip()
     expect = "\n".join(l[2:] for l in quoted.splitlines())
-    assert "\n".join(ing.find_response(snap(rid)).splitlines()[:60]) == expect
+    # no slice: a heading section that grew past 60 lines would show here
+    assert ing.find_response(snap(rid)) == expect
 
 
 def test_no_response_found_where_the_report_has_none():
@@ -105,3 +106,110 @@ def test_highlights_label_alone_is_not_a_response():
     label = ing.RESPONSE_HEAD.search(text)
     assert label, "fixture check: the sheet label is there"
     assert ing.find_response(text[:label.end() + 400]) is None   # the sheet, no letter
+
+
+# --- review of #70: back cover, recipient-block letters, --from-snapshots -------------------
+
+BACK_COVER_2024 = ["2024-27", "2024-28", "2024-29", "2024-34"]
+
+
+@pytest.mark.parametrize("rid", BACK_COVER_2024)
+def test_2024_back_cover_is_not_the_agencys_words(rid):
+    """2024 back cover is 'Secretary of State LaVonne Griffin -Valade' (extraction put a
+    space before the hyphen) then 'Audits Director Kip R. Memmott'. Names vary by year, so
+    the rule is the pair of lines, not any one name."""
+    text = snap(rid)
+    resp = ing.find_response(text)
+    assert resp
+    assert "Audits Director" not in resp
+    assert not re.search(r"^Secretary of State\b", resp, re.M)
+    # the section stops exactly where the back cover starts
+    after = text.split(resp, 1)[1].lstrip("\n").splitlines()
+    assert after[0].startswith("Secretary of State")
+    assert after[1].startswith("Audits Director")
+
+
+def test_2024_27_exact_end():
+    resp = ing.find_response(snap("2024-27"))
+    assert resp.splitlines()[-2:] == ["Fariborz Pakseresht, Director",
+                                      "Oregon Department of Human Services"]
+
+
+def test_no_section_in_the_corpus_ends_in_audits_division_back_matter():
+    for f in sorted(SNAP.glob("*.txt")):
+        resp = ing.find_response(f.read_text(encoding="utf-8"))
+        if not resp:
+            continue
+        tail = [l.strip() for l in resp.splitlines()[-3:]]
+        assert not any(l.startswith("Audits Director") for l in tail), f.stem
+        assert not any(re.match(r"Secretary of State\s+\S", l) for l in tail), f.stem
+        assert not any(BACK.match(l) for l in tail), f.stem
+
+
+BACK = re.compile(r"^(?:Audit [Tt]eam|This report is intended.*|Copies may be obtained.*"
+                  r"|Oregon Audits Division)$")
+
+
+@pytest.mark.parametrize("rid,first,last", [
+    ("2022-11", "Dear Mr. Memmott:", "Director"),
+    ("2022-29", "To whom it may concern,", None),
+    ("2023-17", None, None),
+])
+def test_letter_addressed_in_a_recipient_block(rid, first, last):
+    """Letters with no 'written response to the Audits Division' sentence, found by their
+    recipient block: 'Secretary of State[,] Audits Division' + Salem 97xxx address."""
+    text = snap(rid)
+    resp = ing.find_response(text)
+    assert resp, rid
+    assert resp in text
+    if first:
+        assert resp.splitlines()[0] == first
+    if last:
+        assert resp.splitlines()[-1] == last
+    assert not FOOTER.search(resp)
+
+
+def test_2023_17_starts_after_the_address_block():
+    resp = ing.find_response(snap("2023-17"))
+    assert resp.splitlines()[0] == "R"
+
+
+def test_recipient_block_does_not_take_an_auditors_letter():
+    """A block that merely mentions the division, with no Salem address + salutation after
+    it, is not a letter."""
+    assert ing.find_response("Secretary of State Audits Division\nwe found that\nmore text\n") is None
+
+
+def _only(rid):
+    import yaml
+    srcs = yaml.safe_load(ing.MANIFEST.read_text())["sources"]
+    return [s for s in srcs if s["id"] == rid]
+
+
+def test_from_snapshots_keeps_retrieved_and_is_idempotent(tmp_path, monkeypatch):
+    rid = "2024-27"
+    out = tmp_path / "reports"
+    out.mkdir()
+    committed = (ROOT / "reports" / f"{rid}.md").read_text(encoding="utf-8")
+    (out / f"{rid}.md").write_text(committed, encoding="utf-8")
+    monkeypatch.setattr(ing, "OUT_DIR", out)
+    assert ing.rerender_from_snapshots(_only(rid)) == 0
+    new = (out / f"{rid}.md").read_text(encoding="utf-8")
+    keep = lambda t, k: re.search(rf"^{k}: .*$", t, re.M).group(0)       # noqa: E731
+    assert keep(new, "retrieved") == keep(committed, "retrieved")
+    assert keep(new, "source_sha256") == keep(committed, "source_sha256")
+    assert new == committed          # the committed report is what the finder produces
+
+
+def test_from_snapshots_raises_on_sha_mismatch(tmp_path, monkeypatch, capsys):
+    rid = "2024-27"
+    out = tmp_path / "reports"
+    out.mkdir()
+    committed = (ROOT / "reports" / f"{rid}.md").read_text(encoding="utf-8")
+    bad = re.sub(r"^source_sha256: (\S+)$", "source_sha256: " + "0" * 64, committed,
+                 count=1, flags=re.M)
+    (out / f"{rid}.md").write_text(bad, encoding="utf-8")
+    monkeypatch.setattr(ing, "OUT_DIR", out)
+    assert ing.rerender_from_snapshots(_only(rid)) == 1       # failed, non-zero
+    assert "does not hash to the report's source_sha256" in capsys.readouterr().err
+    assert (out / f"{rid}.md").read_text(encoding="utf-8") == bad   # nothing written

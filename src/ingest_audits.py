@@ -77,13 +77,13 @@ RESPONSE_HEAD = re.compile(
 # sometimes an appended SCANNED image on agency letterhead: pypdf extracts nothing from
 # those pages, and the response is therefore in the PDF but not in our text.
 #
-# Measured on all 254 snapshots (issue #70, 2026-12-03): 65 reports have a response in
-# some form; 56 have it in the text layer (found by find_response) and 9 are
-# present_not_extracted -- 7 of those look genuinely scanned (2020-05, 2020-11, 2020-17,
-# 2020-25, 2021-14, 2021-21, 2022-21) and 2 (2020-14, 2021-13) carry their responses inline
-# as "MANAGEMENT RESPONSE:" text that no finder reads yet. If absence of text were reported
-# as absence of a response, this corpus would say disputing agencies stayed silent. That is
-# not a gap, it is a wrong answer.
+# Measured on all 254 snapshots (issue #70, 2026-12-03; re-measured with #72): 72 reports
+# have a response in some form. 65 have it in the text layer (the letter, an own-line labelled
+# block, or inline per-finding blocks) and 7 are present_not_extracted: 2020-05, 2020-11,
+# 2020-17, 2020-25, 2021-14, 2021-21, 2022-21. Those seven are inferred to be scanned letters
+# from the text alone; no PDF was fetched to confirm it (issue #72). If absence of text were
+# reported as absence of a response, this corpus would say disputing agencies stayed silent.
+# That is not a gap, it is a wrong answer.
 RESPONSE_POINTER = re.compile(
     r"(?:response|responses)\s+can\s+be\s+found"
     r"|response\s+(?:is|are)\s+(?:included|attached|appended)"
@@ -109,6 +109,8 @@ LETTER_OPENER = re.compile(
 # lead-in to its per-recommendation responses.
 LETTER_LEADIN = re.compile(
     r"Below\s+is\s+our\s+detailed\s+response\s+to\s+each\s+recommendation", re.I)
+# A letter that names itself, for one with neither of the above (2021-09).
+LETTER_SELF = re.compile(r"\b(?:this|our)\s+response\s+letter\b", re.I)
 # The recipient block ends with the division's own address; the salutation follows it.
 ADDRESS_END = re.compile(r"Salem,?\s+(?:OR|Oregon)\.?,?\s+97\d{3}\s*$")
 # A letter page's running header, e.g. "March 9, 2026   Page | 2" (2026-11).
@@ -268,7 +270,7 @@ def _section_after(text: str, start: int) -> str | None:
 # (review of #71, finding 3: a bullet glyph or the QR line in front hid the footer).
 NOT_A_RESPONSE = re.compile(
     r"full\s+audit\s+report|QR\s+code"
-    r"|^\W*see\s+(?:the\s+)?agency\s+response\s+on\s+page\s+\d+", re.I)
+    r"|^\W*see\s+(?:(?:the\s+)?agency\s+response\s+on\s+)?page\s+\d+", re.I)
 
 # Page furniture that is the AUDITOR's, never the agency's: the Audits Division's running
 # footer. Forms measured on all 254 snapshots (2026-12-03):
@@ -357,6 +359,15 @@ def find_response_letter(text: str) -> str | None:
 
     Verbatim lines of the extracted text, nothing added. Returns None when the text layer
     has no letter (a scanned letter, or a report with no response)."""
+    found = letter_span(text)
+    return found[3] if found else None
+
+
+def letter_span(text: str) -> tuple[int, int, str, str] | None:
+    """(first line index, end line index exclusive, anchor, body) of the response letter.
+
+    `anchor` says how it was found -- "opener", "recipient", "self" or "leadin" -- because
+    a letter found by its lead-in has lost its first page, which the section must say."""
     lines = text.split("\n")
     # character offset of each line start, to map a regex hit back to a line
     offs, o = [], 0
@@ -383,6 +394,7 @@ def find_response_letter(text: str) -> str | None:
         return i
 
     start = None
+    anchor = "opener"
     for m in LETTER_OPENER.finditer(text):
         i = line_of(m.start())
         # a real letter is addressed to the division: its name is in the recipient block
@@ -403,8 +415,20 @@ def find_response_letter(text: str) -> str | None:
                         start = j + 1
                     break
             if start is not None:
+                anchor = "recipient"
                 break
     if start is None:
+        # A letter that calls itself "this response letter" (2021-09): its salutation is
+        # the nearest "Dear ..." line above.
+        for m in LETTER_SELF.finditer(text):
+            i = line_of(m.start())
+            dear = next((j for j in range(i, max(-1, i - 41), -1)
+                         if re.match(r"Dear\b", lines[j].strip())), None)
+            if dear is not None:
+                start, anchor = dear, "self"
+                break
+    if start is None:
+        anchor = "leadin"
         m = LETTER_LEADIN.search(text)
         if not m:
             return None
@@ -426,14 +450,149 @@ def find_response_letter(text: str) -> str | None:
             end = j
             break
     body = "\n".join(lines[start:end]).strip()
-    return body or None
+    return (start, end, anchor, body) if body else None
+
+
+# THE INLINE RESPONSE (issue #72). Some reports give the agency's response per finding, as a
+# labelled block right under each finding, and have no letter. Measured 2026-12-03 over all
+# 254 snapshots: the labels are "MANAGEMENT RESPONSE:", "Management response:", "Agency
+# response:" (2020-14's prior-year status list) and "View of Responsible Officials:" (2023-33,
+# whose text layer has a no-break space between every word). Matched on whitespace-normalised
+# lines, label alone on its line or followed by the agency's first words.
+INLINE_LABEL = re.compile(
+    r"^(?:MANAGEMENT\s+RESPONSE|Management\s+response|Agency\s+response"
+    r"|View\s+of\s+Responsible\s+Officials)\s*:\s*(.*)$", re.I)
+# The finding an inline block answers, as printed: "2019-001 Department of ...",
+# "Finding 2018-002:  Oregon Health Authority" (hyphen variants: 2023-33 prints U+2010).
+FINDING_ID = re.compile(r"^(?:Finding\s+)?\d{4}[-‐‑–]\d{3}\b:?\s+[A-Z]")
+# Where an inline block ends, besides the next finding id or the next label: the schedule's
+# next section, the prior-year schedule that follows the current findings, the back matter.
+SECTION_HEAD = re.compile(r"^(?:Section\s+[IVX]+\b|Schedule\s+of\s+Expenditures\s+of(?:\s+Federal\s+Awards)?$)")
+PRIOR_YEAR_HEAD = re.compile(
+    r"^Prior\s+Year\s+(?:Financial\s+Statement|Federal\s+Award)\s+Findings$")
+# Lines that end a finding's printed heading (its title may wrap over several lines).
+HEADING_END = re.compile(
+    r"^(?:Material\s+Weakness|Significant\s+Deficiency|Criteria:|Condition:|Recommendation:"
+    r"|Status:|Federal\s+Awarding\s+Agency:|Management\s+Responses\s+were)", re.I)
+
+
+def _norm(line: str) -> str:
+    return " ".join(line.split())
+
+
+def _split_at_furniture(block: list[str]) -> list[list[str]]:
+    """The block's lines as runs, each a contiguous run of the snapshot, split where a page
+    break's furniture sits (the auditor's footer, the schedule's running header). A single
+    furniture-like line that is not a footer stays: it can be the agency's own words."""
+    isf = [is_furniture(l) for l in block]
+    drop = [False] * len(block)
+    i = 0
+    while i < len(block):
+        if not (isf[i] or not block[i].strip()):
+            i += 1
+            continue
+        j = i
+        while j < len(block) and (isf[j] or not block[j].strip()):
+            j += 1
+        group = list(range(i, j))
+        n_f = sum(isf[k] for k in group)
+        if n_f >= 2 or any(PAGE_FOOTER.match(_norm(block[k])) for k in group):
+            for k in group:
+                drop[k] = True
+        i = j
+    runs: list[list[str]] = [[]]
+    for l, d in zip(block, drop):
+        if d:
+            if runs[-1]:
+                runs.append([])
+        else:
+            runs[-1].append(l)
+    return [[l for l in r] for r in runs if any(x.strip() for x in r)]
+
+
+def _finding_heading(lines: list[str], label_at: int, floor: int) -> str | None:
+    """The finding heading printed above an inline block: its id line and the title lines
+    after it, up to the classification or the first body label. None if no id line sits
+    between `floor` and the label."""
+    for k in range(label_at - 1, floor - 1, -1):
+        if FINDING_ID.match(_norm(lines[k])):
+            head = [_norm(lines[k])]
+            for m in range(k + 1, min(label_at, k + 4)):
+                if HEADING_END.match(_norm(lines[m])):
+                    break
+                head.append(_norm(lines[m]))
+            return " ".join(head)
+    return None
+
+
+def find_inline_blocks(text: str, skip: tuple[int, int] | None = None) -> list[tuple[str | None, list[str]]]:
+    """Every inline per-finding response block, in report order, as (heading, runs).
+
+    A block is the label line and the lines after it up to the next finding id, the next
+    label, a section heading or the back matter, with the page furniture at its end removed.
+    Labels inside `skip` (the response letter's lines) are not blocks: the letter quotes them.
+    A block that reaches the end of the text with nothing after it is kept only when the text
+    really ends there; one that never meets an end is not returned (never guessed)."""
+    lines = text.split("\n")
+    out: list[tuple[str | None, list[str]]] = []
+    floor = 0
+    i = 0
+    while i < len(lines):
+        m = INLINE_LABEL.match(_norm(lines[i]))
+        if not m or (skip and skip[0] <= i < skip[1]):
+            i += 1
+            continue
+        j = i + 1
+        while j < len(lines):
+            n = _norm(lines[j])
+            nxt = _norm(lines[j + 1]) if j + 1 < len(lines) else ""
+            if (INLINE_LABEL.match(n) or FINDING_ID.match(n) or SECTION_HEAD.match(n)
+                    or PRIOR_YEAR_HEAD.match(n) or _is_back_matter(lines[j], nxt)):
+                break
+            j += 1
+        block = lines[i:j]
+        while block and (not block[-1].strip() or is_furniture(block[-1])):
+            block.pop()
+        body = " ".join(_norm(l) for l in ([m.group(1)] + block[1:]))
+        if block and body.strip() and not NOT_A_RESPONSE.search(
+                " ".join(_norm(l) for l in ([m.group(1)] + block[1:3]))):
+            out.append((_finding_heading(lines, i, floor), ["\n".join(r) for r in _split_at_furniture(block)]))
+        floor = j
+        i = max(j, i + 1)
+    return out
+
+
+def find_response_parts(text: str) -> list[tuple[str | None, list[str]]]:
+    """Everything the report prints as the agency's response, in report order.
+
+    The letter comes first when there is one (a letter is the response itself, and a label
+    above it can be a pointer); otherwise the own-line labelled blocks; then the inline
+    per-finding blocks that are not inside the letter (#72)."""
+    parts: list[tuple[str | None, list[str]]] = []
+    span = letter_span(text)
+    if span:
+        parts.append((None, [span[3]]))
+    else:
+        parts += [(None, [b]) for b in find_heading_blocks(text)]
+    parts += find_inline_blocks(text, (span[0], span[1]) if span else None)
+    return parts
+
+
+def render_response(parts: list[tuple[str | None, list[str]]]) -> str:
+    """The `## Agency response` quotation: `>` lines only for the report's own words, a
+    `####` line carrying a finding's printed heading, a blank line between runs and parts."""
+    chunks = []
+    for heading, runs in parts:
+        chunk = [f"#### {heading}"] if heading else []
+        chunk += ["\n".join(f"> {l}" for l in run.splitlines()) for run in runs]
+        chunks.append("\n\n".join(chunk))
+    return "\n\n".join(chunks) + "\n"
 
 
 def find_response(text: str) -> str | None:
-    """The agency's response as the report prints it, or None.
-
-    Letter first: a letter is the response itself, and a label above it can be a pointer."""
-    return find_response_letter(text) or find_response_heading(text)
+    """The agency's response as the report prints it (runs blank-line separated), or None."""
+    parts = find_response_parts(text)
+    return "\n\n".join(run for _, runs in parts for run in runs) if parts else None
 
 
 def parse_period(text: str) -> tuple[str | None, str | None, str]:
@@ -501,7 +660,9 @@ def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
     rid = src["id"]
     p_start, p_end, p_text = parse_period(text)
     highlights = find_section(text, HIGHLIGHT_HEAD)
-    response = find_response(text)
+    resp_parts = find_response_parts(text)
+    response = bool(resp_parts)
+    per_finding = any(heading for heading, _ in resp_parts)
     # Three distinct states, and conflating any two of them misleads:
     #   present_in_text        we have the response and quote it
     #   present_not_extracted  the report says there is one; it is a scanned letter
@@ -572,7 +733,8 @@ def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
         f"- Audit type: {fm['audit_type'] or 'not stated'}\n"
         f"- Report date: {report_date}\n"
         f"- Period audited: {p_text}\n"
-        f"- Agency response: {RESP_LABEL[resp_state]}\n\n"
+        f"- Agency response: {RESP_LABEL[resp_state]}"
+        f"{'; given per finding' if per_finding else ''}\n\n"
         # NOT a blockquote. `>` is reserved in this corpus for text QUOTED FROM THE
         # REPORT, and rendering our own disclaimer the same way makes it read as the
         # auditor's words -- which is the precise confusion this sentence exists to
@@ -587,7 +749,7 @@ def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
         parts.append("\n## Agency response\n\n"
                      "_Quoted from the report. Where an agency disputed a finding, that "
                      "dispute is part of the record._\n\n"
-                     + "\n".join(f"> {l}" for l in response.splitlines()) + "\n")
+                     + render_response(resp_parts))
     parts.append("\n## Full text\n\n" + text + "\n")
     return "\n".join(parts)
 

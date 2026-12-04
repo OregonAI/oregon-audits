@@ -89,7 +89,8 @@ def check_response(fm: dict, secs: dict) -> list[str]:
 
     Three states, because absence of extractable TEXT is not absence of a RESPONSE. Some
     responses are appended as scanned letters with no text layer -- measured on all 254
-    reports (2026-12-03): 65 say a response exists, 56 have it in the text and 9 do not.
+    reports (2026-12-03, re-measured with #72): 72 say a response exists, 65 have it in the text
+    and 7 do not.
     Collapsing that to a boolean would have this corpus reporting that those agencies stayed
     silent, which is not a gap but a wrong answer.
     """

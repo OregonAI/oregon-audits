@@ -90,12 +90,16 @@ RESPONSE_POINTER = re.compile(
     r"|agreed\s+with\s+(?:all\s+of\s+)?(?:our|the)\s+recommendations"
     r"|see\s+(?:the\s+)?agency\s+response\s+on\s+page\s+\d+", re.I)
 
-# THE RESPONSE LETTER, issue #70. Most reports append the agency's response as a letter
-# addressed to the Audits Division, and that letter has NO "Agency response" heading --
-# the heading-shaped label a reader sees is on the one-page highlights sheet, where it sits
-# above a call to action ("Read the full audit report ...") and a QR code. The one thing
-# every such letter says is that it IS the written response to the division:
+# THE RESPONSE LETTER, issue #70. Many reports append the agency's response as a letter
+# addressed to the Audits Division (measured 2026-12-03: 54 of 254 reports have one in the
+# text layer), and that letter has NO "Agency response" heading -- the heading-shaped label
+# a reader sees is on the one-page highlights sheet, where it sits above a call to action
+# ("Read the full audit report ...") and a QR code. Most of those letters say that they ARE
+# the written response to the division:
 #     This letter provides a written response to the Audits Division's final draft ...
+# 49 of the 54 are found by that sentence. The other five are not: 2020-22, 2022-11, 2022-29
+# and 2023-17 are found by their recipient block (RECIPIENT_LINE), and 2026-11 by its lead-in
+# (LETTER_LEADIN), because its first page has no text layer.
 # Text extraction breaks words across lines ("T\nhis letter", "D\near Mr. ..."), so the
 # opener is matched with \s+ between words over the whole text, not line by line.
 LETTER_OPENER = re.compile(
@@ -107,7 +111,8 @@ LETTER_LEADIN = re.compile(
     r"Below\s+is\s+our\s+detailed\s+response\s+to\s+each\s+recommendation", re.I)
 # The recipient block ends with the division's own address; the salutation follows it.
 ADDRESS_END = re.compile(r"Salem,?\s+(?:OR|Oregon)\.?,?\s+97\d{3}\s*$")
-SALUTATION = re.compile(r"(?:D|Dear\b.*|Director\b.*|Mr\.\s.*|Ms\.\s.*)$")
+# A letter page's running header, e.g. "March 9, 2026   Page | 2" (2026-11).
+LETTER_PAGE_HEADER = re.compile(r"^.*\bPage\s*\|\s*\d+$")
 # Where the letter stops and the Audits Division's own closing pages begin. Without an
 # end, a letter would swallow the division's "About the Audits Division" page, which is
 # not the agency's response.
@@ -117,9 +122,11 @@ BACK_MATTER = re.compile(
     r"|This report is intended to promote.*"
     r"|Copies may be obtained from:?"
     r"|Oregon Audits Division)\s*$", re.I)
-# Every report closes with "Secretary of State <Name>" then "Audits Director <Name>". The
-# names change by year and extraction splits tokens ("LaVonne Griffin -Valade"), so the rule
-# is the pair of lines, not a name pattern.
+# The 2024-2026 reports close with "Secretary of State <Name>" then "Audits Director <Name>"
+# (measured: 36 of 254 -- 2024: 10, 2025: 13, 2026: 13; the 2020-2023 reports close with
+# "About the Secretary of State Audits Division" / "Copies may be obtained from:", which
+# BACK_MATTER above catches). The names change by year and extraction splits tokens
+# ("LaVonne Griffin -Valade"), so the rule is the pair of lines, not a name pattern.
 BACK_MATTER_SOS = re.compile(r"^Secretary of State\s+\S")
 BACK_MATTER_DIRECTOR = re.compile(r"^Audits Director\b")
 # A letter that never says "written response to the Audits Division" is found by its
@@ -255,24 +262,87 @@ def _section_after(text: str, start: int) -> str | None:
     return body or None
 
 
-# What follows a label that is NOT a response: the highlights sheet's call to action, or a
-# bare pointer to a letter somewhere else.
+# What follows a label that is NOT a response: the highlights sheet's call to action (with
+# or without a bullet glyph, or the QR-code line first), or a bare pointer to a letter
+# somewhere else. Looked for in the body's first two lines, not only at its first characters
+# (review of #71, finding 3: a bullet glyph or the QR line in front hid the footer).
 NOT_A_RESPONSE = re.compile(
-    r"^(?:read\s+the\s+full\s+audit\s+report"
-    r"|see\s+(?:the\s+)?agency\s+response\s+on\s+page\s+\d+)", re.I)
+    r"full\s+audit\s+report|QR\s+code"
+    r"|^\W*see\s+(?:the\s+)?agency\s+response\s+on\s+page\s+\d+", re.I)
+
+# Page furniture that is the AUDITOR's, never the agency's: the Audits Division's running
+# footer. Forms measured on all 254 snapshots (2026-12-03):
+#     Oregon Secretary of State | Report 2022-18 | July 2022 | page 12     (2022-2023 reports)
+#     Oregon Secretary of State June 2025 / Report 2025-17 page 16         (two lines, 2025-26)
+#     Audits Division June 2025 / Page 20 Report 2025-17                   (two lines, 2025)
+# A bare "Report 2024-27" is not matched: it is also a cover line.
+PAGE_FOOTER = re.compile(
+    r"^(?:Oregon\s+Secretary\s+of\s+State\s*\|\s*Report\s+\d{4}-\d{2}\b.*"
+    r"|Page\s+\d+\s+Report\s+\d{4}-\d{2}"
+    r"|Report\s+\d{4}-\d{2}\s+page\s+\d+)\s*$", re.I)
+FOOTER_COMPANION = re.compile(
+    r"^(?:Audits\s+Division|Oregon\s+Secretary\s+of\s+State)\s+[A-Z][a-z]+\s+\d{4}\s*$")
+# The single-audit schedules (2020-14, 2021-13) carry their own running header instead.
+SCHEDULE_FURNITURE = re.compile(
+    r"^(?:Office\s+of\s+the\s+Secretary\s+of\s+State,\s+Audits\s+Division"
+    r"|Schedule\s+of\s+Findings\s+and\s+Questioned\s+Costs"
+    r"|Schedule\s+of\s+Prior\s+Year\s+Findings"
+    r"|State\s+of\s+Oregon"
+    r"|For\s+the\s+Year\s+Ended\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4}"
+    r"|-\s*\d+\s*-)\s*$")
+
+
+def is_furniture(line: str) -> bool:
+    s = " ".join(line.split())
+    return bool(PAGE_FOOTER.match(s) or FOOTER_COMPANION.match(s) or SCHEDULE_FURNITURE.match(s))
+
+
+# Where a heading-labelled response block stops: the next heading-shaped line (Title Case,
+# or ALL CAPS including the curly apostrophe of "VETERANS' LOAN PROGRAM" -- 2023-10 took that
+# cover line for the agency's words), the auditor's page footer, or the contact line that
+# closes DEQ's blocks in 2025-17 (included). A finding title with commas is none of the
+# first, which is why 2025-17 ran 29 lines into the auditor's second finding.
+HEADING_STOP = re.compile(r"^[ \t]*(?:[A-Z][A-Za-z ]{4,50}|[A-Z][A-Z ’'.&]{4,50})$")
+CONTACT_END = re.compile(r"^Contact\s+Persons?\s+Responsible\s+for\s+Corrective\s+Actions?:\s*\S")
+
+
+def find_heading_blocks(text: str) -> list[str]:
+    """Every own-line response label's block, in report order, each ending where the
+    agency's words end. A block with no such end is not returned (never guessed)."""
+    lines = text.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        if not RESPONSE_HEAD.match(lines[i]):
+            i += 1
+            continue
+        j, kept, ended = i + 1, [], False
+        while j < len(lines):
+            l = lines[j]
+            if HEADING_STOP.match(l) or PAGE_FOOTER.match(l.strip()) \
+                    or FOOTER_COMPANION.match(l.strip()):
+                ended = True
+                break
+            kept.append(l)
+            j += 1
+            if CONTACT_END.match(" ".join(l.split())):
+                ended = True
+                break
+        body = "\n".join(kept).strip()
+        first_two = " ".join(body.splitlines()[:2])
+        if ended and body and not NOT_A_RESPONSE.search(first_two):
+            out.append(body)
+        i = max(j, i + 1)
+    return out
 
 
 def find_response_heading(text: str) -> str | None:
-    """The first RESPONSE_HEAD label whose body is not the highlights-sheet footer.
+    """The own-line labelled response blocks, blank-line separated, or None.
 
     Issue #70: the first match is usually the label on the highlights sheet, so taking the
-    first match took the footer. Skip a label whose body starts with the sheet's call to
-    action or is a bare pointer, and try the next one."""
-    for m in RESPONSE_HEAD.finditer(text):
-        body = _section_after(text, m.end())
-        if body and not NOT_A_RESPONSE.match(body.lstrip()):
-            return body
-    return None
+    first match took the footer. Its body is a call to action; that label is skipped."""
+    blocks = find_heading_blocks(text)
+    return "\n\n".join(blocks) if blocks else None
 
 
 def _is_back_matter(line: str, nxt: str) -> bool:
@@ -305,13 +375,11 @@ def find_response_letter(text: str) -> str | None:
         return lo
 
     def letter_start(i: int) -> int:
-        """The first line of the letter whose opener (or salutation) is on line i."""
+        """The first line of the letter whose opener is on line i: the line after the
+        recipient block's address, else the opener's own line."""
         for j in range(i - 1, max(-1, i - 11), -1):
             if ADDRESS_END.search(lines[j]):
                 return j + 1
-        for j in range(i - 1, max(-1, i - 5), -1):
-            if SALUTATION.match(lines[j].strip()):
-                return j
         return i
 
     start = None
@@ -341,16 +409,16 @@ def find_response_letter(text: str) -> str | None:
         if not m:
             return None
         i = line_of(m.start())
-        # the letter's own salutation, if the text layer kept it ...
-        for j in range(i - 1, max(-1, i - 61), -1):
-            if re.match(r"Dear\b", lines[j].strip()):
-                start = letter_start(j)
+        # The lead-in sits on a page after the first. The text layer begins at the page's
+        # running header ("March 9, 2026   Page | 2" and the agency's name under it), so
+        # start on the line after that pair: nothing of the letter above the lead-in is
+        # dropped, and nothing of the page header is quoted. No header found: start at the
+        # lead-in itself, never mid-sentence.
+        start = i
+        for j in range(i - 1, max(-1, i - 16), -1):
+            if LETTER_PAGE_HEADER.match(lines[j].strip()):
+                start = min(j + 2, i)
                 break
-        else:
-            # ... otherwise begin at a sentence start, never mid-sentence
-            start = i
-            while start > 0 and i - start < 15 and not re.search(r"[.!?:”\"]\s*$", lines[start - 1]):
-                start -= 1
 
     end = len(lines)
     for j in range(start, len(lines)):

@@ -105,6 +105,42 @@ def check_response(fm: dict, secs: dict) -> list[str]:
     if state != "present_in_text" and has_section:
         out.append(f"agency_response={state} but an '## Agency response' section exists -- "
                    "the section asserts what the field denies")
+    if has_section:
+        out += check_response_text(secs["Agency response"])
+    return out
+
+
+# What can never be the agency's words. Written separately from ingest_audits.py's finder
+# patterns ON PURPOSE: a check that shares its regexes with the thing it checks passes by
+# construction. Forms measured on all 254 snapshots (2026-12-03):
+#   Page 20 Report 2025-17                               Audits Division June 2025 (above it)
+#   Report 2025-17 page 16                               Oregon Secretary of State June 2025 (above it)
+#   Oregon Secretary of State | Report 2022-18 | July 2022 | page 12
+CALL_TO_ACTION = re.compile(r"read the full audit report|QR code", re.I)
+AUDITOR_FOOTER = re.compile(
+    r"^(?:Page\s+\d+\s+Report\s+\d{4}-\d{2}"
+    r"|Report\s+\d{4}-\d{2}\s+page\s+\d+"
+    r"|Oregon\s+Secretary\s+of\s+State\s*\|\s*Report\s+\d{4}-\d{2}\b.*"
+    r"|(?:Audits\s+Division|Oregon\s+Secretary\s+of\s+State)\s+[A-Z][a-z]+\s+\d{4})$",
+    re.I)
+
+
+def check_response_text(section: str) -> list[str]:
+    """A `## Agency response` section must not hold the highlights sheet's call to action
+    or the Audits Division's own page footer. Either means the finder took the auditor's
+    text for the agency's (issue #70; 2025-17, where 29 lines of the auditor's second
+    finding sat under that heading and nothing noticed)."""
+    out = []
+    for line in section.splitlines():
+        quoted = " ".join(line[2:].split()) if line.startswith("> ") else ""
+        if not quoted:
+            continue
+        if CALL_TO_ACTION.search(quoted):
+            out.append(f"'## Agency response' holds the highlights sheet's call to action: "
+                       f"{quoted[:70]!r}")
+        elif AUDITOR_FOOTER.match(quoted):
+            out.append(f"'## Agency response' holds an Audits Division page footer, so it "
+                       f"quotes the auditor as the agency: {quoted[:70]!r}")
     return out
 
 

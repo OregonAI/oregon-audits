@@ -57,6 +57,7 @@ jobs:
   #
   #   _meta/graph.json   src/build_graph.py         this job, every PR
   #   STATUS.md          corpus-generate-status     this job, every PR
+  #   reports/*.md       src/ingest_audits.py       this job, every PR (--from-snapshots --check)
   #
   # STATUS.md is also regenerated and committed by the weekly `drift` job in
   # scheduled.yml. That is a repair, not a gate: between Mondays a PR can merge a
@@ -88,10 +89,14 @@ jobs:
       - run: pip install -r requirements.txt
       # PER-PR, unlike the manifest check. These derive purely from committed content --
       # no network, deterministic -- and a PR is exactly the thing that can violate them.
-      # Eight failure modes, each verified to fire before this was wired: a missing period
-      # key, an empty period text, a response field that contradicts the body in either
+      # Failure modes, each verified to fire before this was wired: a missing period key,
+      # an empty period text, a response field that contradicts the body in either
       # direction, an invalid response value, free prose in At a glance, a fabricated
-      # quotation, and an empty corpus.
+      # quotation, and an empty corpus; and, in `## Agency response`: the highlights
+      # sheet's call to action, an Audits Division page footer, the auditor's own text
+      # (finding-structure labels, the prior-year schedule's headings, "We recommend"
+      # outside a letter), a non-quoted line that is not one of the generator's marked
+      # lines, and a quoted line absent from the snapshot.
       # The pure-function unit tests in tests/ -- stamp()/stamp_state()/registry_fields()
       # in link_agency_registry.py, registry_link() in ingest_audits.py -- run against
       # monkeypatched scratch fixtures, never the committed reports/. Without this step
@@ -124,3 +129,12 @@ jobs:
       # that adds a report without rebuilding it would silently serve a stale chart.
       - name: Audit-mix chart must be current
         run: python3 src/build_audit_mix.py --check
+      # reports/*.md are generator output too. Offline and exact: every report is rendered
+      # from its committed snapshot (no network, no PDF) and compared byte for byte. Without
+      # this, a finder change merged without re-rendering, or a report edited by hand, passed
+      # every gate -- provenance checks that quoted lines are verbatim, not that they are the
+      # right lines (oregon-audits#71 review, finding 4; #74 removed the last known difference).
+      # It also fails a reports/<id>.md that no manifest entry owns. It cannot see a hand edit
+      # of a `retrieved:` line (nothing is fetched to compare it with).
+      - name: Reports must be what the generator renders
+        run: python3 src/ingest_audits.py --from-snapshots --check

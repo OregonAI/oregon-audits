@@ -84,12 +84,13 @@ def check_period(fm: dict) -> list[str]:
     return out
 
 
-def check_response(fm: dict, secs: dict) -> list[str]:
+def check_response(fm: dict, secs: dict, snapshot: str | None = None) -> list[str]:
     """The agency's response, where it exists, is part of the record.
 
     Three states, because absence of extractable TEXT is not absence of a RESPONSE. Some
     responses are appended as scanned letters with no text layer -- measured on all 254
-    reports (2026-12-03): 65 say a response exists, 56 have it in the text and 9 do not.
+    reports (2026-12-03, re-measured with #72): 73 say a response exists, 65 have it in the text
+    and 8 do not (7 inferred scanned letters, 1 pointer to a page the text layer lacks).
     Collapsing that to a boolean would have this corpus reporting that those agencies stayed
     silent, which is not a gap but a wrong answer.
     """
@@ -105,6 +106,105 @@ def check_response(fm: dict, secs: dict) -> list[str]:
     if state != "present_in_text" and has_section:
         out.append(f"agency_response={state} but an '## Agency response' section exists -- "
                    "the section asserts what the field denies")
+    if has_section:
+        out += check_response_text(secs["Agency response"], snapshot)
+    return out
+
+
+# What can never be the agency's words. Written separately from ingest_audits.py's finder
+# patterns ON PURPOSE: a check that shares its regexes with the thing it checks passes by
+# construction. Forms measured on all 254 snapshots (2026-12-03):
+#   Page 20 Report 2025-17                               Audits Division June 2025 (above it)
+#   Report 2025-17 page 16                               Oregon Secretary of State June 2025 (above it)
+#   Oregon Secretary of State | Report 2022-18 | July 2022 | page 12
+# The month-year companion line is NOT a rule of its own: it never occurs without its page
+# line, which is flagged by itself, and "Oregon Secretary of State December 2022" alone could be
+# an agency's own sentence.
+#
+# The highlights sheet's call to action, in its three measured forms (7 + 5 + 5 snapshots):
+#   Scan the QR code to read the full audit report, including the agency response, on our website.
+#   Read the full audit report at sos.oregon.gov/audits       Read the full audit report
+# An agency saying "we added a QR code" or "read the full audit report in the binder" is not it.
+CALL_TO_ACTION = re.compile(
+    r"^(?:Scan\s+the\s+QR\s+code\s+to\s+read\s+the\s+full\s+audit\s+report\b"
+    r"|Read\s+the\s+full\s+audit\s+report(?:\s+at\s+\S+)?\.?$)", re.I)
+AUDITOR_FOOTER = re.compile(
+    r"^(?:Page\s+\d+\s+Report\s+\d{4}-\d{2}"
+    r"|Report\s+\d{4}-\d{2}\s+page\s+\d+"
+    r"|Oregon\s+Secretary\s+of\s+State\s*\|\s*Report\s+\d{4}-\d{2}\b.*)$",
+    re.I)
+
+# THE AUDITOR'S VOICE, which page-furniture rules cannot see: the finder removes footers before
+# it renders, so a block that runs on into the auditor's findings carries none. Derived from the
+# snapshots, not from the finder: the finding-structure labels the auditor prints (each occurs
+# on 3-17 snapshots, 3-493 times) and the single-audit schedule headings. Measured over every
+# quoted line of the 65 committed `## Agency response` sections (2026-12-03): 0 hits for every
+# pattern below, except `We recommend` (1 hit, 2022-34, see below).
+AUDITOR_LABEL = re.compile(
+    r"^(?:Criteria|Condition|Cause|Effect|Recommendation|Questioned\s+Costs"
+    r"|Prior\s+Year\s+Finding|Federal\s+Awarding\s+Agency|Status)\s*:")
+AUDITOR_SCHEDULE = re.compile(
+    r"^(?:Prior\s+Year\s+(?:Financial\s+Statement|Federal\s+Award)\s+Findings\b"
+    r"|This\s+section\s+includes\s+the\s+current\s+status"
+    r"|Schedule\s+of\s+(?:Prior\s+Year\s+)?Findings\b"
+    r"|Office\s+of\s+the\s+Secretary\s+of\s+State,\s+Audits\s+Division"
+    r"|Section\s+[IVX]+\s*[\u2014\u2013-])")
+# "We recommend ..." opens the auditor's recommendation paragraph, but a LETTER may quote the
+# auditor's or a third party's recommendation back (2022-34 reproduces an actuarial review's
+# summary: "We recommend that the retained actuary ..."). So it is flagged only in a section
+# that is not a letter, a letter being a section that holds a salutation line.
+AUDITOR_RECOMMENDS = re.compile(r"^We\s+recommend\b")
+SALUTATION = re.compile(r"^Dear\b")
+
+# Lines the generator itself writes inside `## Agency response` (ingest_audits.render_response):
+# the owner's italic line, the page-break marker, the label between unheaded blocks, and a
+# `####` finding heading. Anything else that is not a `>` quotation is unsourced prose.
+GENERATOR_LINES = (
+    re.compile(r"^_Quoted from the report\. Where an agency disputed a finding, that dispute "
+               r"is part of the record\._$"),
+    re.compile(r"^\*\[page break in the report; the page header and footer are omitted here "
+               r"and are in the Full text\]\*$"),
+    re.compile(r"^\*\[response block \d+ of \d+; the report prints each under its own "
+               r"response heading\]\*$"),
+    re.compile(r"^#### \S"),
+)
+
+
+def check_response_text(section: str, snapshot: str | None = None) -> list[str]:
+    """A `## Agency response` section may hold only the report's quoted words and the
+    generator's own marked lines. It must not hold the highlights sheet's call to action, the
+    Audits Division's page footer, or the auditor's voice (finding-structure labels, the
+    prior-year schedule's headings, "We recommend" outside a letter). Any of those means the
+    finder took the auditor's text for the agency's (issue #70; 2025-17, where 29 lines of the
+    auditor's second finding sat under that heading and nothing noticed).
+
+    With `snapshot` given, every quoted line is also looked up in it (as `## At a glance`
+    quotations are), so a line that is not the report's cannot be quoted."""
+    out = []
+    quoted_lines = [" ".join(l[2:].split()) for l in section.splitlines() if l.startswith("> ")]
+    is_letter = any(SALUTATION.match(q) for q in quoted_lines)
+    norm = " ".join(snapshot.split()) if snapshot else ""
+    for line in section.splitlines():
+        if not line.startswith("> "):
+            if line.strip() and not any(rx.match(line) for rx in GENERATOR_LINES):
+                out.append(f"unsourced prose in '## Agency response': {line.strip()[:70]!r}")
+            continue
+        quoted = " ".join(line[2:].split())
+        if not quoted:
+            continue
+        if CALL_TO_ACTION.match(quoted):
+            out.append(f"'## Agency response' holds the highlights sheet's call to action: "
+                       f"{quoted[:70]!r}")
+        elif AUDITOR_FOOTER.match(quoted):
+            out.append(f"'## Agency response' holds an Audits Division page footer, so it "
+                       f"quotes the auditor as the agency: {quoted[:70]!r}")
+        elif (AUDITOR_LABEL.match(quoted) or AUDITOR_SCHEDULE.match(quoted)
+              or (AUDITOR_RECOMMENDS.match(quoted) and not is_letter)):
+            out.append(f"'## Agency response' holds the auditor's own text, so it quotes the "
+                       f"auditor as the agency: {quoted[:70]!r}")
+        if norm and len(quoted) > 24 and quoted not in norm:
+            out.append(f"quoted line in '## Agency response' is not in the snapshot: "
+                       f"{quoted[:70]!r}")
     return out
 
 
@@ -137,6 +237,11 @@ def check_at_a_glance(rel: str, secs: dict) -> list[str]:
     return out
 
 
+def _snapshot(rid: str) -> str | None:
+    p = SNAPSHOTS / f"{rid}.txt"
+    return p.read_text(encoding="utf-8", errors="replace") if p.is_file() else None
+
+
 def main() -> int:
     docs = sorted(REPORTS.glob("*.md"))
     if not docs:
@@ -153,7 +258,7 @@ def main() -> int:
             continue
         secs = sections(text)
         problems = (check_period(fm)
-                    + check_response(fm, secs)
+                    + check_response(fm, secs, _snapshot(p.stem))
                     + check_at_a_glance(p.stem, secs))
         for msg in problems:
             print(f"ERROR {p.name}: {msg}", file=sys.stderr)

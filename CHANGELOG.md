@@ -7,6 +7,82 @@ Repo-curation dates only — official effective dates live in frontmatter.
 ## [Unreleased]
 
 ### Fixed
+- 2026-12-03 — Agency-response follow-ups to #70/#71 (issues #72, #73, #74 and the #71 re-review),
+  with the review's findings applied. **Counts by `agency_response` now: `present_in_text` 65,
+  `present_not_extracted` 8, `none_indicated` 181** (was 56 / 9 / 189). 34 reports changed against
+  `main`; for each, only the response section, the `agency_response` field, the At a glance
+  response lines (`- Agency response:` and the new `- Prior year responses:`), the new curator
+  notes and (19 reports) the stale slug line differ, checked by script; the other 220 are
+  byte-identical.
+  - **2025-17** quoted 29 lines of the auditor's second finding (page footer `Page 20 Report
+    2025-17` included) as DEQ's response and omitted DEQ's second response; both responses are now
+    quoted, each ending where DEQ's words end, and labelled `*[response block 1 of 2; ...]*`
+    (generator text, no invented finding id) so they do not read as one block cut at a page break.
+    **2023-10** no longer ends on ODVA's annual-report cover line.
+  - **Inline per-finding responses (#72)**: eight reports give the response under each finding and
+    have no letter. Measured: **288 blocks** -- **2020-14** 24 (`MANAGEMENT RESPONSE:`), **2021-13**
+    40, **2022-18** 37, **2023-21** 67, **2024-14** 45, **2025-10** 43, **2026-10** 31, **2023-33** 1
+    (`View of Responsible Officials:`). Each is quoted verbatim in report order under the finding
+    heading as printed; the At a glance line says "given per finding". Where a block crosses a
+    page break, a marked, non-quoted line (`*[page break in the report; the page header and footer
+    are omitted here and are in the Full text]*`) shows the cut (107 cuts, measured, in 7 reports);
+    the quoted runs stay verbatim. **2021-09** is a letter ("this response letter")
+    quoted whole, not nine loose blocks.
+  - **2020-14 fix (blocker found in review)**: the Audits Division's heading "Prior Year Federal
+    Award Findings and Questioned Costs" and its introduction were quoted as the Oregon Liquor
+    Control Commission's response, because `PRIOR_YEAR_HEAD` never matched that heading. It now
+    does (checked against the real headings in all seven single audits), and the introduction line
+    ends a block on its own.
+  - **Prior-year status responses are no longer quoted (supervisor ruling, for the owner to
+    reverse)**: `## Agency response` quotes only responses to THIS report's findings. The prior-year
+    schedule's status responses (2020-14's 30 `Agency response:` blocks, which the first version
+    quoted, and the "The agency response is as follows:" blocks of the other six single audits,
+    which it did not) stay in the Full text, and each report's At a glance gets a line counting
+    them: **2020-14 30, 2021-13 25, 2022-18 32, 2023-21 25, 2024-14 52, 2025-10 45, 2026-10 35**
+    (244 in all). The earlier 318-block count was 288 plus those 30.
+  - **2026-12** is now `present_not_extracted`: its schedule says "Agency Response: See page 5 of
+    this schedule." twice (a rule, `SCHEDULE_POINTER`), and the text layer does not give that page
+    cleanly. It was `none_indicated`, which said no response existed. The seven other
+    `present_not_extracted` reports keep their state; their At a glance label now says what is
+    inferred ("the text layer holds no text for it (probably an appended scanned letter)").
+  - **Curator notes (#73)**, written by the generator and worded as inferences from the text layer:
+    **2026-11** (the text layer holds no text for the letter's first page; the section starts after
+    the page-2 header, keeping two verbatim lines that were dropped), **2020-46** (the page markers
+    stop at "Page 5 of 6") and **2022-34** (the letter's excerpts "are provided in italics", and its
+    own sentence "The following is from the executive summary of the actuarial review ..." is now
+    quoted: part of the section is that review's text). The first-page note depends on the
+    salutation being absent, not on how the letter was found: the lead-in `Dear` search is
+    restored, and a lead-in letter whose first page is present gets no note.
+  - **Guardrail (`src/check_guardrails.py`)** now fails a `## Agency response` section that holds
+    the highlights sheet's call to action, an Audits Division page footer, **the auditor's own text**
+    (the finding-structure labels `Criteria:` `Condition:` `Cause:` `Effect:` `Recommendation:`
+    `Questioned Costs:` `Prior Year Finding:` `Federal Awarding Agency:` `Status:`; the
+    prior-year schedule's headings and introduction; the division's running header; `Section II -`
+    headings; `We recommend` outside a letter), a quoted line absent from the snapshot, or a
+    non-quoted line that is not one of the generator's marked lines. Measured over the 20,012 quoted
+    lines of the 65 sections: 0 hits for every pattern; one `We recommend` (2022-34, a letter that
+    reproduces the actuarial review) is exempt because the section holds a salutation. Narrowed so
+    an agency's own "QR code" sentence or lone "Oregon Secretary of State <Month> <Year>" line does
+    not trip it. Both simulations now fail: blocks run into the auditor's findings in 2022-18, and
+    main's 2025-17 section with its footer lines removed. 254/254 clean.
+  - **Stale slugs (#74)**: `link_agency_registry.py --check` fails when a document whose
+    `audited_agency` is recorded as absent carries an `agency_registry_*` key; the 19 stale
+    `agency_registry_slug` lines are removed by re-rendering.
+  - `ingest_audits.py --from-snapshots --check` and a `generated`-job step: all 254 reports must be
+    byte-identical to what the generator renders from the committed snapshots, and a
+    `reports/<id>.md` that no manifest entry owns fails. It cannot see a hand edit of `retrieved:`
+    (documented in AGENTS.md and the docstring).
+  - Tests: one synthetic fixture for each rule the review found untested (back-matter stop,
+    next-label stop, trailing furniture, lone furniture line, letter skip, heading floor and
+    three-line window, two-line `NOT_A_RESPONSE`, heading-block footer stop, the "never guessed"
+    rule, `last < total`); the bare `QR code` alternative of `NOT_A_RESPONSE` is removed (the sheet's
+    QR line already says "full audit report").
+  - Dead code deleted (salutation fallback, sentence walk); false comments in `src/ingest_audits.py`
+    corrected (55 of 254 reports have a letter in the text layer: 49 by opener, 4 by recipient
+    block, 2021-09 by name, 2026-11 by lead-in; 36 close with the "Secretary of State / Audits
+    Director" pair). Eight reports are `present_not_extracted` on the text alone (2020-05, 2020-11,
+    2020-17, 2020-25, 2021-14, 2021-21, 2022-21, plus 2026-12's pointer); none was checked against
+    its PDF.
 - 2026-12-03 — `## Agency response` no longer quotes the highlights sheet's footer (#70).
   Measured across all 254 reports: five held the footer line "Read the full audit report at
   sos.oregon.gov/audits" (**2026-19**, **2026-20**, **2026-26**, **2026-27**, **2026-28**), one

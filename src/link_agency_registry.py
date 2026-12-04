@@ -201,6 +201,21 @@ def stamp_state(mapping: dict) -> tuple[int, int]:
     return want, stamped
 
 
+def stale_stamps(unmapped: dict) -> list[str]:
+    """Report ids whose `audited_agency` is recorded as absent (`unmapped`) yet carry an
+    `agency_registry_*` key. The crosswalk records that agency as having NO registry
+    counterpart, so a stamp is a placeholder the pipeline would not write (issue #74: 19
+    reports carried 'multi-agency', 'government-accountability-hotline' or
+    'not-a-state-agency'). Without this, nothing noticed a slug on an unmapped document."""
+    fm_keys = [f"agency_registry_{k}" for k in STAMP_KEYS]
+    out = []
+    for p in sorted(REPORTS.glob("*.md")):
+        fm = frontmatter(p)
+        if (fm.get("audited_agency") or "") in unmapped and any(k in fm for k in fm_keys):
+            out.append(p.stem)
+    return out
+
+
 def check(cw: dict, names: dict[str, int]) -> list[str]:
     """Committed-data-only validation. Never touches the sibling."""
     mapping = cw.get("mapping") or {}
@@ -216,6 +231,13 @@ def check(cw: dict, names: dict[str, int]) -> list[str]:
         bad.append(f"{want - stamped} document(s) have a mapped audited_agency but a "
                    f"missing or stale registry stamp — run "
                    f"`python3 src/link_agency_registry.py --stamp`")
+
+    stale = stale_stamps(unmapped)
+    if stale:
+        bad.append(f"{len(stale)} document(s) carry an agency_registry_* key although their "
+                   f"audited_agency is recorded as absent in the crosswalk (the pipeline "
+                   f"would not write it): {stale[:5]} -- re-render them with "
+                   f"`python3 src/ingest_audits.py --from-snapshots --only <id>`")
 
     both = set(mapping) & set(unmapped)
     if both:

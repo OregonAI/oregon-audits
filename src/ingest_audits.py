@@ -79,36 +79,43 @@ RESPONSE_HEAD = re.compile(
 # sometimes an appended SCANNED image on agency letterhead: pypdf extracts nothing from
 # those pages, and the response is therefore in the PDF but not in our text.
 #
-# Measured on all 254 snapshots (issue #70, 2026-12-03; re-measured with #72): 72 reports
+# Measured on all 254 snapshots (issue #70, 2026-12-03; re-measured with #72): 73 reports
 # have a response in some form. 65 have it in the text layer (the letter, an own-line labelled
-# block, or inline per-finding blocks) and 7 are present_not_extracted: 2020-05, 2020-11,
-# 2020-17, 2020-25, 2021-14, 2021-21, 2022-21. Those seven are inferred to be scanned letters
-# from the text alone; no PDF was fetched to confirm it (issue #72). If absence of text were
-# reported as absence of a response, this corpus would say disputing agencies stayed silent.
-# That is not a gap, it is a wrong answer.
+# block, or inline per-finding blocks) and 8 are present_not_extracted: 2020-05, 2020-11,
+# 2020-17, 2020-25, 2021-14, 2021-21, 2022-21 (inferred to be scanned letters from the text
+# alone; no PDF was fetched to confirm it) and 2026-12 (SCHEDULE_POINTER: "Agency Response: See
+# page 5 of this schedule.", a page the text layer does not give cleanly). If absence of text
+# were reported as absence of a response, this corpus would say disputing agencies stayed
+# silent. That is not a gap, it is a wrong answer.
 RESPONSE_POINTER = re.compile(
     r"(?:response|responses)\s+can\s+be\s+found"
     r"|response\s+(?:is|are)\s+(?:included|attached|appended)"
     r"|agreed\s+with\s+(?:all\s+of\s+)?(?:our|the)\s+recommendations"
     r"|see\s+(?:the\s+)?agency\s+response\s+on\s+page\s+\d+", re.I)
 
+# A schedule line that points to the response on another page: "Agency Response: See page 5 of
+# this schedule." (2026-12, twice). The pointer is the report saying a response exists; the page
+# it names is not in the text layer, or not cleanly (that text layer is also garbled).
+SCHEDULE_POINTER = re.compile(r"Agency\s+Response:\s*See\s+page\s+\d+", re.I)
+
 # THE RESPONSE LETTER, issue #70. Many reports append the agency's response as a letter
-# addressed to the Audits Division (measured 2026-12-03: 54 of 254 reports have one in the
+# addressed to the Audits Division (measured 2026-12-03: 55 of 254 reports have one in the
 # text layer), and that letter has NO "Agency response" heading -- the heading-shaped label
 # a reader sees is on the one-page highlights sheet, where it sits above a call to action
 # ("Read the full audit report ...") and a QR code. Most of those letters say that they ARE
 # the written response to the division:
 #     This letter provides a written response to the Audits Division's final draft ...
-# 49 of the 54 are found by that sentence. The other five are not: 2020-22, 2022-11, 2022-29
-# and 2023-17 are found by their recipient block (RECIPIENT_LINE), and 2026-11 by its lead-in
-# (LETTER_LEADIN), because its first page has no text layer.
+# 49 of the 55 are found by that sentence (anchor "opener"). The other six are not: 2020-22,
+# 2022-11, 2022-29 and 2023-17 are found by their recipient block (RECIPIENT_LINE, "recipient"),
+# 2021-09 by naming itself (LETTER_SELF, "self"), and 2026-11 by its lead-in (LETTER_LEADIN,
+# "leadin"), because its text layer holds no text for the letter's first page.
 # Text extraction breaks words across lines ("T\nhis letter", "D\near Mr. ..."), so the
 # opener is matched with \s+ between words over the whole text, not line by line.
 LETTER_OPENER = re.compile(
     r"written\s+response\s+to\s+(?:the\s+)?(?:Oregon\s+)?"
     r"(?:Secretary\s+of\s+State['’]s\s+)?Audits?\s+Division", re.I)
-# Used only when a letter's first page is lost in extraction (2026-11): the letter's own
-# lead-in to its per-recommendation responses.
+# Used only when neither anchor above finds a letter (2026-11, whose text layer holds no text for
+# the letter's first page): the letter's own lead-in to its per-recommendation responses.
 LETTER_LEADIN = re.compile(
     r"Below\s+is\s+our\s+detailed\s+response\s+to\s+each\s+recommendation", re.I)
 # A letter that names itself, for one with neither of the above (2021-09).
@@ -267,11 +274,13 @@ def _section_after(text: str, start: int) -> str | None:
 
 
 # What follows a label that is NOT a response: the highlights sheet's call to action (with
-# or without a bullet glyph, or the QR-code line first), or a bare pointer to a letter
+# or without a bullet glyph, or the QR-code line first: that line reads "Scan the QR code to
+# read the full audit report", so "full audit report" covers it and a bare "QR code" would take
+# an agency's own sentence about one), or a bare pointer to a letter
 # somewhere else. Looked for in the body's first two lines, not only at its first characters
 # (review of #71, finding 3: a bullet glyph or the QR line in front hid the footer).
 NOT_A_RESPONSE = re.compile(
-    r"full\s+audit\s+report|QR\s+code"
+    r"full\s+audit\s+report"
     r"|^\W*see\s+(?:(?:the\s+)?agency\s+response\s+on\s+)?page\s+\d+", re.I)
 
 # Page furniture that is the AUDITOR's, never the agency's: the Audits Division's running
@@ -369,7 +378,8 @@ def letter_span(text: str) -> tuple[int, int, str, str] | None:
     """(first line index, end line index exclusive, anchor, body) of the response letter.
 
     `anchor` says how it was found -- "opener", "recipient", "self" or "leadin" -- because
-    a letter found by its lead-in has lost its first page, which the section must say."""
+    a letter found only by its lead-in may have lost its first page (see curator_notes, which
+    decides that from the text, not from the anchor)."""
     lines = text.split("\n")
     # character offset of each line start, to map a regex hit back to a line
     offs, o = [], 0
@@ -435,16 +445,25 @@ def letter_span(text: str) -> tuple[int, int, str, str] | None:
         if not m:
             return None
         i = line_of(m.start())
-        # The lead-in sits on a page after the first. The text layer begins at the page's
-        # running header ("March 9, 2026   Page | 2" and the agency's name under it), so
-        # start on the line after that pair: nothing of the letter above the lead-in is
-        # dropped, and nothing of the page header is quoted. No header found: start at the
-        # lead-in itself, never mid-sentence.
-        start = i
-        for j in range(i - 1, max(-1, i - 16), -1):
-            if LETTER_PAGE_HEADER.match(lines[j].strip()):
-                start = min(j + 2, i)
-                break
+        # The letter's own salutation, if the text layer kept the first page: the nearest
+        # "Dear ..." line within 60 lines above the lead-in. Without it the letter's first page
+        # is absent from the text, which is what the curator note says, so the finding of the
+        # salutation and the note are two views of the same fact.
+        dear = next((j for j in range(i - 1, max(-1, i - 61), -1)
+                     if re.match(r"Dear\b", lines[j].strip())), None)
+        if dear is not None:
+            start = dear
+        else:
+            # The lead-in sits on a page after the first. The text layer begins at the page's
+            # running header ("March 9, 2026   Page | 2" and the agency's name under it), so
+            # start on the line after that pair: nothing of the letter above the lead-in is
+            # dropped, and nothing of the page header is quoted. No header found: start at the
+            # lead-in itself, never mid-sentence.
+            start = i
+            for j in range(i - 1, max(-1, i - 16), -1):
+                if LETTER_PAGE_HEADER.match(lines[j].strip()):
+                    start = min(j + 2, i)
+                    break
 
     end = len(lines)
     for j in range(start, len(lines)):
@@ -470,8 +489,20 @@ FINDING_ID = re.compile(r"^(?:Finding\s+)?\d{4}[-‐‑–]\d{3}\b:?\s+[A-Z]")
 # Where an inline block ends, besides the next finding id or the next label: the schedule's
 # next section, the prior-year schedule that follows the current findings, the back matter.
 SECTION_HEAD = re.compile(r"^(?:Section\s+[IVX]+\b|Schedule\s+of\s+Expenditures\s+of(?:\s+Federal\s+Awards)?$)")
+# The real headings, measured on all seven single audits (2020-14 .. 2026-10): "Prior Year
+# Financial Statement Findings" and "Prior Year Federal Award Findings and Questioned Costs".
+# The second used to go unmatched ($ after "Findings"), so a block ran on through the Audits
+# Division's heading and introduction into the next finding (2020-14, finding 2017-009).
 PRIOR_YEAR_HEAD = re.compile(
-    r"^Prior\s+Year\s+(?:Financial\s+Statement|Federal\s+Award)\s+Findings$")
+    r"^Prior\s+Year\s+(?:Financial\s+Statement|Federal\s+Award)\s+Findings"
+    r"(?:\s+and\s+Questioned\s+Costs)?$")
+# The first line under either heading. It ends a block on its own as well: it is the
+# auditor's description of the schedule, never the agency's.
+PRIOR_YEAR_INTRO = re.compile(r"^This\s+section\s+includes\s+the\s+current\s+status\b")
+# A department's status response in the prior-year schedule: 2020-14 labels it "Agency
+# response:", the other six introduce it with "The agency[’s] response is as follows:".
+PRIOR_YEAR_RESPONSE = re.compile(
+    r"\bAgency\s+response:|\bagency[’']?s?\s+response\s+is\s+as\s+follows", re.I)
 # Lines that end a finding's printed heading (its title may wrap over several lines).
 HEADING_END = re.compile(
     r"^(?:Material\s+Weakness|Significant\s+Deficiency|Criteria:|Condition:|Recommendation:"
@@ -480,6 +511,28 @@ HEADING_END = re.compile(
 
 def _norm(line: str) -> str:
     return " ".join(line.split())
+
+
+def _prior_year_start(lines: list[str]) -> int | None:
+    """Index of the line where the prior-year schedule begins (its heading when the line
+    above the introduction is one), or None. The table of contents lists the same headings
+    but never the introduction, so the introduction is the anchor."""
+    for i, l in enumerate(lines):
+        if PRIOR_YEAR_INTRO.match(_norm(l)):
+            return i - 1 if i and PRIOR_YEAR_HEAD.match(_norm(lines[i - 1])) else i
+    return None
+
+
+def prior_year_status_responses(text: str) -> int | None:
+    """How many department status responses the report's prior-year schedule prints, or None
+    when the report has no such schedule. Those responses answer the PREVIOUS audits'
+    findings, so `## Agency response` does not quote them (owner decision to be confirmed,
+    2026-12-03); the At a glance line counts them and points to the Full text."""
+    lines = text.split("\n")
+    start = _prior_year_start(lines)
+    if start is None:
+        return None
+    return len(PRIOR_YEAR_RESPONSE.findall(" ".join(_norm(l) for l in lines[start:])))
 
 
 def _split_at_furniture(block: list[str]) -> list[list[str]]:
@@ -515,7 +568,9 @@ def _split_at_furniture(block: list[str]) -> list[list[str]]:
 def _finding_heading(lines: list[str], label_at: int, floor: int) -> str | None:
     """The finding heading printed above an inline block: its id line and the title lines
     after it, up to the classification or the first body label. None if no id line sits
-    between `floor` and the label."""
+    between `floor` and the label. The heading is NORMALISED, not verbatim: up to four lines
+    joined with whitespace collapsed (no-break spaces become spaces, split words stay split). It
+    is a `####` line, not a `>` quotation, so it is the one place the section is not byte-exact."""
     for k in range(label_at - 1, floor - 1, -1):
         if FINDING_ID.match(_norm(lines[k])):
             head = [_norm(lines[k])]
@@ -531,7 +586,8 @@ def find_inline_blocks(text: str, skip: tuple[int, int] | None = None) -> list[t
     """Every inline per-finding response block, in report order, as (heading, runs).
 
     A block is the label line and the lines after it up to the next finding id, the next
-    label, a section heading or the back matter, with the page furniture at its end removed.
+    label, a section heading, the prior-year schedule or the back matter, with the page
+    furniture at its end removed. Labels inside the prior-year schedule are not blocks.
     Labels inside `skip` (the response letter's lines) are not blocks: the letter quotes them.
     A block that reaches the end of the text with nothing after it is kept only when the text
     really ends there; one that never meets an end is not returned (never guessed)."""
@@ -539,7 +595,10 @@ def find_inline_blocks(text: str, skip: tuple[int, int] | None = None) -> list[t
     out: list[tuple[str | None, list[str]]] = []
     floor = 0
     i = 0
-    while i < len(lines):
+    stop = _prior_year_start(lines)
+    if stop is None:
+        stop = len(lines)
+    while i < stop:
         m = INLINE_LABEL.match(_norm(lines[i]))
         if not m or (skip and skip[0] <= i < skip[1]):
             i += 1
@@ -549,7 +608,8 @@ def find_inline_blocks(text: str, skip: tuple[int, int] | None = None) -> list[t
             n = _norm(lines[j])
             nxt = _norm(lines[j + 1]) if j + 1 < len(lines) else ""
             if (INLINE_LABEL.match(n) or FINDING_ID.match(n) or SECTION_HEAD.match(n)
-                    or PRIOR_YEAR_HEAD.match(n) or _is_back_matter(lines[j], nxt)):
+                    or PRIOR_YEAR_HEAD.match(n) or PRIOR_YEAR_INTRO.match(n)
+                    or _is_back_matter(lines[j], nxt)):
                 break
             j += 1
         block = lines[i:j]
@@ -580,13 +640,37 @@ def find_response_parts(text: str) -> list[tuple[str | None, list[str]]]:
     return parts
 
 
+# Generator text inside `## Agency response`: italic and in square brackets, never `>`, so it
+# cannot be read as the report's words. check_guardrails.py accepts exactly these two forms.
+PAGE_BREAK_MARKER = ("*[page break in the report; the page header and footer are omitted here "
+                     "and are in the Full text]*")
+
+
+def block_label(k: int, n: int) -> str:
+    return (f"*[response block {k} of {n}; the report prints each under its own response "
+            f"heading]*")
+
+
 def render_response(parts: list[tuple[str | None, list[str]]]) -> str:
     """The `## Agency response` quotation: `>` lines only for the report's own words, a
-    `####` line carrying a finding's printed heading, a blank line between runs and parts."""
+    `####` line carrying a finding's printed heading, a blank line between runs and parts.
+
+    Two kinds of generator line, both italic and bracketed: PAGE_BREAK_MARKER between the runs
+    of one block (the page furniture between them is cut, and a cut must show), and, when
+    several blocks have no finding heading (2025-17's two), a `response block k of n` label so
+    they do not read as one block cut at a page break. The quoted runs stay verbatim."""
+    n_unheaded = sum(1 for heading, _ in parts if not heading)
+    k = 0
     chunks = []
     for heading, runs in parts:
         chunk = [f"#### {heading}"] if heading else []
-        chunk += ["\n".join(f"> {l}" for l in run.splitlines()) for run in runs]
+        if not heading and n_unheaded > 1:
+            k += 1
+            chunk.append(block_label(k, n_unheaded))
+        for idx, run in enumerate(runs):
+            if idx:
+                chunk.append(PAGE_BREAK_MARKER)
+            chunk.append("\n".join(f"> {l}" for l in run.splitlines()))
         chunks.append("\n\n".join(chunk))
     return "\n\n".join(chunks) + "\n"
 
@@ -601,51 +685,77 @@ def find_response(text: str) -> str | None:
 # response section that reads as complete but is not. Each rule fires on evidence IN THE TEXT.
 PAGE_N_OF_M = re.compile(r"\bPage\s+(\d+)\s+of\s+(\d+)\b", re.I)
 ITALICS_SENTENCE = re.compile(r"[^.]*\bin\s+italics\b[^.]*\.?", re.I)
+# The letter says its text is another document's: 2022-34, "The following is from the executive
+# summary of the actuarial review which describes ...".
+EXCERPT_INTRO = re.compile(r"\bThe\s+following\s+is\s+from\b[^.]*\.", re.I)
+LETTER_PAGE_NO = re.compile(r"\bPage\s*\|\s*(\d+)$")
 
 
 def curator_notes(text: str, span: tuple[int, int, str, str] | None,
                   source_url: str = "the source URL") -> list[tuple[str, str, str]]:
     """[(kind, phrase for the At a glance line, note)] for the response letter in `span`.
 
-      first-page  the letter was found by its lead-in, because the text layer starts after
-                  its first page (2026-11)
-      last-page   the letter numbers its own pages "Page N of M" and the text stops before M
+    Every statement is an inference from the extracted text and is worded as one: no PDF is
+    fetched, so a page with no text may be an image, a missing page or an extraction failure.
+
+      first-page  the letter was found by its lead-in and no salutation ("Dear ...") sits in
+                  the quoted text, so the text of the letter begins after its first page (2026-11)
+      last-page   the letter numbers its own pages "Page N of M" and the markers stop before M
                   (2020-46)
-      italics     the letter says passages are "in italics"; the extracted text marks none
-                  (2022-34: its key excerpts from the actuarial review)
+      italics     the letter says passages are "in italics" or that text is "from" another
+                  document; the extracted text marks neither (2022-34: its excerpts from the
+                  actuarial review)
     """
     if not span:
         return []
-    _, _, anchor, body = span
+    start, _, anchor, body = span
     out = []
-    if anchor == "leadin":
+    if anchor == "leadin" and not any(re.match(r"Dear\b", l.strip()) for l in body.splitlines()):
+        hdr = next((" ".join(l.split()) for l in text.split("\n")[max(0, start - 3):start]
+                    if LETTER_PAGE_HEADER.match(l.strip())), None)
+        where = (f"begins on its page 2 or later (after the running page header \"{hdr}\")"
+                 if hdr else "begins at the letter's lead-in")
         out.append((
             "first-page",
-            "but INCOMPLETE: the letter's first page has no text layer",
-            "The first page of the agency's response letter has no text layer, so the quoted "
-            "text begins partway through the letter, after a running page header. That page "
-            f"is not reproduced here. Read the whole letter at the source URL: {source_url}"))
+            "but INCOMPLETE: the text layer holds no text for the letter's first page",
+            "The text layer holds no text for the letter's first page: no salutation precedes "
+            f"the letter's text, which {where}, so the quoted text begins partway through the "
+            "letter. That page is probably an image; it is not reproduced here. Read the whole "
+            f"letter at the source URL: {source_url}"))
     marks = [(int(a), int(b)) for a, b in PAGE_N_OF_M.findall(body)]
     if marks:
         last, total = max(a for a, _ in marks), max(b for _, b in marks)
         if last < total:
             out.append((
                 "last-page",
-                "but INCOMPLETE: the letter's last page has no text layer",
-                f"The letter numbers its own pages (the last marker in the text is \"Page "
-                f"{last} of {total}\"), and the text stops there: the remaining "
-                f"{total - last} page(s) have no text layer and are not reproduced here. "
+                f"but INCOMPLETE: the page markers in the letter stop at \"Page {last} of {total}\"",
+                f"The letter numbers its own pages, and the page markers stop at \"Page {last} "
+                f"of {total}\": the text layer holds nothing for the remaining {total - last} "
+                f"page(s), which are probably images and are not reproduced here. "
                 f"Read the whole letter at the source URL: {source_url}"))
-    m = ITALICS_SENTENCE.search(" ".join(body.split()))
-    if m:
+    flat = " ".join(body.split())
+    m_it = ITALICS_SENTENCE.search(flat)
+    m_in = EXCERPT_INTRO.search(flat)
+    if m_it or m_in:
+        said = []
+        if m_in:
+            said.append(f"The letter says: \"{m_in.group(0).strip()}\" So part of this section "
+                        "is that other document's text, not the agency's own words; the "
+                        "extracted text does not mark where it stops.")
+        if m_it:
+            said.append(f"The letter also says: \"{m_it.group(0).strip()}\" The extracted text "
+                        "does not mark italics, so the excerpts are not marked and cannot be told "
+                        "from the agency's own words here." if m_in else
+                        f"The letter says some of its text is given in italics: "
+                        f"\"{m_it.group(0).strip()}\" The extracted text does not mark italics, "
+                        "so the passages quoted from another document are not marked in this "
+                        "section and cannot be told from the agency's own words here.")
+        clause = m_in.group(0).strip().split(" which ")[0].rstrip(".") if m_in else None
         out.append((
             "italics",
-            "but passages the letter quotes from another document are not marked",
-            "The letter says some of its text is given in italics: "
-            f"\"{m.group(0).strip()}\" The extracted text does not mark italics, so the "
-            "passages quoted from another document are not marked in this section and cannot "
-            f"be told from the agency's own words here. Read the letter at the source URL: "
-            f"{source_url}"))
+            "but passages the letter takes from another document are not marked"
+            + (f" (the letter says: \"{clause}\")" if clause else ""),
+            " ".join(said) + f" Read the letter at the source URL: {source_url}"))
     return out
 
 
@@ -674,10 +784,38 @@ def parse_period(text: str) -> tuple[str | None, str | None, str]:
 
 RESP_LABEL = {
     "present_in_text": "included below, quoted from the report",
-    "present_not_extracted": "THE REPORT STATES ONE EXISTS, but it is an appended scanned "
-                             "letter with no text layer — read it at the source URL",
+    # Inferences from the text layer, worded as such: no PDF was fetched to see the page.
+    "present_not_extracted": "THE REPORT STATES ONE EXISTS, but the text layer holds no text for "
+                             "it (probably an appended scanned letter) — read it at the source URL",
     "none_indicated": "nothing in the report indicates one",
 }
+
+
+
+def resp_state_for(text: str, has_response: bool) -> tuple[str, str, str]:
+    """(agency_response state, kind, evidence). Three states, and conflating any two misleads:
+         present_in_text        we have the response and quote it
+         present_not_extracted  the report says there is one and the text layer lacks it:
+                                kind "stated" (a sentence saying so) or "pointer" (a schedule
+                                line sending the reader to another page)
+         none_indicated         nothing in the report indicates a response"""
+    if has_response:
+        return "present_in_text", "quoted", ""
+    m = RESPONSE_POINTER.search(text)
+    if m:
+        return "present_not_extracted", "stated", " ".join(m.group(0).split())
+    m = SCHEDULE_POINTER.search(text)
+    if m:
+        return "present_not_extracted", "pointer", " ".join(m.group(0).split())
+    return "none_indicated", "none", ""
+
+
+def response_label(state: str, kind: str, evidence: str) -> str:
+    if kind == "pointer":
+        return (f"THE REPORT POINTS TO ONE on another page of its schedule (\"{evidence}\"), "
+                "which the text layer does not give cleanly — read it at the source URL")
+    return RESP_LABEL[state]
+
 
 _CROSSWALK: dict | None = None
 
@@ -718,6 +856,17 @@ def _glance_qualifier(cnotes: list[tuple[str, str, str]]) -> str:
     return ", " + "; ".join(phrase for _, phrase, _ in cnotes) + " (see Curator notes)"
 
 
+def _prior_year_line(n: int | None) -> str:
+    """The At a glance bullet for a report whose prior-year schedule prints the departments'
+    status responses (which `## Agency response` does not quote), else nothing. A bullet of
+    metadata, with a leading newline so reports without one are unchanged."""
+    if not n:
+        return ""
+    return (f"- Prior year responses: the report also prints the departments' status responses "
+            f"to {n} prior-year finding{'s' if n != 1 else ''} in its prior-year schedule, which "
+            f"is in the Full text and not quoted under Agency response\n")
+
+
 def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
     rid = src["id"]
     p_start, p_end, p_text = parse_period(text)
@@ -727,16 +876,8 @@ def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
     cnotes = curator_notes(text, letter_span(text),
                            src.get("source_url") or src["url"])
     per_finding = any(heading for heading, _ in resp_parts)
-    # Three distinct states, and conflating any two of them misleads:
-    #   present_in_text        we have the response and quote it
-    #   present_not_extracted  the report says there is one; it is a scanned letter
-    #   none_indicated         nothing in the report indicates a response
-    if response:
-        resp_state = "present_in_text"
-    elif RESPONSE_POINTER.search(text):
-        resp_state = "present_not_extracted"
-    else:
-        resp_state = "none_indicated"
+    prior_n = prior_year_status_responses(text)
+    resp_state, resp_kind, resp_evidence = resp_state_for(text, response)
 
     fm = {
         "schema_version": 1,
@@ -797,9 +938,10 @@ def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
         f"- Audit type: {fm['audit_type'] or 'not stated'}\n"
         f"- Report date: {report_date}\n"
         f"- Period audited: {p_text}\n"
-        f"- Agency response: {RESP_LABEL[resp_state]}"
+        f"- Agency response: {response_label(resp_state, resp_kind, resp_evidence)}"
         f"{'; given per finding' if per_finding else ''}"
-        f"{_glance_qualifier(cnotes)}\n\n"
+        f"{_glance_qualifier(cnotes)}\n"
+        f"{_prior_year_line(prior_n)}\n"
         # NOT a blockquote. `>` is reserved in this corpus for text QUOTED FROM THE
         # REPORT, and rendering our own disclaimer the same way makes it read as the
         # auditor's words -- which is the precise confusion this sentence exists to
@@ -830,7 +972,8 @@ def report_date_for(src: dict, rid: str) -> str:
     return f"{year}-{int(month.group(1)):02d}-01" if month else f"{year}-01-01"
 
 
-def rerender_from_snapshots(sources: list[dict], check: bool = False) -> int:
+def rerender_from_snapshots(sources: list[dict], check: bool = False,
+                            complete: bool = False) -> int:
     """Offline re-render. The PDFs are not committed (see build_document: hash-only), so the
     committed .txt IS the source here. `retrieved` and `source_sha256` are kept from the
     existing report: nothing was fetched, so neither may change, and the sha is the sha of
@@ -838,7 +981,14 @@ def rerender_from_snapshots(sources: list[dict], check: bool = False) -> int:
 
     `check=True` writes nothing and returns 1 if any report differs from what the generator
     renders: the currency check every generated file owes (review of #71, finding 4). Files are
-    read with newline="" so a stray carriage return in a snapshot is compared, not folded."""
+    read with newline="" so a stray carriage return in a snapshot is compared, not folded.
+
+    `complete=True` (the whole manifest was asked for) also fails a reports/<id>.md that no
+    manifest entry owns, since the walk is over the manifest and would never look at it.
+
+    WHAT THE CHECK CANNOT SEE: `retrieved:` (and `source_sha256`'s match with the PDF) are
+    carried over from the committed file because nothing is fetched, so a hand edit of the
+    `retrieved:` line passes. Offline there is nothing to compare it with."""
     ok = failed = stale = 0
     for src in sources:
         rid = src["id"]
@@ -867,6 +1017,13 @@ def rerender_from_snapshots(sources: list[dict], check: bool = False) -> int:
         except Exception as e:                      # noqa: BLE001
             failed += 1
             print(f"  {rid}  FAILED: {type(e).__name__}: {e}", file=sys.stderr)
+    if check and complete:
+        owned = {src["id"] for src in sources}
+        for extra in sorted(p for p in OUT_DIR.glob("*.md") if p.stem not in owned):
+            stale += 1
+            print(f"  {extra.stem}  has no manifest entry (a report file nothing generates)",
+                  file=sys.stderr)
+            ok += 1
     if check:
         print(f"\n{ok - stale} of {ok + failed} report(s) are current, {stale} differ, "
               f"{failed} failed.")
@@ -905,7 +1062,8 @@ def main() -> int:
     if args.check and not args.from_snapshots:
         sys.exit("--check needs --from-snapshots (the only mode that is offline and exact)")
     if args.from_snapshots:
-        return rerender_from_snapshots(sources, check=args.check)
+        return rerender_from_snapshots(sources, check=args.check,
+                                       complete=not (args.only or args.limit))
 
     OUT_DIR.mkdir(exist_ok=True)
     SNAPSHOTS.mkdir(parents=True, exist_ok=True)

@@ -358,4 +358,24 @@ def test_every_committed_report_is_what_the_generator_renders():
     import yaml
     sources = yaml.safe_load(ing.MANIFEST.read_text())["sources"]
     assert len(sources) == 254
-    assert ing.rerender_from_snapshots(sources, check=True) == 0
+    assert ing.rerender_from_snapshots(sources, check=True, complete=True) == 0
+
+
+def test_check_fails_on_a_report_file_with_no_manifest_entry(tmp_path, monkeypatch, capsys):
+    """The walk is over the manifest, so a stray reports/<id>.md was never looked at (review of
+    #72-#74: a copy of 2023-10 as 9999-99 passed). With `complete=True` (no --only/--limit) it
+    fails and names the file; a partial run (--only) must not fail on the files it skips."""
+    out = tmp_path / "reports"
+    out.mkdir()
+    for rid in ("2024-27", "2023-10"):
+        (out / f"{rid}.md").write_text(
+            (ROOT / "reports" / f"{rid}.md").read_text(encoding="utf-8"), encoding="utf-8")
+    (out / "9999-99.md").write_text(
+        (ROOT / "reports" / "2023-10.md").read_text(encoding="utf-8"), encoding="utf-8")
+    monkeypatch.setattr(ing, "OUT_DIR", out)
+    both = _only("2024-27") + _only("2023-10")
+    assert ing.rerender_from_snapshots(both, check=True, complete=True) == 1
+    assert "9999-99" in capsys.readouterr().err
+    assert ing.rerender_from_snapshots(both, check=True) == 0          # a partial run ignores it
+    (out / "9999-99.md").unlink()
+    assert ing.rerender_from_snapshots(both, check=True, complete=True) == 0

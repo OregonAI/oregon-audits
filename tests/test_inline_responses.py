@@ -23,8 +23,9 @@ import ingest_audits as ing                                       # noqa: E402
 
 SNAP = ROOT / "_meta" / "snapshots"
 
-# label lines in the snapshot (grep -c), the blocks each report must yield
-COUNTS = {"2020-14": 54, "2021-13": 40, "2022-18": 37, "2023-21": 67, "2024-14": 45,
+# the blocks each report must yield: one per label line (grep -c) that answers a CURRENT finding;
+# the prior-year schedule's status responses are not quoted (see PRIOR_YEAR below)
+COUNTS = {"2020-14": 24, "2021-13": 40, "2022-18": 37, "2023-21": 67, "2024-14": 45,
           "2025-10": 43, "2026-10": 31, "2023-33": 1}
 
 
@@ -79,15 +80,83 @@ def test_2022_18_block_across_a_page_break_is_two_runs_without_the_footer():
     assert "Schedule of Findings and Questioned Costs" not in "\n".join(runs)
 
 
-def test_2020_14_prior_year_agency_response_blocks_are_captured_with_their_finding():
-    got = {h: r for h, r in blocks("2020-14")}
-    key = next(h for h in got if h.startswith("Finding 2018-002: Oregon Health Authority"))
-    runs = got[key]
-    assert key.endswith("Improve Controls for Monitoring MMIS Claims Edits and Audits")
-    assert runs[0].splitlines()[0].startswith("Agency response:  The claims edit and audit testing")
-    assert len(runs) == 2                                     # a page break sits inside it
-    assert "Schedule of Prior Year Findings" not in "\n".join(runs)
-    assert runs[-1].splitlines()[-1] == "and audits are then part of the ongoing monitoring plan."
+# The prior-year schedule: the departments' status responses to the PREVIOUS audits' findings.
+# Counted in the snapshot text, independently of the finder (whitespace-normalised, from the
+# first "This section includes the current status ..." line to the end):
+#   2020-14 "Agency response:"  30     the others "The agency[’s] response is as follows:"
+PRIOR_YEAR = {"2020-14": 30, "2021-13": 25, "2022-18": 32, "2023-21": 25, "2024-14": 52,
+              "2025-10": 45, "2026-10": 35}
+
+
+@pytest.mark.parametrize("rid,n", sorted(PRIOR_YEAR.items()))
+def test_prior_year_status_responses_are_counted_not_quoted(rid, n):
+    assert ing.prior_year_status_responses(snap(rid)) == n
+    text = snap(rid)
+    assert ing.find_response_parts(text)
+    for heading, runs in blocks(rid):
+        assert not (heading or "").startswith("Finding "), (rid, heading)
+
+
+def test_no_prior_year_status_response_is_quoted_in_2020_14():
+    quoted = "\n".join(r for _, runs in blocks("2020-14") for r in runs)
+    assert not re.search(r"^Agency response:", quoted, re.M)
+
+
+def test_a_report_without_a_prior_year_schedule_has_no_count():
+    assert ing.prior_year_status_responses(snap("2023-33")) is None
+    assert ing.prior_year_status_responses(snap("2026-28")) is None
+
+
+@pytest.mark.parametrize("rid", sorted(PRIOR_YEAR))
+def test_every_real_prior_year_heading_in_the_snapshot_matches_the_pattern(rid):
+    """The line above each 'This section includes the current status ...' introduction is the
+    Audits Division's heading; PRIOR_YEAR_HEAD once missed 'Prior Year Federal Award Findings
+    and Questioned Costs' (2020-14 line 2903), so a block ran into it."""
+    ls = [" ".join(l.split()) for l in snap(rid).split("\n")]
+    heads = [ls[i - 1] for i, l in enumerate(ls) if l.startswith("This section includes the current")]
+    assert len(heads) == 2 and {h.split(" Findings")[0] for h in heads} == {
+        "Prior Year Financial Statement", "Prior Year Federal Award"}
+    assert all(ing.PRIOR_YEAR_HEAD.match(h) for h in heads), heads
+
+
+def test_2020_14_finding_2017_009_is_in_the_prior_year_schedule_and_is_not_quoted():
+    """Its block used to end with the Audits Division's heading and introduction, quoted as
+    the Oregon Liquor Control Commission's words. The whole schedule is now left out."""
+    assert not any("2017-009" in (h or "") for h, _ in blocks("2020-14"))
+    for _, runs in blocks("2020-14"):
+        assert "Prior Year" not in "\n".join(runs)
+
+
+@pytest.mark.parametrize("heading", [
+    "Prior Year Federal Award Findings and Questioned Costs",
+    "Prior Year Financial Statement Findings",
+])
+def test_the_real_prior_year_headings_end_a_block(heading):
+    text = ("2024-001 Agency X\nA title\nMANAGEMENT RESPONSE:\nWe agree.\n"
+            "Anticipated Completion Date: May 1, 2025\n" + heading + "\n"
+            "This section includes the current status reported by the department of all\n"
+            "2023-001 Agency Y\n")
+    (_, runs), = ing.find_inline_blocks(text)
+    assert runs == ["MANAGEMENT RESPONSE:\nWe agree.\nAnticipated Completion Date: May 1, 2025"]
+
+
+def test_the_introduction_line_ends_a_block_even_when_the_heading_is_missing():
+    text = ("2024-001 Agency X\nA title\nMANAGEMENT RESPONSE:\nWe agree.\n"
+            "This section includes the current status reported by the department of all\n"
+            "federal audit findings\n")
+    (_, runs), = ing.find_inline_blocks(text)
+    assert runs == ["MANAGEMENT RESPONSE:\nWe agree."]
+
+
+@pytest.mark.parametrize("rid", sorted(COUNTS))
+def test_no_quoted_line_is_in_the_auditors_voice(rid):
+    """Independent of the finder's own stop patterns."""
+    bad = re.compile(r"^(?:This section includes|Prior Year .*Findings|Section [IVX]+\b"
+                     r"|We recommend|Criteria:|Condition:|Cause:|Status:)")
+    for heading, runs in blocks(rid):
+        for run in runs:
+            for line in run.splitlines():
+                assert not bad.match(" ".join(line.split())), (rid, heading, line)
 
 
 def test_a_block_ends_at_the_next_section_not_at_a_line_that_merely_starts_like_a_heading():
@@ -158,8 +227,34 @@ def test_letter_first_then_inline_blocks_outside_it():
 
 def test_render_is_unchanged_for_a_letter_and_headed_for_inline_blocks():
     assert ing.render_response([(None, ["a\nb"])]) == "> a\n> b\n"
-    out = ing.render_response([("2024-001 Agency X", ["l1\nl2", "l3"]), (None, ["z"])])
-    assert out == "#### 2024-001 Agency X\n\n> l1\n> l2\n\n> l3\n\n> z\n"
+    out = ing.render_response([("2024-001 Agency X", ["l1\nl2", "l3"]), ("2024-002 Agency Y", ["z"])])
+    # between the runs of ONE block a marked, non-quoted line says lines were cut there
+    assert out == ("#### 2024-001 Agency X\n\n> l1\n> l2\n\n"
+                   "*[page break in the report; the page header and footer are omitted here "
+                   "and are in the Full text]*\n\n> l3\n\n"
+                   "#### 2024-002 Agency Y\n\n> z\n")
+
+
+def test_unheaded_blocks_are_told_apart_by_a_generator_label_not_an_invented_id():
+    out = ing.render_response([(None, ["a"]), (None, ["b"]), ("2024-001 Agency X", ["c"])])
+    assert out == ("*[response block 1 of 2; the report prints each under its own response "
+                   "heading]*\n\n> a\n\n"
+                   "*[response block 2 of 2; the report prints each under its own response "
+                   "heading]*\n\n> b\n\n"
+                   "#### 2024-001 Agency X\n\n> c\n")
+
+
+def test_2025_17_two_blocks_are_distinguishable_from_a_page_break_cut():
+    d = _doc("2025-17")
+    sec = cg.sections(d)["Agency response"]
+    assert sec.count("*[response block ") == 2
+    assert "page break in the report" not in sec        # no block of 2025-17 spans a page
+    assert "#### " not in sec                           # and no finding id is invented
+
+
+def test_2022_18_page_break_inside_a_block_is_marked():
+    sec = cg.sections(_doc("2022-18"))["Agency response"]
+    assert "*[page break in the report; the page header and footer are omitted here and are in the Full text]*" in sec
 
 
 def test_at_a_glance_says_the_response_is_given_per_finding():
@@ -171,3 +266,64 @@ def test_at_a_glance_says_the_response_is_given_per_finding():
     assert "- Agency response: included below, quoted from the report; given per finding" in doc
     assert "THE REPORT STATES ONE EXISTS" not in doc
     assert "\n## Agency response\n" in doc and "\n#### 2021-001 " in doc
+
+
+# --- the prior-year schedule is counted on the At a glance page ---------------------------
+
+def _doc(rid):
+    import yaml
+    src = next(s for s in yaml.safe_load(ing.MANIFEST.read_text())["sources"] if s["id"] == rid)
+    return ing.build_document(src, snap(rid), "0" * 64, "2022-07-01")
+
+
+@pytest.mark.parametrize("rid,n", sorted(PRIOR_YEAR.items()))
+def test_at_a_glance_counts_the_prior_year_status_responses(rid, n):
+    d = _doc(rid)
+    glance = d.split("\n## Agency response\n")[0]
+    line = next(l for l in glance.splitlines() if l.startswith("- Prior year responses:"))
+    assert line == (f"- Prior year responses: the report also prints the departments' status "
+                    f"responses to {n} prior-year findings in its prior-year schedule, which is "
+                    f"in the Full text and not quoted under Agency response")
+    # and the section itself quotes none of them
+    sec = cg.sections(d)["Agency response"]
+    assert "agency response is as follows" not in sec.lower()
+    assert "agency’s response is as follows" not in sec.lower()
+
+
+def test_a_report_without_a_prior_year_schedule_has_no_such_line():
+    assert "Prior year responses" not in _doc("2023-33")
+    assert "Prior year responses" not in _doc("2026-28")
+
+
+def test_the_prior_year_line_is_allowed_by_the_guardrail_and_not_prose():
+    d = _doc("2022-18")
+    assert cg.check_at_a_glance("2022-18", cg.sections(d)) == []
+
+
+# --- 2026-12: the report points to a response on another page ------------------------------
+
+def test_a_pointer_to_a_response_on_another_page_is_present_not_extracted():
+    """2026-12 prints 'Department Response to Findings' and, twice, 'Agency Response: See page
+    5 of this schedule.'; page 5 is not in the text layer, or not cleanly. Silence there would
+    read as agreement."""
+    d = _doc("2026-12")
+    assert "agency_response: present_not_extracted" in d
+    line = next(l for l in d.splitlines() if l.startswith("- Agency response:"))
+    assert line == ("- Agency response: THE REPORT POINTS TO ONE on another page of its schedule "
+                    "(\"Agency Response: See page 5\"), which the text layer does not give "
+                    "cleanly — read it at the source URL")
+    assert "\n## Agency response\n" not in d
+
+
+def test_the_pointer_rule_is_a_rule_not_a_report_id():
+    text = "Finding 2025-001\nCondition: x\nAgency Response: See page 12 of this schedule.\n"
+    assert ing.resp_state_for(text, False) == ("present_not_extracted", "pointer", "Agency Response: See page 12")
+    assert ing.resp_state_for(text, True)[0] == "present_in_text"
+    assert ing.resp_state_for("nothing here", False)[0] == "none_indicated"
+
+
+def test_the_scanned_letter_label_says_it_is_inferred_from_the_text_layer():
+    d = _doc("2020-05")
+    line = next(l for l in d.splitlines() if l.startswith("- Agency response:"))
+    assert line == ("- Agency response: THE REPORT STATES ONE EXISTS, but the text layer holds no "
+                    "text for it (probably an appended scanned letter) — read it at the source URL")

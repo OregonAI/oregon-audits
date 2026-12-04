@@ -43,23 +43,67 @@ def section(text, name):
     return cg.sections(text).get(name)
 
 
-def test_2026_11_first_page_note():
+def test_2026_11_first_page_note_states_an_inference_not_a_fact():
     (kind, glance, note), = notes("2026-11")
     assert kind == "first-page"
-    assert "first page" in note and "no text layer" in note
+    assert glance == ("but INCOMPLETE: the text layer holds no text for the letter's first page")
+    assert "The text layer holds no text for the letter's first page" in note
+    assert "March 9, 2026 Page | 2" in note            # the running header the text begins at
+    assert "probably" in note
+    assert "has no text layer" not in note              # never "the PDF has no text layer"
 
 
-def test_2020_46_last_page_note_names_the_page_markers():
+def test_2020_46_last_page_note_names_the_page_markers_and_says_inferred():
     (kind, glance, note), = notes("2020-46")
     assert kind == "last-page"
-    assert "Page 5 of 6" in note and "no text layer" in note
+    assert glance == ("but INCOMPLETE: the page markers in the letter stop at \"Page 5 of 6\"")
+    assert "the page markers stop at \"Page 5 of 6\"" in note
+    assert "holds nothing for the remaining 1 page(s)" in note and "probably" in note
+    assert "have no text layer" not in note
 
 
-def test_2022_34_italics_note_quotes_the_letters_own_sentence():
+def test_2022_34_note_quotes_the_letters_own_words_about_the_actuarial_review():
     (kind, glance, note), = notes("2022-34")
     assert kind == "italics"
-    assert "Key excerpts from the report" in note and "are provided in italics" in note
+    assert "Key excerpts from the report are provided in italics" in note
+    assert ("\"The following is from the executive summary of the actuarial review which "
+            "describes both the high-level findings as well as suggested items for "
+            "consideration.\"") in note
     assert "not marked" in note
+    assert "executive summary of the actuarial review" in glance
+
+
+# --- the first-page note depends on the letter's first page being absent, not on the path ---
+
+def _with_synthetic_first_page():
+    """2026-11's snapshot with a first page inserted above the page-2 header: date, address,
+    a salutation and a sentence. The lead-in is still the only anchor (no opener sentence, no
+    recipient block the finder knows), but the letter's first page IS in the text."""
+    ls = snap("2026-11").split("\n")
+    at = next(i for i, l in enumerate(ls) if l.strip().endswith("Page | 2"))
+    first = ["March 1, 2026", "Secretary Tobias Read",
+             "Audits Division, 255 Capitol St NE, Salem, OR 97310",
+             "Dear Director Memmott:",
+             "Thank you for the opportunity to respond to the review of your department."]
+    return "\n".join(ls[:at] + first + ls[at:])
+
+
+def test_a_leadin_letter_whose_first_page_is_present_starts_at_its_salutation_and_has_no_note():
+    text = _with_synthetic_first_page()
+    span = ing.letter_span(text)
+    assert span and span[2] == "leadin"
+    assert span[3].splitlines()[0] == "Dear Director Memmott:"
+    assert ing.curator_notes(text, span) == []
+
+
+# --- a letter whose page markers reach the last page has no note ---------------------------
+
+def test_a_letter_with_every_page_marker_through_page_n_of_n_gets_no_note():
+    body = "Dear X,\nPage 1 of 3\nbody\nPage 2 of 3\nbody\nPage 3 of 3\nSincerely"
+    assert ing.curator_notes(body, (0, 7, "opener", body)) == []
+    short = body.replace("Page 3 of 3", "Page 2 of 3")
+    (kind, _, note), = ing.curator_notes(short, (0, 7, "opener", short))
+    assert kind == "last-page" and "\"Page 2 of 3\"" in note
 
 
 @pytest.mark.parametrize("rid", ["2020-01", "2024-27", "2026-28", "2021-09", "2023-24"])

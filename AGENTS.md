@@ -46,6 +46,7 @@ honour-system rules. Specifically:
 | period visible | `audited_period_start`/`_end`/`_text` missing, or the text empty |
 | response honest | the field contradicts the body in either direction, or is not one of the three states |
 | no invented prose | a non-quoted sentence in `## At a glance`, or a `>` quotation absent from the snapshot |
+| response is the agency's | in `## Agency response`: the highlights sheet's call to action, an Audits Division page footer, the auditor's own text (finding-structure labels such as `Criteria:`, the prior-year schedule's headings, `We recommend` outside a letter), a quoted line absent from the snapshot, or a non-quoted line that is not one of the generator's marked lines |
 
 Two things worth knowing about how that check is written. Values **may be null** — the keys
 must be present, because an agent that cannot distinguish "not stated" from "nobody
@@ -193,6 +194,12 @@ PR. See toolkit `docs/replication-guide.md`.
 | `STATUS.md` | `corpus-generate-status` | `generated` job, every PR (plus a weekly repair in the `drift` job) |
 | `reports/*.md` | `src/ingest_audits.py` (`--from-snapshots` re-renders offline) | `generated` job, every PR (`--from-snapshots --check`) |
 | `_meta/source-manifest.yml` | `src/enumerate_audits.py` | `manifest-complete` job, **weekly, not per-PR** |
+
+`reports/*.md` currency check (`--from-snapshots --check`) compares every report with what the
+generator renders from its committed snapshot, and fails a `reports/<id>.md` that no manifest
+entry owns. **It does not cover** a hand edit of a `retrieved:` line (carried over from the
+committed file; nothing is fetched offline to compare it with), nor whether a snapshot still
+matches the live PDF (the weekly drift job's work).
 
 `source-manifest.yml` is checked weekly rather than on every PR, and that is deliberate. The
 other two derive from **repo content** — deterministic, offline, and a PR is exactly what

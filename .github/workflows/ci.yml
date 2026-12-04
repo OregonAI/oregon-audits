@@ -89,10 +89,14 @@ jobs:
       - run: pip install -r requirements.txt
       # PER-PR, unlike the manifest check. These derive purely from committed content --
       # no network, deterministic -- and a PR is exactly the thing that can violate them.
-      # Eight failure modes, each verified to fire before this was wired: a missing period
-      # key, an empty period text, a response field that contradicts the body in either
+      # Failure modes, each verified to fire before this was wired: a missing period key,
+      # an empty period text, a response field that contradicts the body in either
       # direction, an invalid response value, free prose in At a glance, a fabricated
-      # quotation, and an empty corpus.
+      # quotation, and an empty corpus; and, in `## Agency response`: the highlights
+      # sheet's call to action, an Audits Division page footer, the auditor's own text
+      # (finding-structure labels, the prior-year schedule's headings, "We recommend"
+      # outside a letter), a non-quoted line that is not one of the generator's marked
+      # lines, and a quoted line absent from the snapshot.
       # The pure-function unit tests in tests/ -- stamp()/stamp_state()/registry_fields()
       # in link_agency_registry.py, registry_link() in ingest_audits.py -- run against
       # monkeypatched scratch fixtures, never the committed reports/. Without this step
@@ -130,5 +134,7 @@ jobs:
       # this, a finder change merged without re-rendering, or a report edited by hand, passed
       # every gate -- provenance checks that quoted lines are verbatim, not that they are the
       # right lines (oregon-audits#71 review, finding 4; #74 removed the last known difference).
+      # It also fails a reports/<id>.md that no manifest entry owns. It cannot see a hand edit
+      # of a `retrieved:` line (nothing is fetched to compare it with).
       - name: Reports must be what the generator renders
         run: python3 src/ingest_audits.py --from-snapshots --check

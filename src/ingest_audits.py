@@ -595,6 +595,58 @@ def find_response(text: str) -> str | None:
     return "\n\n".join(run for _, runs in parts for run in runs) if parts else None
 
 
+# CURATOR NOTES (issue #73), written here from the extracted text and never by hand: a
+# response section that reads as complete but is not. Each rule fires on evidence IN THE TEXT.
+PAGE_N_OF_M = re.compile(r"\bPage\s+(\d+)\s+of\s+(\d+)\b", re.I)
+ITALICS_SENTENCE = re.compile(r"[^.]*\bin\s+italics\b[^.]*\.?", re.I)
+
+
+def curator_notes(text: str, span: tuple[int, int, str, str] | None,
+                  source_url: str = "the source URL") -> list[tuple[str, str, str]]:
+    """[(kind, phrase for the At a glance line, note)] for the response letter in `span`.
+
+      first-page  the letter was found by its lead-in, because the text layer starts after
+                  its first page (2026-11)
+      last-page   the letter numbers its own pages "Page N of M" and the text stops before M
+                  (2020-46)
+      italics     the letter says passages are "in italics"; the extracted text marks none
+                  (2022-34: its key excerpts from the actuarial review)
+    """
+    if not span:
+        return []
+    _, _, anchor, body = span
+    out = []
+    if anchor == "leadin":
+        out.append((
+            "first-page",
+            "but INCOMPLETE: the letter's first page has no text layer",
+            "The first page of the agency's response letter has no text layer, so the quoted "
+            "text begins partway through the letter, after a running page header. That page "
+            f"is not reproduced here. Read the whole letter at the source URL: {source_url}"))
+    marks = [(int(a), int(b)) for a, b in PAGE_N_OF_M.findall(body)]
+    if marks:
+        last, total = max(a for a, _ in marks), max(b for _, b in marks)
+        if last < total:
+            out.append((
+                "last-page",
+                "but INCOMPLETE: the letter's last page has no text layer",
+                f"The letter numbers its own pages (the last marker in the text is \"Page "
+                f"{last} of {total}\"), and the text stops there: the remaining "
+                f"{total - last} page(s) have no text layer and are not reproduced here. "
+                f"Read the whole letter at the source URL: {source_url}"))
+    m = ITALICS_SENTENCE.search(" ".join(body.split()))
+    if m:
+        out.append((
+            "italics",
+            "but passages the letter quotes from another document are not marked",
+            "The letter says some of its text is given in italics: "
+            f"\"{m.group(0).strip()}\" The extracted text does not mark italics, so the "
+            "passages quoted from another document are not marked in this section and cannot "
+            f"be told from the agency's own words here. Read the letter at the source URL: "
+            f"{source_url}"))
+    return out
+
+
 def parse_period(text: str) -> tuple[str | None, str | None, str]:
     """(start, end, human text). Returns nulls freely -- see AGENTS.md.
 
@@ -656,12 +708,22 @@ def registry_link(audited_agency: str | None) -> dict:
     return _lar.registry_fields(entry)
 
 
+def _glance_qualifier(cnotes: list[tuple[str, str, str]]) -> str:
+    """What the At a glance response line adds when a curator note qualifies the section:
+    "included below" alone would read as complete."""
+    if not cnotes:
+        return ""
+    return ", " + "; ".join(phrase for _, phrase, _ in cnotes) + " (see Curator notes)"
+
+
 def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
     rid = src["id"]
     p_start, p_end, p_text = parse_period(text)
     highlights = find_section(text, HIGHLIGHT_HEAD)
     resp_parts = find_response_parts(text)
     response = bool(resp_parts)
+    cnotes = curator_notes(text, letter_span(text),
+                           src.get("source_url") or src["url"])
     per_finding = any(heading for heading, _ in resp_parts)
     # Three distinct states, and conflating any two of them misleads:
     #   present_in_text        we have the response and quote it
@@ -734,7 +796,8 @@ def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
         f"- Report date: {report_date}\n"
         f"- Period audited: {p_text}\n"
         f"- Agency response: {RESP_LABEL[resp_state]}"
-        f"{'; given per finding' if per_finding else ''}\n\n"
+        f"{'; given per finding' if per_finding else ''}"
+        f"{_glance_qualifier(cnotes)}\n\n"
         # NOT a blockquote. `>` is reserved in this corpus for text QUOTED FROM THE
         # REPORT, and rendering our own disclaimer the same way makes it read as the
         # auditor's words -- which is the precise confusion this sentence exists to
@@ -751,6 +814,11 @@ def build_document(src: dict, text: str, sha: str, report_date: str) -> str:
                      "dispute is part of the record._\n\n"
                      + render_response(resp_parts))
     parts.append("\n## Full text\n\n" + text + "\n")
+    if cnotes:
+        parts.append("\n## Curator notes\n\n"
+                     "_Written by this corpus's ingest script from the extracted text. Not part "
+                     "of the report._\n\n"
+                     + "\n".join(f"- {note}" for _, _, note in cnotes) + "\n")
     return "\n".join(parts)
 
 
@@ -827,11 +895,8 @@ def main() -> int:
                 raise ValueError(f"only {len(text)} chars extracted — scanned or broken PDF")
             (SNAPSHOTS / f"{rid}.txt").write_text(text, encoding="utf-8")
             sha = hash_snapshot(rid, "pdf", SNAPSHOTS)
-            year = str(src.get("report_year") or rid[:4])
-            month = re.match(r"\s*(\d{1,2})", str(src.get("report_month") or ""))
-            report_date = f"{year}-{int(month.group(1)):02d}-01" if month else f"{year}-01-01"
             (OUT_DIR / f"{rid}.md").write_text(
-                build_document(src, text, sha, report_date), encoding="utf-8")
+                build_document(src, text, sha, report_date_for(src, rid)), encoding="utf-8")
             ok += 1
             print(f"  [{i}/{len(sources)}] {rid}  {len(text):>7,} chars")
             if fresh:

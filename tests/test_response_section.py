@@ -310,3 +310,52 @@ def test_each_back_matter_line_ends_a_letter_on_its_own(stop):
     resp = ing.find_response_letter(letter + stop + "\nthe division's own words\n")
     assert resp.splitlines()[-1] == "A. Director"
     assert stop not in resp
+
+
+# --- review of #71, finding 4: every generated file needs a currency check -----------------
+
+def test_from_snapshots_check_writes_nothing_and_passes_on_a_current_report(tmp_path, monkeypatch):
+    rid = "2024-27"
+    out = tmp_path / "reports"
+    out.mkdir()
+    committed = (ROOT / "reports" / f"{rid}.md").read_text(encoding="utf-8")
+    (out / f"{rid}.md").write_text(committed, encoding="utf-8")
+    monkeypatch.setattr(ing, "OUT_DIR", out)
+    assert ing.rerender_from_snapshots(_only(rid), check=True) == 0
+
+
+def test_from_snapshots_check_fails_on_a_report_edited_by_hand_and_leaves_it(tmp_path, monkeypatch,
+                                                                              capsys):
+    rid = "2022-18"
+    out = tmp_path / "reports"
+    out.mkdir()
+    committed = (ROOT / "reports" / f"{rid}.md").read_text(encoding="utf-8")
+    edited = committed.replace("- Agency response: included below, quoted from the report; "
+                               "given per finding", "- Agency response: none indicated", 1)
+    assert edited != committed
+    (out / f"{rid}.md").write_text(edited, encoding="utf-8")
+    monkeypatch.setattr(ing, "OUT_DIR", out)
+    assert ing.rerender_from_snapshots(_only(rid), check=True) == 1
+    assert (out / f"{rid}.md").read_text(encoding="utf-8") == edited          # nothing written
+    err = capsys.readouterr()
+    assert rid in err.err and "--from-snapshots" in err.err
+
+
+def test_from_snapshots_check_fails_on_a_finder_change_not_yet_rendered(tmp_path, monkeypatch):
+    """The failure the check exists for: the finder changes, the reports are not re-rendered."""
+    rid = "2025-17"
+    out = tmp_path / "reports"
+    out.mkdir()
+    (out / f"{rid}.md").write_text((ROOT / "reports" / f"{rid}.md").read_text(encoding="utf-8"),
+                                   encoding="utf-8")
+    monkeypatch.setattr(ing, "OUT_DIR", out)
+    monkeypatch.setattr(ing, "find_heading_blocks", lambda text: [])
+    assert ing.rerender_from_snapshots(_only(rid), check=True) == 1
+
+
+def test_every_committed_report_is_what_the_generator_renders():
+    """All 254, byte for byte (a normal ingest and the re-render are the same function)."""
+    import yaml
+    sources = yaml.safe_load(ing.MANIFEST.read_text())["sources"]
+    assert len(sources) == 254
+    assert ing.rerender_from_snapshots(sources, check=True) == 0

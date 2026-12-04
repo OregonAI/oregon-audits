@@ -7,6 +7,41 @@ Repo-curation dates only — official effective dates live in frontmatter.
 ## [Unreleased]
 
 ### Fixed
+- 2026-12-03 — Agency-response follow-ups to #70/#71 (issues #72, #73, #74 and the #71 re-review).
+  **Counts by `agency_response` now: `present_in_text` 65, `present_not_extracted` 7,
+  `none_indicated` 182** (was 56 / 9 / 189). 26 reports changed against `main`; for each, only the
+  response section, the `agency_response` field, the At a glance response line, the new curator
+  notes and (19 reports) the stale slug line differ, checked by script.
+  - **2025-17** quoted 29 lines of the auditor's second finding (page footer `Page 20 Report
+    2025-17` included) as DEQ's response and omitted DEQ's second response; both responses are now
+    quoted, each ending where DEQ's words end. **2023-10** no longer ends on ODVA's annual-report
+    cover line. The merged test that locked the wrong 2025-17 section in is replaced.
+    `src/check_guardrails.py` fails any `## Agency response` section that holds the highlights
+    sheet's call to action or an Audits Division page footer (254/254 clean after the fix).
+  - **Inline per-finding responses (#72)**: eight reports give the response under each finding and
+    have no letter. Measured: **2020-14** 54 blocks (24 `MANAGEMENT RESPONSE:` and 30 prior-year
+    `Agency response:`), **2021-13** 40, **2022-18** 37, **2023-21** 67, **2024-14** 45,
+    **2025-10** 43, **2026-10** 31, **2023-33** 1 (`View of Responsible Officials:`). Each is quoted
+    verbatim in report order under the finding heading as printed; the At a glance line says
+    "given per finding". The false "scanned letter" label is gone from 2020-14 and 2021-13.
+    **2021-09** is a letter ("this response letter") quoted whole, not nine loose blocks. Not
+    captured: 2026-12's "Agency Response: See page 5 of this schedule." (a pointer; its text layer
+    is also garbled).
+  - **Curator notes (#73)**, written by the generator: **2026-11** (first page of the letter has no
+    text layer; the section now starts after the page-2 header, keeping two verbatim lines
+    that were dropped), **2020-46** (letter pages run to "Page 5 of 6"; page 6 missing) and
+    **2022-34** (the letter's excerpts "are provided in italics", which the text layer loses). The
+    At a glance line no longer says only "included below" for these.
+  - **Stale slugs (#74)**: `link_agency_registry.py --check` fails when a document whose
+    `audited_agency` is recorded as absent carries an `agency_registry_*` key; the 19 stale
+    `agency_registry_slug` lines are removed by re-rendering.
+  - `ingest_audits.py --from-snapshots --check` and a `generated`-job step: all 254 reports must be
+    byte-identical to what the generator renders from the committed snapshots.
+  - Dead code deleted (salutation fallback, `Dear` search, sentence walk); two false comments in
+    `src/ingest_audits.py` corrected (54 of 254 reports have a letter in the text layer, 49 found by
+    the opener; 36 close with the "Secretary of State / Audits Director" pair). Seven reports stay
+    `present_not_extracted` on the text alone (2020-05, 2020-11, 2020-17, 2020-25, 2021-14,
+    2021-21, 2022-21); none was checked against its PDF.
 - 2026-12-03 — `## Agency response` no longer quotes the highlights sheet's footer (#70).
   Measured across all 254 reports: five held the footer line "Read the full audit report at
   sos.oregon.gov/audits" (**2026-19**, **2026-20**, **2026-26**, **2026-27**, **2026-28**), one

@@ -7,6 +7,8 @@
   python3 src/ingest_audits.py --refetch       # ignore cached snapshots
   python3 src/ingest_audits.py --from-snapshots --only 2026-28
                                                # re-render from the committed .txt, no network
+  python3 src/ingest_audits.py --from-snapshots --check
+                                               # CI: exit 1 if any report is not what we render
 
 HOW THE PDF IS OBTAINED, which is mostly not a download.
 
@@ -828,18 +830,24 @@ def report_date_for(src: dict, rid: str) -> str:
     return f"{year}-{int(month.group(1)):02d}-01" if month else f"{year}-01-01"
 
 
-def rerender_from_snapshots(sources: list[dict]) -> int:
+def rerender_from_snapshots(sources: list[dict], check: bool = False) -> int:
     """Offline re-render. The PDFs are not committed (see build_document: hash-only), so the
     committed .txt IS the source here. `retrieved` and `source_sha256` are kept from the
     existing report: nothing was fetched, so neither may change, and the sha is the sha of
-    this very text (checked, not assumed)."""
-    ok = failed = 0
+    this very text (checked, not assumed).
+
+    `check=True` writes nothing and returns 1 if any report differs from what the generator
+    renders: the currency check every generated file owes (review of #71, finding 4). Files are
+    read with newline="" so a stray carriage return in a snapshot is compared, not folded."""
+    ok = failed = stale = 0
     for src in sources:
         rid = src["id"]
         try:
             out = OUT_DIR / f"{rid}.md"
-            old = out.read_text(encoding="utf-8")
-            text = (SNAPSHOTS / f"{rid}.txt").read_text(encoding="utf-8")
+            with open(out, encoding="utf-8", newline="") as fh:
+                old = fh.read()
+            with open(SNAPSHOTS / f"{rid}.txt", encoding="utf-8", newline="") as fh:
+                text = fh.read()
             sha = hashlib.sha256(normalize_ws(text).encode("utf-8")).hexdigest()
             m_sha = re.search(r"^source_sha256: (\S+)$", old, re.M)
             m_ret = re.search(r"^retrieved: '?([\d-]+)'?$", old, re.M)
@@ -849,12 +857,23 @@ def rerender_from_snapshots(sources: list[dict]) -> int:
             new = re.sub(r"^retrieved: .*$", f"retrieved: '{m_ret.group(1)}'", new,
                          count=1, flags=re.M)
             if new != old:
-                out.write_text(new, encoding="utf-8")
-                print(f"  {rid}  rewritten")
+                if check:
+                    stale += 1
+                    print(f"  {rid}  differs from what the generator renders", file=sys.stderr)
+                else:
+                    out.write_text(new, encoding="utf-8")
+                    print(f"  {rid}  rewritten")
             ok += 1
         except Exception as e:                      # noqa: BLE001
             failed += 1
             print(f"  {rid}  FAILED: {type(e).__name__}: {e}", file=sys.stderr)
+    if check:
+        print(f"\n{ok - stale} of {ok + failed} report(s) are current, {stale} differ, "
+              f"{failed} failed.")
+        if stale:
+            print("Re-render with `python3 src/ingest_audits.py --from-snapshots` and commit "
+                  "the result.", file=sys.stderr)
+        return 1 if (stale or failed) else 0
     print(f"\n{ok} rendered, {failed} failed.")
     return 1 if failed else 0
 
@@ -868,7 +887,12 @@ def main() -> int:
     ap.add_argument("--from-snapshots", action="store_true",
                     help="re-render reports/<id>.md from the committed _meta/snapshots/<id>.txt "
                          "and the existing report's source_sha256/retrieved; never fetches. "
-                         "For when the section finders change and the PDFs are not stored.")
+                         "For when the section finders change and the PDFs are not stored. "
+                         "Without --only it re-renders all of them; since #74 that reproduces "
+                         "every committed report byte for byte unless a finder changed.")
+    ap.add_argument("--check", action="store_true",
+                    help="with --from-snapshots: write nothing, exit 1 if any report differs "
+                         "from what the generator renders (the CI currency check)")
     args = ap.parse_args()
 
     sources = yaml.safe_load(MANIFEST.read_text())["sources"]
@@ -878,8 +902,10 @@ def main() -> int:
     if args.limit:
         sources = sources[:args.limit]
 
+    if args.check and not args.from_snapshots:
+        sys.exit("--check needs --from-snapshots (the only mode that is offline and exact)")
     if args.from_snapshots:
-        return rerender_from_snapshots(sources)
+        return rerender_from_snapshots(sources, check=args.check)
 
     OUT_DIR.mkdir(exist_ok=True)
     SNAPSHOTS.mkdir(parents=True, exist_ok=True)

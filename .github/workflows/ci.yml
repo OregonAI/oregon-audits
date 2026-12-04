@@ -57,6 +57,7 @@ jobs:
   #
   #   _meta/graph.json   src/build_graph.py         this job, every PR
   #   STATUS.md          corpus-generate-status     this job, every PR
+  #   reports/*.md       src/ingest_audits.py       this job, every PR (--from-snapshots --check)
   #
   # STATUS.md is also regenerated and committed by the weekly `drift` job in
   # scheduled.yml. That is a repair, not a gate: between Mondays a PR can merge a
@@ -124,3 +125,10 @@ jobs:
       # that adds a report without rebuilding it would silently serve a stale chart.
       - name: Audit-mix chart must be current
         run: python3 src/build_audit_mix.py --check
+      # reports/*.md are generator output too. Offline and exact: every report is rendered
+      # from its committed snapshot (no network, no PDF) and compared byte for byte. Without
+      # this, a finder change merged without re-rendering, or a report edited by hand, passed
+      # every gate -- provenance checks that quoted lines are verbatim, not that they are the
+      # right lines (oregon-audits#71 review, finding 4; #74 removed the last known difference).
+      - name: Reports must be what the generator renders
+        run: python3 src/ingest_audits.py --from-snapshots --check

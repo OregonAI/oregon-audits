@@ -191,6 +191,7 @@ PR. See toolkit `docs/replication-guide.md`.
 |---|---|---|
 | `_meta/graph.json` | `src/build_graph.py` | `generated` job, every PR |
 | `STATUS.md` | `corpus-generate-status` | `generated` job, every PR (plus a weekly repair in the `drift` job) |
+| `reports/*.md` | `src/ingest_audits.py` (`--from-snapshots` re-renders offline) | `generated` job, every PR (`--from-snapshots --check`) |
 | `_meta/source-manifest.yml` | `src/enumerate_audits.py` | `manifest-complete` job, **weekly, not per-PR** |
 
 `source-manifest.yml` is checked weekly rather than on every PR, and that is deliberate. The

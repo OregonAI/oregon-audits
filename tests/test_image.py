@@ -3,8 +3,9 @@
 Copied from corpus-template#55's tests/test_image.py. Stdlib only for imports (pytest or
 `python3 -m unittest discover -s tests` runs it; one test also runs the Dockerfile's `sed`).
 
-These read the Dockerfile and the config as text. Nothing here builds an image; the proof
-that the lines work is a real `docker build`, recorded in the change that introduced them.
+These read the Dockerfile and the config as text. Nothing here builds an image. The lines
+match corpus-template's Dockerfile, which was built for real (corpus-template#57); no
+docker build was run for oregon-audits#85.
 """
 import json
 import re
@@ -113,7 +114,7 @@ class FinalImageHoldsOnlyTheIndex(unittest.TestCase):
         self.assertNotIn("/model", body)
 
     def test_the_build_fails_unless_the_index_covers_every_document(self):
-        # oregon-audits#85: "the built image contains an index whose document count equals
+        # corpus-template#55: "the built image contains an index whose document count equals
         # the corpus's". Checked at build time, in the final stage, against the copied index.
         body = "\n".join(final_stage())
         self.assertIn("/embeddings/meta.json", body)

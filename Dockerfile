@@ -64,7 +64,7 @@ COPY --from=embeddings /embeddings /embeddings
 ENV CORPUS_EMBEDDINGS_DIR=/embeddings CORPUS_SEMANTIC_DIR=/embeddings
 # Pre-build the FTS index so the first request is instant.
 #
-# 242 documents, so this is seconds — the 8-minute rebuild that shaped ERF's deployment is
+# 254 documents (11,041 chunks), so this is seconds — the 8-minute rebuild that shaped ERF's deployment is
 # not a concern at this size. The step earns its place for the OTHER reason: it fails the
 # BUILD if content is missing, rather than shipping an image that starts fine, reports
 # healthy, and answers nothing.

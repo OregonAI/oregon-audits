@@ -19,6 +19,14 @@ Repo-curation dates only — official effective dates live in frontmatter.
   this corpus has no retrieval eval yet (#85 step 1).
 
 ### Fixed
+- 2026-12-23 — `src/enumerate_audits.py` no longer reads two things on `recent.aspx` as report numbers.
+  **The page's own clock**: `"serverTime":"2026-12-23T..."` was read as report 2026-12, which passed because that report
+  exists. From 1 January it would have been read as 2027-01, and every run would have stopped with "Enumeration is
+  incomplete" until that report came out. **The years of an audit plan**: plans up to 2025 were titled "2025-26 Audit
+  Plan" and came out in February, months before the report with that number. On archived copies of the page from 2023, 2024 and
+  2025 this stops the run. The 2026 plan is written "2026-2027", which was never read as a number, so this half covers a
+  return to the old form. A number that looks like two consecutive years still counts where the page labels a report with
+  it; every other number counts wherever it stands, as before.
 - 2026-12-03 — Agency-response follow-ups to #70/#71 (issues #72, #73, #74 and the #71 re-review),
   with the review's findings applied. **Counts by `agency_response` now: `present_in_text` 65,
   `present_not_extracted` 8, `none_indicated` 181** (was 56 / 9 / 189). 34 reports changed against

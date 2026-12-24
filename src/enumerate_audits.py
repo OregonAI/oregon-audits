@@ -58,8 +58,15 @@ UA = ("OregonAI-corpus-bot/0.1 (+https://github.com/OregonAI/oregon-audits; "
 
 # Report numbers are zero-padded to two digits so `2024-05` and `2024-5` are one id and
 # sort correctly. Three-digit numbers have never appeared; if one does, the padding leaves
-# it alone rather than truncating.
-REPNO = re.compile(r"\b(20\d{2})-(\d{1,3})\b")
+# it alone rather than truncating. `(?!-\d)` because the front of a date is not a number:
+# recent.aspx prints its own clock ("serverTime":"2026-12-23T...").
+_NUMBER = r"(20\d{2})-(\d{1,3})\b(?!-\d)"
+REPNO = re.compile(r"\b" + _NUMBER)
+# Where recent.aspx labels a report with its number: the link text, the name of its PDF (the
+# slash may be JSON-escaped) and the name of its own page. An audit plan's own file is named
+# the same way, by the plan's years: `Documents/2023-24-Audit-Plan.pdf`.
+LABELLED = re.compile(r"(?:Report No\.\s*|documents(?:/|\\u002f)|audit-)" + _NUMBER
+                      + r"(?!-audit-plan)", re.I)
 
 # WHAT A SOURCE FETCHES IS NOT WHAT A DOCUMENT CITES (#47, #53, #59). The list links an ORMS
 # record through one of three viewer pages. Since 2026-09 those pages are a pdf.js shell
@@ -153,7 +160,12 @@ def fetch_recent_numbers() -> set[str]:
     except (urllib.error.URLError, OSError) as e:
         print(f"WARNING: recent.aspx unreachable ({e}); cross-check skipped", file=sys.stderr)
         return set()
-    return {f"{y}-{int(n):02d}" for y, n in REPNO.findall(text)}
+    numbers = {f"{y}-{int(n):02d}" for y, n in REPNO.findall(text)}
+    # TWO YEARS LOOK LIKE A REPORT NUMBER: "2025-26 Audit Plan" came out in February 2025, and
+    # report 2025-26 only that autumn. Such a number counts where the page labels a report with
+    # it; every other number counts wherever it stands, as before.
+    labelled = {f"{y}-{int(n):02d}" for y, n in LABELLED.findall(text)}
+    return {r for r in numbers if r in labelled or int(r[5:]) != (int(r[:4]) + 1) % 100}
 
 
 def build_records(items: list[dict],

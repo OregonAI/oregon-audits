@@ -52,3 +52,39 @@ def test_a_carried_baseline_is_written_double_quoted_like_the_drift_job_writes_i
         {STREAM: "b" * 64})
     assert f'sha256: "{"b" * 64}"' in ea.render(recs, [], [])
     assert yaml.safe_load(ea.render(recs, [], []))["sources"][0]["sha256"] == "b" * 64
+
+
+def _recent(monkeypatch, html):
+    monkeypatch.setattr(ea, "_get", lambda url, accept="text/html": html.encode())
+    return ea.fetch_recent_numbers()
+
+
+def test_the_page_clock_is_not_a_report_number(monkeypatch):
+    # recent.aspx carries its own time of day. "2026-12-23T..." read as report 2026-12, which
+    # exists; from 1 January it reads as 2027-01, which does not, and the run aborts.
+    page = ('"fid":0,"serverTime":"2027-01-04T14:00:11.7188268Z","siteClientTag":"3"'
+            '<a href="https://sos.oregon.gov/audits/Documents/2026-34.pdf">Report No. 2026-34</a>')
+    assert _recent(monkeypatch, page) == {"2026-34"}
+
+
+def test_the_years_of_an_audit_plan_are_not_a_report_number(monkeypatch):
+    # Plans were titled "2025-26 Audit Plan" until 2025 and came out in February, months before
+    # the report with that number. Reading the title or the plan's own file name as the report
+    # aborts every run until then. The two file names are the ones used in 2023 and 2024.
+    for plan in (r'Documents\u002f2027-03.pdf\" target=\"_blank\">2027-03 Oregon Audits Division '
+                 r'2027-28 Audit Plan\u200b',
+                 '2027-03 <a href="/audits/Documents/2027-28-Audit-Plan.pdf">2027-28 Audit Plan</a>',
+                 '2027-03 <a href="/audits/Pages/audit-2027-28-audit-plan.aspx">Annual Audit Plan</a>'):
+        assert _recent(monkeypatch, plan) == {"2027-03"}, plan
+
+
+def test_a_number_that_is_not_two_years_counts_wherever_it_stands(monkeypatch):
+    assert _recent(monkeypatch, "Report 2026-28: Title") == {"2026-28"}
+
+
+def test_a_report_whose_number_looks_like_two_years_counts_where_the_page_labels_it(monkeypatch):
+    for page in ('<a href="https://sos.oregon.gov/x">Report No. 2026-27</a>',
+                 '<a href="/audits/documents/2026-27.pdf">Medicaid</a>',
+                 r'Documents\u002f2026-27.pdf\" target=\"_blank\">2026-27 Medicaid',
+                 '<a href="/audits/Pages/audit-2026-27-ODE.aspx">Oregon Department of Education</a>'):
+        assert _recent(monkeypatch, page) == {"2026-27"}, page

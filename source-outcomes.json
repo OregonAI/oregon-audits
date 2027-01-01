@@ -4,10 +4,10 @@
     "manifest": {
       "archive_unreadable": 0,
       "changed": 16,
-      "checked": 250,
+      "checked": 254,
       "fetch_failed": 0,
-      "no_baseline": 1,
-      "unchanged": 233,
+      "no_baseline": 4,
+      "unchanged": 234,
       "unreadable_json": 0,
       "watch_path_missing": 0
     }
@@ -1763,19 +1763,47 @@
     },
     {
       "group": "manifest",
-      "had_baseline": false,
+      "had_baseline": true,
       "id": "2026-28",
-      "outcome": "no_baseline",
+      "outcome": "unchanged",
       "url": "https://sos.oregon.gov/audits/Documents/2026-28.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "2026-29",
+      "outcome": "no_baseline",
+      "url": "https://sos.oregon.gov/audits/Documents/2026-29.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "2026-30",
+      "outcome": "no_baseline",
+      "url": "https://sos.oregon.gov/audits/Documents/2026-30.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "2026-31",
+      "outcome": "no_baseline",
+      "url": "https://sos.oregon.gov/audits/Documents/2026-31.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "2026-33",
+      "outcome": "no_baseline",
+      "url": "https://sos.oregon.gov/audits/Documents/2026-33.pdf"
     }
   ],
   "totals": {
     "archive_unreadable": 0,
     "changed": 16,
     "fetch_failed": 0,
-    "no_baseline": 1,
-    "total": 250,
-    "unchanged": 233,
+    "no_baseline": 4,
+    "total": 254,
+    "unchanged": 234,
     "unreadable_json": 0,
     "watch_path_missing": 0
   }

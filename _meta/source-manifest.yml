@@ -3908,7 +3908,7 @@ sources:
   report_year: '2026'
   report_month: 11 - November
   recheck: annual
-  sha256: ''
+  sha256: "f78867856e7871fbbbccefd2860e16e1f02026401b7a79ecbfdf7f5261ce75d4"
   why_relevant: Audits Division findings and recommendations, with the audited agency's response.
   references_out: []
 - id: 2026-30
@@ -3923,7 +3923,7 @@ sources:
   report_year: '2026'
   report_month: 11 - November
   recheck: annual
-  sha256: ''
+  sha256: "9fdb89dd405505c0e260c01380986f401c61859d0174912add2285f564c028e9"
   why_relevant: Audits Division findings and recommendations, with the audited agency's response.
   references_out: []
 - id: 2026-31
@@ -3937,7 +3937,7 @@ sources:
   report_year: '2026'
   report_month: 11 - November
   recheck: annual
-  sha256: ''
+  sha256: "b485d653bec7da1878fab69fa20ee9aa837970c12013aad753ae5fa004a48055"
   why_relevant: Audits Division findings and recommendations, with the audited agency's response.
   references_out: []
 - id: 2026-33
@@ -3952,6 +3952,6 @@ sources:
   report_year: '2026'
   report_month: 11 - November
   recheck: annual
-  sha256: ''
+  sha256: "69dd28fc0cac9e0b8e7d872712b3476c461671c2d17678cb6b17e342b51f5987"
   why_relevant: Audits Division findings and recommendations, with the audited agency's response.
   references_out: []
